@@ -21,6 +21,11 @@ export interface ReactRouterOptions {
   basename?: string;
   /** URL de départ en mode memory. */
   initialPath?: string;
+  /**
+   * Navigations dans une transition React. Défaut : false. Avec les transitions, l'URL change
+   * avant l'écran : un tableau dont l'état est dans l'URL repartirait de l'ancienne adresse.
+   */
+  transitions?: boolean;
 }
 
 function toRouteObjects(routes: AppRoute[]): RouteObject[] {
@@ -41,18 +46,26 @@ function Routes({ routes }: { routes: AppRoute[] }) {
 
 /** Adaptateur react-router (v7 et v8). */
 export function reactRouter(options: ReactRouterOptions = {}): RouterAdapter {
-  const { mode = 'browser', basename, initialPath = '/' } = options;
+  const { mode = 'browser', basename, initialPath = '/', transitions = false } = options;
 
   const Provider = ({ children }: { children: ReactNode }) => {
     if (mode === 'memory') {
       return (
-        <MemoryRouter basename={basename} initialEntries={[initialPath]}>
+        <MemoryRouter
+          basename={basename}
+          initialEntries={[initialPath]}
+          useTransitions={transitions}
+        >
           {children}
         </MemoryRouter>
       );
     }
     const Router = mode === 'hash' ? HashRouter : BrowserRouter;
-    return <Router basename={basename}>{children}</Router>;
+    return (
+      <Router basename={basename} useTransitions={transitions}>
+        {children}
+      </Router>
+    );
   };
 
   return {

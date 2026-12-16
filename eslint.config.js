@@ -27,6 +27,11 @@ export default tseslint.config(
     rules: { 'react-refresh/only-export-components': ['warn', { allowConstantExport: true }] },
   },
   {
+    // Définitions de resources : de la configuration, pas des composants.
+    files: ['apps/playground/src/resources/**/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['**/*.config.{js,ts}', '**/scripts/**'],
     languageOptions: { globals: { ...globals.node } },
   },

@@ -1,5 +1,6 @@
-import { AppstoreOutlined, BarChartOutlined } from '@ant-design/icons';
+import { AppstoreOutlined, BlockOutlined, BarChartOutlined } from '@ant-design/icons';
 import { defineConfig } from '@bnc/ui';
+import { restDataProvider } from '@bnc/ui/providers/rest';
 import { reactRouter } from '@bnc/ui/router/react-router';
 import { authProvider } from './auth';
 import en from './locales/en';
@@ -7,6 +8,7 @@ import fr from './locales/fr';
 import { DemoLogin } from './pages/DemoLogin';
 import { Reports } from './pages/Reports';
 import { categories, invoices, orders, products, users } from './resources';
+import { ResourceDemo } from './pages/ResourceDemo';
 import { Showcase } from './Showcase';
 import { theme } from './theme';
 
@@ -15,6 +17,7 @@ export default defineConfig({
   theme,
   router: reactRouter(),
   authProvider,
+  dataProvider: restDataProvider({ apiUrl: import.meta.env.VITE_API_URL ?? '/api' }),
   resources: [products, categories, orders, invoices, users],
   routes: [
     {
@@ -24,6 +27,13 @@ export default defineConfig({
       icon: <BarChartOutlined />,
       menu: { group: 'sales', order: 40 },
       access: ['admin', 'editor'],
+    },
+    {
+      path: '/resource-components',
+      component: ResourceDemo,
+      label: 'app.resourceDemo.title',
+      icon: <BlockOutlined />,
+      menu: { group: 'dev' },
     },
     {
       path: '/showcase',

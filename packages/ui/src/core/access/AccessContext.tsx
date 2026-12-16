@@ -97,6 +97,13 @@ export function useAccess(): AccessContextValue {
   return context;
 }
 
+const ALLOW_ALL: CanFn = () => true;
+
+/** Fonction `can`, ou « tout est permis » hors de <BncApp> (composants utilisés seuls). */
+export function useCanFn(): CanFn {
+  return useContext(AccessContext)?.can ?? ALLOW_ALL;
+}
+
 /** `useCan('products', 'delete', record)` → true si l'utilisateur peut le faire. */
 export function useCan(resource: string, action: string, record?: BaseRecord): boolean {
   return useAccess().can(resource, action, record);

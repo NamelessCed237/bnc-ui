@@ -22,6 +22,11 @@ export function useResourceRegistry(): ResourceRegistry {
   return registry;
 }
 
+/** Registre, ou null hors de <BncApp> (composants utilisés seuls). */
+export function useOptionalResourceRegistry(): ResourceRegistry | null {
+  return useContext(RegistryContext);
+}
+
 /** Libellé traduit d'une resource : `label`, sinon `resources.<name>.label`, sinon le nom mis en forme. */
 export function useResourceLabel() {
   const t = useT();

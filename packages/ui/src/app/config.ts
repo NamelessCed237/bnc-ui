@@ -1,4 +1,6 @@
+import type { QueryClient } from '@tanstack/react-query';
 import type { ComponentType, ReactNode } from 'react';
+import type { DataProvider } from '../data/types';
 import type { AuthProvider } from '../core/auth/types';
 import type { AnyResource } from '../core/resources/registry';
 import type { AccessRule } from '../core/resources/types';
@@ -49,6 +51,11 @@ export interface LayoutOptions {
   headerExtra?: ReactNode;
 }
 
+export interface FormatOptions {
+  /** Devise par défaut des champs `money` (code ISO 4217). Défaut : 'EUR'. */
+  currency?: string;
+}
+
 /** Configuration du projet hôte (bnc.config.ts). */
 export interface BncConfig {
   app: AppOptions;
@@ -58,12 +65,19 @@ export interface BncConfig {
   router?: RouterAdapter;
   /** Authentification. Sans authProvider, l'app est accessible sans connexion. */
   authProvider?: AuthProvider;
+  /** Accès aux données des resources. */
+  dataProvider?: DataProvider;
+  /** Providers supplémentaires, choisis par `resource.dataProvider`. */
+  dataProviders?: Record<string, DataProvider>;
+  /** Client TanStack Query, si le projet en a déjà un. */
+  queryClient?: QueryClient;
   resources?: AnyResource[];
   /** Page d'accueil : true (page fournie), un composant, ou false (redirige vers la première resource). */
   home?: boolean | ComponentType;
   routes?: CustomRoute[];
   pages?: PagesOptions;
   layout?: LayoutOptions;
+  formats?: FormatOptions;
 }
 
 /** Aide au typage de `bnc.config.ts`. */

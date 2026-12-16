@@ -14,6 +14,11 @@ import { useT } from '../i18n/I18nProvider';
 import { DashboardLayout } from '../layout/DashboardLayout';
 import { PageMeta, type Crumb } from '../layout/PageMeta';
 import { ForbiddenPage, NotFoundPage } from '../pages/ErrorPages';
+import { useHasDataProvider } from '../data/DataContext';
+import { useOne } from '../data/hooks';
+import { recordLabel } from '../fields/helpers';
+import { FormOverlay } from '../pages/crud/FormPage';
+import { formConfigOf } from '../pages/crud/shared';
 import { GeneratedResourcePage } from '../pages/GeneratedResourcePage';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
@@ -66,21 +71,80 @@ function ProtectedLayout() {
   );
 }
 
+/** Fil d'Ariane d'une page de resource, avec le titre de l'enregistrement (chargé une fois, partagé avec la page). */
+function useResourceCrumbs(
+  resource: AnyResource,
+  action: PageAction,
+  id: string | undefined,
+): Crumb[] {
+  const label = useResourceLabel()(resource);
+  const t = useT();
+  const registry = useResourceRegistry();
+  const hasProvider = useHasDataProvider(resource.dataProvider);
+  const record = useOne<Record<string, unknown>>({
+    resource: resource.name,
+    id,
+    enabled: hasProvider && (action === 'show' || action === 'edit'),
+  });
+  const title = record.data ? recordLabel(resource, record.data) : `#${id ?? ''}`;
+  const list = { label, path: resource.path };
+  const rest: Record<PageAction, Crumb[]> = {
+    list: [list],
+    create: [list, { label: t('crud.create') }],
+    show: [list, { label: title }],
+    edit: [
+      list,
+      {
+        label: title,
+        path: resource.pages.show && id ? registry.pathTo(resource.name, 'show', id) : undefined,
+      },
+      { label: t('crud.edit') },
+    ],
+  };
+  return useCrumbs(rest[action]);
+}
+
+/** Mode d'affichage du formulaire : page, ou par-dessus la liste. */
+function overlayMode(resource: AnyResource, action: PageAction): 'modal' | 'drawer' | null {
+  if (
+    (action !== 'create' && action !== 'edit') ||
+    resource.pages[action]?.component ||
+    !resource.pages.list
+  ) {
+    return null;
+  }
+  const mode = formConfigOf(resource, action).mode;
+  return mode === 'modal' || mode === 'drawer' ? mode : null;
+}
+
 function ResourceRoute({ resource, action }: { resource: AnyResource; action: PageAction }) {
   const { can, ready } = useAccess();
-  const label = useResourceLabel()(resource);
-  const { id } = useRouterAdapter().useParams();
-  const t = useT();
-  const crumbs = useCrumbs([
-    { label, path: resource.path },
-    ...(action === 'list' ? [] : [{ label: t(`crud.${action}`, { id, resource: label }) }]),
-  ]);
+  const router = useRouterAdapter();
+  const { id } = router.useParams();
+  const { pathname } = router.useLocation();
+  const crumbs = useResourceCrumbs(resource, action, id);
 
   if (!ready) return <FullPageSpin />;
   if (!can(resource.name, action)) {
     return (
       <Page crumbs={crumbs}>
         <Forbidden />
+      </Page>
+    );
+  }
+  const mode = overlayMode(resource, action);
+  if (mode && can(resource.name, 'list')) {
+    const List = resource.pages.list?.component ?? GeneratedResourcePage;
+    return (
+      <Page crumbs={crumbs}>
+        <ResourcePageProvider value={{ resource, action: 'list' }}>
+          <List />
+        </ResourcePageProvider>
+        <ResourcePageProvider value={{ resource, action }}>
+          {/* Clé par adresse : chaque ouverture repart d'un overlay ouvert, même si React
+              réutilise l'instance d'une visite précédente. */}
+          <FormOverlay key={pathname} mode={mode} />
+        </ResourcePageProvider>
       </Page>
     );
   }

@@ -51,6 +51,11 @@ export function BncProvider({ config, fallback, children }: BncProviderProps) {
   );
 }
 
+/** Config, ou null hors de <BncProvider>. */
+export function useOptionalBncConfig(): BncConfig | null {
+  return useContext(ConfigContext);
+}
+
 export function useBncConfig(): BncConfig {
   const config = useContext(ConfigContext);
   if (!config) throw new Error('useBncConfig doit être utilisé dans <BncProvider>.');

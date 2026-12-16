@@ -1,9 +1,10 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import type { AuthProvider } from '../core/auth/types';
 import { defineResource } from '../core/resources/defineResource';
 import { useResourcePage } from '../core/resources/RegistryContext';
+import { memoryDataProvider } from '../providers/memory';
 import { reactRouter } from '../router/react-router';
 import { BncApp } from './BncApp';
 import { defineConfig, type BncConfig } from './config';
@@ -50,6 +51,7 @@ function makeConfig(initialPath: string, overrides: Partial<BncConfig> = {}) {
     i18n: { defaultLocale: 'en', detectBrowserLocale: false },
     router: reactRouter({ mode: 'memory', initialPath }),
     resources,
+    dataProvider: memoryDataProvider({ products: [{ id: 42, name: 'Widget' }] }),
     ...overrides,
   });
 }
@@ -107,12 +109,55 @@ describe('BncApp', () => {
     unmount();
 
     const detail = render(<BncApp config={makeConfig('/products/42/edit')} />);
-    expect(await screen.findByRole('heading', { name: 'Edit #42' })).toBeTruthy();
-    // Fil d'Ariane : Home > Products > Edit #42
+    expect(await screen.findByRole('heading', { name: 'Edit “Widget”' })).toBeTruthy();
+    // Fil d'Ariane : Home > Products > Widget > Edit
     await waitFor(() => expect(screen.getByRole('link', { name: 'Products' })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Widget' })).toBeTruthy());
     detail.unmount();
 
     render(<BncApp config={makeConfig('/nope')} />);
     expect((await screen.findAllByText('Page not found')).length).toBeGreaterThan(0);
+  });
+
+  it('enchaîne liste, création, détail et modification avec un vrai data provider', async () => {
+    const user = userEvent.setup();
+    const db = memoryDataProvider({ books: [{ id: 1, title: 'Dune', pages: 412 }] });
+    render(
+      <BncApp
+        config={makeConfig('/books', {
+          resources: [
+            defineResource({
+              name: 'books',
+              fields: {
+                title: { type: 'text', required: true, searchable: true },
+                pages: { type: 'number' },
+              },
+            }),
+          ],
+          dataProvider: db,
+        })}
+      />,
+    );
+    expect(await screen.findByText('Dune')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: /Create/ }));
+    await user.type(await screen.findByLabelText('Title'), 'Hyperion');
+    // Le bouton d'envoi de la page de création s'appelle « Create ».
+    const form = screen.getByLabelText('Title').closest('form')!;
+    await user.click(within(form).getByRole('button', { name: 'Create' }));
+    // Après création, on arrive sur la fiche du nouveau livre.
+    expect(await screen.findByRole('heading', { name: 'Hyperion' })).toBeTruthy();
+    expect((await db.getList({ resource: 'books' })).total).toBe(2);
+    await user.click(screen.getByRole('button', { name: /Edit/ }));
+    const title = await screen.findByLabelText('Title');
+    await waitFor(() => expect((title as HTMLInputElement).value).toBe('Hyperion'));
+    await user.clear(title);
+    await user.type(title, 'Hyperion Cantos');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(async () =>
+      expect((await db.getOne<{ title: string }>({ resource: 'books', id: 2 })).data.title).toBe(
+        'Hyperion Cantos',
+      ),
+    );
   });
 });

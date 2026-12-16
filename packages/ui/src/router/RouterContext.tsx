@@ -11,3 +11,8 @@ export function useRouterAdapter(): RouterAdapter {
   }
   return router;
 }
+
+/** Adaptateur de routing, ou null hors de <BncApp> (composants utilisés seuls). */
+export function useOptionalRouterAdapter(): RouterAdapter | null {
+  return useContext(RouterContext);
+}
