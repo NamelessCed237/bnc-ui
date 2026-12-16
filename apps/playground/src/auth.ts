@@ -1,0 +1,67 @@
+import type { AuthProvider, Identity } from '@bnc/ui';
+
+// Faux backend d'authentification du playground : comptes de démo, session en localStorage.
+// Dans un vrai projet, ces fonctions appellent votre API (JWT, cookies, OAuth…).
+
+export const DEMO_PASSWORD = 'demo';
+
+interface DemoUser extends Identity {
+  roles: string[];
+}
+
+const USERS: DemoUser[] = [
+  { id: 1, name: 'Alice Admin', email: 'admin@demo.test', roles: ['admin'] },
+  { id: 2, name: 'Eddy Editor', email: 'editor@demo.test', roles: ['editor'] },
+  { id: 3, name: 'Vera Viewer', email: 'viewer@demo.test', roles: ['viewer'] },
+];
+
+export const DEMO_ACCOUNTS = USERS.map(({ email, roles }) => ({ email, role: roles[0]! }));
+
+const SESSION_KEY = 'playground-session';
+const PROFILE_KEY = 'playground-profiles';
+
+const wait = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function storedProfiles(): Record<string, Partial<Identity>> {
+  return JSON.parse(localStorage.getItem(PROFILE_KEY) ?? '{}') as Record<string, Partial<Identity>>;
+}
+
+function currentUser(): DemoUser | null {
+  const id = localStorage.getItem(SESSION_KEY);
+  const user = USERS.find((candidate) => String(candidate.id) === id);
+  return user ? { ...user, ...storedProfiles()[String(user.id)] } : null;
+}
+
+export const authProvider: AuthProvider = {
+  async login({ email, password }) {
+    await wait();
+    const user = USERS.find((candidate) => candidate.email === email);
+    if (!user || password !== DEMO_PASSWORD) return { success: false };
+    localStorage.setItem(SESSION_KEY, String(user.id));
+    return { success: true };
+  },
+  async logout() {
+    await wait(100);
+    localStorage.removeItem(SESSION_KEY);
+  },
+  async check() {
+    return { authenticated: currentUser() !== null };
+  },
+  async getIdentity() {
+    const user = currentUser();
+    if (!user) return null;
+    const { roles: _roles, ...identity } = user;
+    return identity;
+  },
+  async getRoles() {
+    return currentUser()?.roles ?? [];
+  },
+  async updateProfile(values) {
+    await wait();
+    const user = currentUser();
+    if (!user) throw new Error('Non connecté');
+    const profiles = storedProfiles();
+    profiles[String(user.id)] = { ...profiles[String(user.id)], ...values };
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
+  },
+};

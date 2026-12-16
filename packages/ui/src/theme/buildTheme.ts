@@ -38,9 +38,20 @@ export function buildThemeConfig(options: ThemeOptions, mode: ResolvedThemeMode)
     ...(mode === 'dark' ? options.darkTokens : {}),
   };
 
+  // En sombre, antd garde la couleur principale pour le texte de l'élément de menu sélectionné :
+  // avec une couleur de marque foncée, il devient illisible sur son fond. Texte clair par défaut,
+  // surchargeable via theme.components.Menu.
+  const components: ThemeConfig['components'] =
+    mode === 'dark'
+      ? {
+          ...options.components,
+          Menu: { itemSelectedColor: 'rgba(255, 255, 255, 0.95)', ...options.components?.Menu },
+        }
+      : options.components;
+
   return {
     algorithm,
     token,
-    ...(options.components ? { components: options.components } : {}),
+    ...(components ? { components } : {}),
   };
 }

@@ -2,7 +2,7 @@
 
 Kit UI réutilisable basé sur Ant Design 6 : dashboard, thème, i18n et resources pilotées par configuration.
 
-> Phase 1 terminée : monorepo, package `@bnc/ui` (thème + i18n) et playground. Le plan complet est dans [docs/phase-0-plan.md](docs/phase-0-plan.md).
+> Phases 1 et 2 terminées : thème, i18n, layout, resources, routing, auth et permissions. Le playground se connecte avec `admin@demo.test`, `editor@demo.test` ou `viewer@demo.test` (mot de passe `demo`). Le plan complet est dans [docs/phase-0-plan.md](docs/phase-0-plan.md).
 
 ## Structure
 

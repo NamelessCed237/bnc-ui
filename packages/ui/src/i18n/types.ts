@@ -10,8 +10,23 @@ export type DeepPartial<T> = {
 /** Forme complète des traductions du package. */
 export type Messages = DeepString<typeof fr>;
 
-/** Traductions d'une langue ajoutée ou surchargée : les clés absentes retombent sur la langue de secours. */
-export type PartialMessages = DeepPartial<Messages>;
+type NestedStrings = { [key: string]: string | NestedStrings };
+
+/** Clés propres au projet hôte, à côté de celles du package. */
+export interface ProjectMessages {
+  /** Libellés des resources : `resources.products.label`, `resources.products.fields.price`… */
+  resources?: Record<string, NestedStrings>;
+  /** Libellés des groupes du menu : `menuGroups.catalog`. */
+  menuGroups?: Record<string, string>;
+  /** Tout autre espace de noms du projet (`app.reports.title`…). */
+  [namespace: string]: unknown;
+}
+
+/**
+ * Traductions d'une langue ajoutée, surchargée ou complétée par le projet.
+ * Les clés du package absentes retombent sur la langue de secours.
+ */
+export type PartialMessages = DeepPartial<Messages> & ProjectMessages;
 
 type Paths<T, Prefix extends string = ''> = {
   [K in keyof T & string]: T[K] extends string ? `${Prefix}${K}` : Paths<T[K], `${Prefix}${K}.`>;

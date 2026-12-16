@@ -100,7 +100,9 @@ export function createBncI18n(options: I18nOptions = {}): BncI18n {
 
   const addMessages = (code: string, messages: PartialMessages | undefined) => {
     if (i18n.hasResourceBundle(code, NAMESPACE)) return;
-    const merged = deepMerge(messages ?? {}, options.overrides?.[code] ?? {});
+    // Traductions du package (fr/en), puis celles du projet, puis ses surcharges.
+    const builtin = (BUILTIN_LOCALES[code]?.messages ?? {}) as PartialMessages;
+    const merged = deepMerge(deepMerge(builtin, messages ?? {}), options.overrides?.[code] ?? {});
     i18n.addResourceBundle(code, NAMESPACE, merged, true, true);
   };
 

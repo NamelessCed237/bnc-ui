@@ -19,4 +19,28 @@ export default defineMessages({
   language: {
     label: 'اللغة',
   },
+  resources: {
+    products: { label: 'المنتجات' },
+    categories: { label: 'الفئات' },
+    orders: { label: 'الطلبات' },
+    invoices: { label: 'الفواتير' },
+    users: { label: 'المستخدمون' },
+  },
+  menuGroups: {
+    catalog: 'الكتالوج',
+    sales: 'المبيعات',
+    admin: 'الإدارة',
+  },
+  layout: {
+    home: 'الرئيسية',
+    profile: 'الملف الشخصي',
+    settings: 'الإعدادات',
+    logout: 'تسجيل الخروج',
+  },
+  auth: {
+    title: 'تسجيل الدخول',
+    email: 'البريد الإلكتروني',
+    password: 'كلمة المرور',
+    submit: 'دخول',
+  },
 });
