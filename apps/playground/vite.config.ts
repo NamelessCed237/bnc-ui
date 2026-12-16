@@ -1,0 +1,20 @@
+import { bnc } from '@bnc/ui/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { theme } from './src/theme.ts';
+
+export default defineConfig({
+  plugins: [react(), bnc({ theme })],
+  resolve: {
+    // Une seule copie de chaque peerDependency, même si le package est lié depuis le monorepo.
+    dedupe: [
+      'react',
+      'react-dom',
+      'antd',
+      '@ant-design/icons',
+      'dayjs',
+      'i18next',
+      'react-i18next',
+    ],
+  },
+});
