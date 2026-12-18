@@ -1,4 +1,4 @@
-import { defineMessages } from '@bnc/ui';
+import { defineMessages } from '@bnc/core';
 
 // Clés propres au projet, ajoutées aux traductions françaises du package.
 export default defineMessages({

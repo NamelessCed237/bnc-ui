@@ -10,8 +10,7 @@ import {
   useT,
 } from '@bnc/ui';
 import { Col, Row } from 'antd';
-import type { Product } from '../resources/catalog';
-import type { Order } from '../resources/sales';
+import type { Order, Product } from 'demo-shared';
 
 /** Route personnalisée (config.routes) : indicateurs et graphiques calculés à partir des données. */
 export function Reports() {

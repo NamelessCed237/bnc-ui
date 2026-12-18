@@ -89,3 +89,11 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
 - **pnpm et Metro** : le bundler d'Expo gère pnpm, mais peut demander un réglage (`node-linker=hoisted` pour l'app mobile).
 - **Vérification** : je ne peux pas lancer de simulateur iOS sous Windows. Je vérifierai le mobile avec Expo en mode web dans le navigateur, avec des tests (`@testing-library/react-native`) et, si un émulateur Android est installé, sur celui-ci. Le test sur un vrai téléphone (Expo Go) restera à faire de votre côté.
 - **Tests** : les tests du mobile tourneront avec Jest (`jest-expo`), car Vitest gère mal React Native.
+
+## Avancement
+
+- **M1** (fait) : `@bnc/core` extrait, web inchangé.
+- **M2** (fait) : `@bnc/native` (thème Paper, i18n et RTL, stockage, connexion, tiroir depuis les
+  resources, liste simple par resource) et `apps/mobile` (Expo SDK 58).
+  `apps/shared` (prévu en M4) est avancé : sans lui, l'app mobile n'aurait pas pu reprendre les
+  resources du playground. React est aligné sur 19.3.0 dans tout le dépôt (version fixée par Expo).

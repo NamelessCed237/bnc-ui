@@ -1,24 +1,30 @@
 import { AppstoreOutlined, BlockOutlined, BarChartOutlined } from '@ant-design/icons';
-import { defineConfig } from '@bnc/ui';
+import { defineConfig, defineResource } from '@bnc/ui';
 import { restDataProvider } from '@bnc/ui/providers/rest';
 import { reactRouter } from '@bnc/ui/router/react-router';
-import { authProvider } from './auth';
-import en from './locales/en';
-import fr from './locales/fr';
+import { categories, createDemoAuthProvider, sharedConfig } from 'demo-shared';
+import { CategoryList } from './pages/CategoryList';
 import { DemoLogin } from './pages/DemoLogin';
 import { Reports } from './pages/Reports';
-import { categories, invoices, orders, products, users } from './resources';
 import { ResourceDemo } from './pages/ResourceDemo';
 import { Showcase } from './Showcase';
 import { theme } from './theme';
 
+// Resources, langues et formats viennent de demo-shared, comme pour l'app mobile.
+// Ici, seulement ce qui est propre au web : thème, routes, pages, locales Ant Design, API REST.
+const { i18n } = sharedConfig;
+
 export default defineConfig({
-  app: { name: 'Playground', logo: '/logo.svg' },
+  ...sharedConfig,
+  app: { ...sharedConfig.app, logo: '/logo.svg' },
   theme,
   router: reactRouter(),
-  authProvider,
+  authProvider: createDemoAuthProvider(),
   dataProvider: restDataProvider({ apiUrl: import.meta.env.VITE_API_URL ?? '/api' }),
-  resources: [products, categories, orders, invoices, users],
+  // La liste des catégories est une page web écrite à la main.
+  resources: sharedConfig.resources.map((resource) =>
+    resource === categories ? defineResource({ ...categories, list: CategoryList }) : resource,
+  ),
   routes: [
     {
       path: '/reports',
@@ -45,30 +51,11 @@ export default defineConfig({
   ],
   pages: { login: DemoLogin },
   i18n: {
-    defaultLocale: 'fr',
-    fallbackLocale: 'en',
+    ...i18n,
     locales: {
-      // Clés du projet ajoutées aux langues fournies par le package.
-      fr: { messages: fr },
-      en: { messages: en },
-      // Langues ajoutées par le projet, chargées à la demande.
-      es: {
-        label: 'Español',
-        messages: () => import('./locales/es'),
-        antd: () => import('antd/locale/es_ES'),
-        dayjs: () => import('dayjs/locale/es'),
-      },
-      ar: {
-        label: 'العربية',
-        messages: () => import('./locales/ar'),
-        antd: () => import('antd/locale/ar_EG'),
-        dayjs: () => import('dayjs/locale/ar'),
-        dir: 'rtl',
-      },
-    },
-    // Surcharge d'une traduction du package, sans le modifier.
-    overrides: {
-      fr: { common: { save: 'Valider' } },
+      ...i18n.locales,
+      es: { ...i18n.locales.es, antd: () => import('antd/locale/es_ES') },
+      ar: { ...i18n.locales.ar, antd: () => import('antd/locale/ar_EG') },
     },
   },
 });

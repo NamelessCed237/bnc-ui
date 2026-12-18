@@ -1,5 +1,4 @@
-import { defineResource } from '@bnc/ui';
-import { CategoryList } from '../pages/CategoryList';
+import { defineResource } from '@bnc/core';
 
 export { products, type Product } from './products';
 
@@ -10,7 +9,7 @@ export interface Category {
   color: string;
 }
 
-// Liste écrite à la main (useList), le reste généré : création en modal, fiche avec ses produits.
+// Création en modal, fiche avec ses produits. Le web remplace la liste par une page écrite à la main.
 export const categories = defineResource<Category>({
   name: 'categories',
   icon: 'tag-multiple',
@@ -24,7 +23,6 @@ export const categories = defineResource<Category>({
   relations: {
     products: { type: 'hasMany', resource: 'products', foreignKey: 'categoryId' },
   },
-  list: CategoryList,
   create: { mode: 'modal' },
   edit: { mode: 'modal' },
   access: {

@@ -76,6 +76,7 @@ export const en: Messages = {
     appearance: 'Appearance',
     appearanceDescription: 'Choose the interface theme.',
     language: 'Language',
+    restartForDirection: 'Restart the app to apply the reading direction.',
     languageDescription: 'Language of the interface, dates and numbers.',
   },
   errors: {
@@ -105,6 +106,7 @@ export const en: Messages = {
       sortBy: 'Sort by',
       sortAsc: '{{field}} (ascending)',
       sortDesc: '{{field}} (descending)',
+      loadMore: 'Show more',
       columns: 'Columns',
       resetColumns: 'Default columns',
       applyFilter: 'Filter',

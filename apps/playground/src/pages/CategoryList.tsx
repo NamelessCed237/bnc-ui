@@ -10,7 +10,7 @@ import {
   useT,
 } from '@bnc/ui';
 import { Badge, Button, Card, Col, Row, Skeleton, Typography } from 'antd';
-import type { Category } from '../resources/catalog';
+import type { Category } from 'demo-shared';
 
 /**
  * Page de liste écrite à la main : elle lit les données avec `useList` et garde

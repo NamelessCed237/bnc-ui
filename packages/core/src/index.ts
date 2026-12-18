@@ -5,12 +5,14 @@
 // Configuration partagée
 export * from './config';
 export * from './storage';
+export { BncCoreProviders } from './BncCoreProviders';
 
 // Resources
 export * from './resources/types';
 export * from './resources/defineResource';
 export * from './resources/registry';
 export * from './resources/RegistryContext';
+export * from './resources/menu';
 export * from './text';
 
 // Auth et permissions

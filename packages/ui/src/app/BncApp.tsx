@@ -1,15 +1,5 @@
-import { useCallback, useMemo, type ReactNode } from 'react';
-import {
-  AccessProvider,
-  AuthContextProvider,
-  createResourceRegistry,
-  DataRoot,
-  RegistryProvider,
-  RouterContext,
-  useAuth,
-  useResourceRegistry,
-  useRouterAdapter,
-} from '@bnc/core';
+import { useMemo, type ReactNode } from 'react';
+import { BncCoreProviders, RouterContext, useResourceRegistry, useRouterAdapter } from '@bnc/core';
 import { PageMetaProvider } from '../layout/PageMeta';
 import { BncProvider, useBncConfig } from './BncProvider';
 import type { BncConfig } from './config';
@@ -21,29 +11,6 @@ function AppRoutes() {
   const { Routes } = useRouterAdapter();
   const routes = useMemo(() => buildRoutes(config, registry), [config, registry]);
   return <Routes routes={routes} />;
-}
-
-/** Données : providers de la config ; une erreur passe par `authProvider.onError` (ex. 401 → déconnexion). */
-function AppData({ config, children }: { config: BncConfig; children: ReactNode }) {
-  const { provider, logout } = useAuth();
-  const onError = useCallback(
-    (error: unknown) => {
-      void provider?.onError?.(error).then((result) => {
-        if (result.logout) void logout();
-      });
-    },
-    [provider, logout],
-  );
-  return (
-    <DataRoot
-      dataProvider={config.dataProvider}
-      dataProviders={config.dataProviders}
-      queryClient={config.queryClient}
-      onError={onError}
-    >
-      {children}
-    </DataRoot>
-  );
 }
 
 export interface BncAppProps {
@@ -63,24 +30,17 @@ export function BncApp({ config, fallback }: BncAppProps) {
       '[bnc-ui] <BncApp> a besoin d’un routeur : ajoutez `router: reactRouter()` dans bnc.config.ts.',
     );
   }
-  const registry = useMemo(() => createResourceRegistry(config.resources), [config.resources]);
   const { Provider: RouterRoot } = router;
 
   return (
     <BncProvider config={config} fallback={fallback}>
       <RouterContext.Provider value={router}>
         <RouterRoot>
-          <AuthContextProvider provider={config.authProvider}>
-            <RegistryProvider registry={registry}>
-              <AppData config={config}>
-                <AccessProvider registry={registry}>
-                  <PageMetaProvider>
-                    <AppRoutes />
-                  </PageMetaProvider>
-                </AccessProvider>
-              </AppData>
-            </RegistryProvider>
-          </AuthContextProvider>
+          <BncCoreProviders config={config}>
+            <PageMetaProvider>
+              <AppRoutes />
+            </PageMetaProvider>
+          </BncCoreProviders>
         </RouterRoot>
       </RouterContext.Provider>
     </BncProvider>

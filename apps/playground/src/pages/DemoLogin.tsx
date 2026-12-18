@@ -1,6 +1,6 @@
 import { LoginPage, useT } from '@bnc/ui';
 import { Alert, Tag, Typography } from 'antd';
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../auth';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from 'demo-shared';
 
 /** Page de connexion du package, complétée par la liste des comptes de démo. */
 export function DemoLogin() {

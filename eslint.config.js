@@ -5,7 +5,15 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.expo/**',
+      '**/dist-web/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -27,9 +35,10 @@ export default tseslint.config(
     rules: { 'react-refresh/only-export-components': ['warn', { allowConstantExport: true }] },
   },
   {
-    // Définitions de resources : de la configuration, pas des composants.
-    files: ['apps/playground/src/resources/**/*.tsx'],
-    rules: { 'react-refresh/only-export-components': 'off' },
+    // Configuration Metro d'Expo : CommonJS.
+    files: ['apps/mobile/metro.config.js'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
     files: ['**/*.config.{js,ts}', '**/scripts/**'],

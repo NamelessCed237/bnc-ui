@@ -1,7 +1,7 @@
 import type { CrudFilter, FilterOperator, GetListParams, HttpError } from '@bnc/ui';
 import { memoryDataProvider } from '@bnc/ui/providers/memory';
 import { delay, http, HttpResponse } from 'msw';
-import { seed } from './seed';
+import { seed } from 'demo-shared';
 
 // Faux backend REST du playground (conventions json-server / Refine simple-rest).
 // Les données vivent dans le navigateur (localStorage) : les modifications survivent au rechargement.

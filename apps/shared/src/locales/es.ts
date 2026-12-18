@@ -1,4 +1,4 @@
-import { defineMessages } from '@bnc/ui';
+import { defineMessages } from '@bnc/core';
 
 // Langue ajoutée par le projet hôte, sans modifier le package.
 export default defineMessages({
@@ -173,6 +173,7 @@ export default defineMessages({
     appearanceDescription: 'Elige el tema de la interfaz.',
     language: 'Idioma',
     languageDescription: 'Idioma de la interfaz, las fechas y los números.',
+    restartForDirection: 'Reinicie la aplicación para aplicar el sentido de lectura.',
   },
   errors: {
     notFoundTitle: 'Página no encontrada',
@@ -196,6 +197,7 @@ export default defineMessages({
       sortBy: 'Ordenar por',
       sortAsc: '{{field}} (ascendente)',
       sortDesc: '{{field}} (descendente)',
+      loadMore: 'Mostrar más',
       columns: 'Columnas',
       resetColumns: 'Columnas por defecto',
       applyFilter: 'Filtrar',

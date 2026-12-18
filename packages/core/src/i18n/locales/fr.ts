@@ -76,6 +76,7 @@ export const fr = {
     appearanceDescription: 'Choisissez le thème de l’interface.',
     language: 'Langue',
     languageDescription: 'Langue de l’interface, des dates et des nombres.',
+    restartForDirection: 'Redémarrez l’application pour appliquer le sens de lecture.',
   },
   errors: {
     notFoundTitle: 'Page introuvable',
@@ -104,6 +105,7 @@ export const fr = {
       sortBy: 'Trier par',
       sortAsc: '{{field}} (croissant)',
       sortDesc: '{{field}} (décroissant)',
+      loadMore: 'Afficher plus',
       columns: 'Colonnes',
       resetColumns: 'Colonnes par défaut',
       applyFilter: 'Filtrer',

@@ -1,4 +1,4 @@
-import { defineResource } from '@bnc/ui';
+import { defineResource } from '@bnc/core';
 
 export interface Order {
   id: number;
