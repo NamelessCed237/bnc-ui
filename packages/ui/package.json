@@ -3,6 +3,24 @@
   "version": "0.1.0",
   "description": "Kit UI réutilisable basé sur Ant Design : dashboard, thème, i18n et resources pilotées par configuration.",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "antd",
+    "ant-design",
+    "dashboard",
+    "admin",
+    "crud",
+    "i18n"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamelessCed237/bnc-ui.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://github.com/NamelessCed237/bnc-ui#readme",
+  "bugs": {
+    "url": "https://github.com/NamelessCed237/bnc-ui/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -39,7 +57,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsup && tsc -p tsconfig.build.json",
+    "build": "tsup && tsc -p tsconfig.build.json && node scripts/fix-dts-extensions.mjs",
     "dev": "tsup --watch --onSuccess \"tsc -p tsconfig.build.json\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
@@ -84,5 +102,8 @@
     "typescript": "~6.0.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
