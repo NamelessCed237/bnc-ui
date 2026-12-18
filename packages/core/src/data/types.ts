@@ -1,4 +1,4 @@
-import type { Id } from '../core/resources/types';
+import type { Id } from '../resources/types';
 
 export type { Id };
 

@@ -1,4 +1,3 @@
-import type { Locale } from 'antd/es/locale';
 import {
   createContext,
   useCallback,
@@ -9,14 +8,16 @@ import {
   type ReactNode,
 } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
+import { writeStorage } from '../storage';
 import { applyLocale, createBncI18n, type BncI18n, type LocaleInfo } from './createI18n';
-import type { I18nOptions, LoadedLocale, MessageKey, TextDirection } from './types';
+import type { I18nOptions, I18nPlatform, LoadedLocale, MessageKey, TextDirection } from './types';
 
 export interface LocaleContextValue {
   locale: string;
   direction: TextDirection;
   locales: LocaleInfo[];
-  antdLocale: Locale | undefined;
+  /** Locale Ant Design chargée (web), sinon undefined. */
+  antdLocale: unknown;
   /** Change la langue (charge ses ressources si besoin) et mémorise le choix. */
   setLocale: (code: string) => Promise<void>;
 }
@@ -25,6 +26,8 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export interface I18nProviderProps {
   options?: I18nOptions;
+  /** Apports de la plateforme (web, mobile). */
+  platform?: I18nPlatform;
   /** Affiché pendant le chargement initial d'une langue asynchrone. */
   fallback?: ReactNode;
   children: ReactNode;
@@ -40,8 +43,8 @@ function loadInitial(bnc: BncI18n): { initial: string; loaded: LoadedLocale | nu
   return { initial, loaded };
 }
 
-export function I18nProvider({ options, fallback = null, children }: I18nProviderProps) {
-  const [bnc] = useState(() => createBncI18n(options));
+export function I18nProvider({ options, platform, fallback = null, children }: I18nProviderProps) {
+  const [bnc] = useState(() => createBncI18n(options, platform));
   const [start] = useState(() => loadInitial(bnc));
   const [loaded, setLoaded] = useState<LoadedLocale | null>(start.loaded);
 
@@ -75,11 +78,7 @@ export function I18nProvider({ options, fallback = null, children }: I18nProvide
       const next = await bnc.requestLocale(code);
       if (!next) return; // un changement plus récent a eu lieu
       activate(next);
-      try {
-        window.localStorage.setItem(bnc.storageKey, code);
-      } catch {
-        // localStorage indisponible
-      }
+      writeStorage(bnc.storage, bnc.storageKey, code);
     },
     [bnc, activate],
   );

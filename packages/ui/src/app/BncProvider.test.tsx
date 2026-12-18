@@ -3,7 +3,7 @@ import { DatePicker } from 'antd';
 import { describe, expect, it } from 'vitest';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
-import { useLocale, useT } from '../i18n/I18nProvider';
+import { useLocale, useT } from '@bnc/core';
 import { useThemeMode } from '../theme/ThemeProvider';
 import { BncProvider } from './BncProvider';
 import { defineConfig } from './config';

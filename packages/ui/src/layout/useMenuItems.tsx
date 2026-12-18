@@ -2,11 +2,16 @@ import { HomeOutlined } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import { useMemo, type ReactNode } from 'react';
 import { useBncConfig } from '../app/BncProvider';
-import { evaluateRule, useAccess } from '../core/access/AccessContext';
-import { useAuth } from '../core/auth/AuthContext';
-import { useResourceLabel, useResourceRegistry } from '../core/resources/RegistryContext';
-import { useResolveText } from '../core/text';
-import { useT } from '../i18n/I18nProvider';
+import { useIconResolver } from '../icons';
+import {
+  evaluateRule,
+  useAccess,
+  useAuth,
+  useResolveText,
+  useResourceLabel,
+  useResourceRegistry,
+  useT,
+} from '@bnc/core';
 
 type MenuItem = NonNullable<MenuProps['items']>[number];
 
@@ -97,6 +102,7 @@ export function useMenuEntries(): MenuEntry[] {
   const t = useT();
   const resolve = useResolveText();
   const resourceLabel = useResourceLabel();
+  const iconOf = useIconResolver();
 
   return useMemo(() => {
     const entries: MenuEntry[] = [];
@@ -115,7 +121,7 @@ export function useMenuEntries(): MenuEntry[] {
         key: resource.path,
         path: resource.path,
         label: resourceLabel(resource),
-        icon: resource.icon,
+        icon: iconOf(resource.icon),
         order: resource.menu?.order ?? 1000 + index,
         group: resource.menu?.group,
         parent: resource.menu?.parent,
@@ -129,13 +135,13 @@ export function useMenuEntries(): MenuEntry[] {
         key: route.path,
         path: route.path,
         label: resolve(route.label),
-        icon: route.icon,
+        icon: iconOf(route.icon),
         order: route.menu?.order ?? 2000 + index,
         group: route.menu?.group,
       });
     });
     return entries;
-  }, [config, registry, can, roles, t, resolve, resourceLabel]);
+  }, [config, registry, can, roles, t, resolve, resourceLabel, iconOf]);
 }
 
 export function useMenuItems(): { items: MenuItem[]; entries: MenuEntry[] } {

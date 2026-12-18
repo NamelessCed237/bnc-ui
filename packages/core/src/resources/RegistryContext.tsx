@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
-import { useT } from '../../i18n/I18nProvider';
+import { useT } from '../i18n/I18nProvider';
 import { humanize, useResolveText } from '../text';
 import type { AnyResource, ResourceRegistry } from './registry';
 import type { Id, PageAction } from './types';

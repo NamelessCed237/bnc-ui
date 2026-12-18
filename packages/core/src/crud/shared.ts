@@ -1,7 +1,7 @@
-import type { AnyResource } from '../../core/resources/registry';
-import type { FormConfig, ShowConfig } from '../../core/resources/types';
-import { useResourceRegistry } from '../../core/resources/RegistryContext';
-import { useRouterAdapter } from '../../router/RouterContext';
+import type { AnyResource } from '../resources/registry';
+import type { FormConfig, ShowConfig } from '../resources/types';
+import { useResourceRegistry } from '../resources/RegistryContext';
+import { useRouterAdapter } from '../router/RouterContext';
 
 type Row = Record<string, unknown>;
 

@@ -1,7 +1,13 @@
 import { FileOutlined } from '@ant-design/icons';
 import { Image, Space, Tag, Typography } from 'antd';
-import { useT } from '../i18n/I18nProvider';
-import { isEmpty, useFieldOptions, useFieldText, useFormatters, type AnyField } from './helpers';
+import {
+  type AnyField,
+  isEmpty,
+  useFieldOptions,
+  useFieldText,
+  useFormatters,
+  useT,
+} from '@bnc/core';
 import { RelationValue, useRelationTarget } from './relations';
 
 export interface FieldValueProps {

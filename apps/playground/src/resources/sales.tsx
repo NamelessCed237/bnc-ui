@@ -1,4 +1,3 @@
-import { FileTextOutlined, ShoppingCartOutlined } from '@ant-design/icons';
 import { defineResource } from '@bnc/ui';
 
 export interface Order {
@@ -13,7 +12,7 @@ export interface Order {
 // Commandes : lecture seule (pas de création ni d'édition), factures liées sur la fiche.
 export const orders = defineResource<Order>({
   name: 'orders',
-  icon: <ShoppingCartOutlined />,
+  icon: 'cart',
   menu: { order: 30, group: 'sales' },
   recordTitle: (order) => order.reference,
   fields: {
@@ -59,7 +58,7 @@ export interface Invoice {
 // Factures : imbriquées sous Commandes dans le menu.
 export const invoices = defineResource<Invoice>({
   name: 'invoices',
-  icon: <FileTextOutlined />,
+  icon: 'file-document',
   menu: { group: 'sales', parent: 'orders' },
   recordTitle: (invoice) => invoice.number,
   fields: {

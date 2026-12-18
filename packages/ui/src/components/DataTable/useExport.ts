@@ -1,18 +1,21 @@
 import { App } from 'antd';
 import { useState } from 'react';
-import { useOptionalResourceRegistry } from '../../core/resources/RegistryContext';
-import type { Id } from '../../core/resources/types';
-import { fetchMany, useProviderResolver } from '../../data/hooks';
-import type { CrudFilter, CrudSort } from '../../data/types';
 import {
+  type AnyField,
+  type CrudFilter,
+  type CrudSort,
+  fetchMany,
+  type Id,
   normalizeOptions,
   recordLabel,
   useFieldText,
   useFormatters,
-  type AnyField,
-} from '../../fields/helpers';
+  useLocale,
+  useOptionalResourceRegistry,
+  useProviderResolver,
+  useT,
+} from '@bnc/core';
 import { resolveRelationTarget } from '../../fields/relations';
-import { useLocale, useT } from '../../i18n/I18nProvider';
 import { csvSeparator, downloadBlob, toCsv, toXlsx, type Cell } from '../../utils/export';
 
 const MAX_ROWS = 10_000;

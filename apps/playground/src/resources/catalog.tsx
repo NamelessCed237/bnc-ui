@@ -1,4 +1,3 @@
-import { TagsOutlined } from '@ant-design/icons';
 import { defineResource } from '@bnc/ui';
 import { CategoryList } from '../pages/CategoryList';
 
@@ -14,7 +13,7 @@ export interface Category {
 // Liste écrite à la main (useList), le reste généré : création en modal, fiche avec ses produits.
 export const categories = defineResource<Category>({
   name: 'categories',
-  icon: <TagsOutlined />,
+  icon: 'tag-multiple',
   menu: { order: 20, group: 'catalog' },
   recordTitle: (category) => category.name,
   fields: {

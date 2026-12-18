@@ -1,6 +1,5 @@
 import { Button, Result } from 'antd';
-import { useT } from '../i18n/I18nProvider';
-import { useRouterAdapter } from '../router/RouterContext';
+import { useRouterAdapter, useT } from '@bnc/core';
 
 function BackHome() {
   const t = useT();

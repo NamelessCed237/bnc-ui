@@ -1,11 +1,16 @@
 import { useCallback, useMemo, type ReactNode } from 'react';
-import { AccessProvider } from '../core/access/AccessContext';
-import { AuthContextProvider, useAuth } from '../core/auth/AuthContext';
-import { DataRoot } from '../data/DataContext';
-import { createResourceRegistry } from '../core/resources/registry';
-import { RegistryProvider, useResourceRegistry } from '../core/resources/RegistryContext';
+import {
+  AccessProvider,
+  AuthContextProvider,
+  createResourceRegistry,
+  DataRoot,
+  RegistryProvider,
+  RouterContext,
+  useAuth,
+  useResourceRegistry,
+  useRouterAdapter,
+} from '@bnc/core';
 import { PageMetaProvider } from '../layout/PageMeta';
-import { RouterContext, useRouterAdapter } from '../router/RouterContext';
 import { BncProvider, useBncConfig } from './BncProvider';
 import type { BncConfig } from './config';
 import { buildRoutes } from './routes';

@@ -3,7 +3,15 @@ import dayjs from 'dayjs';
 import { describe, expect, it } from 'vitest';
 import { createBncI18n } from './createI18n';
 import { I18nProvider, useLocale, useT } from './I18nProvider';
-import type { I18nOptions } from './types';
+import type { I18nOptions, I18nPlatform } from './types';
+
+/** Comme la plateforme web : la langue active se reflète sur <html>. */
+const documentPlatform: I18nPlatform = {
+  onApply: (loaded) => {
+    document.documentElement.lang = loaded.code;
+    document.documentElement.dir = loaded.dir;
+  },
+};
 
 const hostOptions: I18nOptions = {
   defaultLocale: 'fr',
@@ -58,7 +66,7 @@ describe('createBncI18n', () => {
 describe('I18nProvider', () => {
   it('rend directement dans la langue par défaut, avec les surcharges du projet', () => {
     render(
-      <I18nProvider options={hostOptions}>
+      <I18nProvider options={hostOptions} platform={documentPlatform}>
         <Probe />
       </I18nProvider>,
     );
@@ -70,7 +78,7 @@ describe('I18nProvider', () => {
 
   it('charge une langue ajoutée par l’hôte, complète les clés manquantes et synchronise dayjs', async () => {
     render(
-      <I18nProvider options={hostOptions}>
+      <I18nProvider options={hostOptions} platform={documentPlatform}>
         <Probe />
       </I18nProvider>,
     );
@@ -84,7 +92,7 @@ describe('I18nProvider', () => {
 
   it('passe en RTL pour une langue déclarée rtl', async () => {
     render(
-      <I18nProvider options={hostOptions}>
+      <I18nProvider options={hostOptions} platform={documentPlatform}>
         <Probe />
       </I18nProvider>,
     );
@@ -98,7 +106,11 @@ describe('I18nProvider', () => {
   it('attend le chargement quand la langue de départ est asynchrone', async () => {
     localStorage.setItem('bnc-locale', 'es');
     render(
-      <I18nProvider options={hostOptions} fallback={<span>chargement</span>}>
+      <I18nProvider
+        options={hostOptions}
+        platform={documentPlatform}
+        fallback={<span>chargement</span>}
+      >
         <Probe />
       </I18nProvider>,
     );

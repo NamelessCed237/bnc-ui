@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: {
     // Une seule copie de chaque peerDependency, même si le package est lié depuis le monorepo.
     dedupe: [
+      '@bnc/core',
       'react',
       'react-dom',
       'antd',

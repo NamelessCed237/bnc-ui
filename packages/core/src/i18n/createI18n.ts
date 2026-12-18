@@ -1,14 +1,13 @@
-import type { Locale } from 'antd/es/locale';
-import enUSModule from 'antd/locale/en_US';
-import frFRModule from 'antd/locale/fr_FR';
 import dayjs from 'dayjs';
 import 'dayjs/locale/fr';
 import { createInstance, type i18n as I18nInstance } from 'i18next';
+import { defaultStorage, readStorage, type KeyValueStorage } from '../storage';
 import { deepMerge } from '../utils/deepMerge';
 import { en } from './locales/en';
 import { fr } from './locales/fr';
 import type {
   I18nOptions,
+  I18nPlatform,
   LoadedLocale,
   LocaleDefinition,
   MaybeLoader,
@@ -18,7 +17,7 @@ import type {
 export const DEFAULT_LOCALE_STORAGE_KEY = 'bnc-locale';
 const NAMESPACE = 'translation';
 
-/** Les modules CJS d'antd arrivent parfois enveloppés dans `{ default }` selon le bundler. */
+/** Les modules CJS (locales antd, dayjs) arrivent parfois enveloppés dans `{ default }` selon le bundler. */
 function unwrap<T>(mod: T | { default: T }): T {
   if (mod && typeof mod === 'object' && 'default' in mod) {
     return unwrap((mod as { default: T }).default);
@@ -27,8 +26,8 @@ function unwrap<T>(mod: T | { default: T }): T {
 }
 
 const BUILTIN_LOCALES: Record<string, LocaleDefinition> = {
-  fr: { label: 'Français', messages: fr, antd: unwrap(frFRModule as Locale), dayjsName: 'fr' },
-  en: { label: 'English', messages: en, antd: unwrap(enUSModule as Locale), dayjsName: 'en' },
+  fr: { label: 'Français', messages: fr, dayjsName: 'fr' },
+  en: { label: 'English', messages: en, dayjsName: 'en' },
 };
 
 function isLoader<T>(
@@ -53,9 +52,11 @@ export interface BncI18n {
   defaultLocale: string;
   fallbackLocale: string;
   storageKey: string;
+  storage: KeyValueStorage;
+  platform: I18nPlatform;
   locales: LocaleInfo[];
   hasLocale: (code: string) => boolean;
-  /** Langue de départ : mémorisée, sinon celle du navigateur, sinon la langue par défaut. */
+  /** Langue de départ : mémorisée, sinon celle de l'appareil, sinon la langue par défaut. */
   detectInitialLocale: () => string;
   /** Charge une langue sans délai si toutes ses ressources sont déjà disponibles, sinon renvoie null. */
   loadLocaleSync: (code: string) => LoadedLocale | null;
@@ -67,14 +68,18 @@ export interface BncI18n {
   requestLocale: (code: string) => Promise<LoadedLocale | null>;
 }
 
-export function createBncI18n(options: I18nOptions = {}): BncI18n {
+export function createBncI18n(options: I18nOptions = {}, platform: I18nPlatform = {}): BncI18n {
   const defaultLocale = options.defaultLocale ?? 'fr';
   const fallbackLocale = options.fallbackLocale ?? 'en';
   const storageKey = options.storageKey ?? DEFAULT_LOCALE_STORAGE_KEY;
+  const storage = platform.storage ?? defaultStorage();
 
+  // Langues du core, complétées par la plateforme (locales antd…), puis par le projet.
   const registry: Record<string, LocaleDefinition> = { ...BUILTIN_LOCALES };
-  for (const [code, definition] of Object.entries(options.locales ?? {})) {
-    registry[code] = { label: code, ...registry[code], ...definition } as LocaleDefinition;
+  for (const source of [platform.locales, options.locales]) {
+    for (const [code, definition] of Object.entries(source ?? {})) {
+      registry[code] = { label: code, ...registry[code], ...definition } as LocaleDefinition;
+    }
   }
 
   const i18n = createInstance();
@@ -106,11 +111,7 @@ export function createBncI18n(options: I18nOptions = {}): BncI18n {
     i18n.addResourceBundle(code, NAMESPACE, merged, true, true);
   };
 
-  const toLoaded = (
-    code: string,
-    antdLocale: Locale | undefined,
-    dayjsName: string,
-  ): LoadedLocale => ({
+  const toLoaded = (code: string, antdLocale: unknown, dayjsName: string): LoadedLocale => ({
     code,
     antdLocale,
     dayjsName,
@@ -146,14 +147,10 @@ export function createBncI18n(options: I18nOptions = {}): BncI18n {
   };
 
   const detectInitialLocale = (): string => {
-    try {
-      const stored = window.localStorage.getItem(storageKey);
-      if (stored && hasLocale(stored)) return stored;
-    } catch {
-      // localStorage indisponible
-    }
-    if (options.detectBrowserLocale !== false && typeof navigator !== 'undefined') {
-      for (const language of navigator.languages ?? [navigator.language]) {
+    const stored = readStorage(storage, storageKey);
+    if (stored && hasLocale(stored)) return stored;
+    if (options.detectBrowserLocale !== false) {
+      for (const language of preferredLocales(platform)) {
         if (!language) continue;
         if (hasLocale(language)) return language;
         const base = language.split('-')[0];
@@ -168,6 +165,8 @@ export function createBncI18n(options: I18nOptions = {}): BncI18n {
     defaultLocale,
     fallbackLocale,
     storageKey,
+    storage,
+    platform,
     locales: Object.entries(registry).map(([code, definition]) => ({
       code,
       label: definition.label,
@@ -181,12 +180,17 @@ export function createBncI18n(options: I18nOptions = {}): BncI18n {
   };
 }
 
-/** Applique la langue chargée aux éléments globaux : i18next, dayjs et la balise <html>. */
+/** Langues préférées : celles fournies par la plateforme, sinon celles du navigateur. */
+function preferredLocales(platform: I18nPlatform): readonly string[] {
+  if (platform.preferredLocales) return platform.preferredLocales();
+  const nav = (globalThis as { navigator?: { languages?: readonly string[]; language?: string } })
+    .navigator;
+  return nav?.languages ?? (nav?.language ? [nav.language] : []);
+}
+
+/** Applique la langue chargée : i18next, dayjs, puis ce que la plateforme en fait (document, RTL…). */
 export function applyLocale(bnc: BncI18n, loaded: LoadedLocale): void {
   void bnc.i18n.changeLanguage(loaded.code);
   dayjs.locale(loaded.dayjsName);
-  if (typeof document !== 'undefined') {
-    document.documentElement.lang = loaded.code;
-    document.documentElement.dir = loaded.dir;
-  }
+  bnc.platform.onApply?.(loaded);
 }

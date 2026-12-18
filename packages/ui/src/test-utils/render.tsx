@@ -2,8 +2,7 @@ import { render, type RenderResult } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { BncProvider } from '../app/BncProvider';
 import { defineConfig } from '../app/config';
-import { DataRoot } from '../data/DataContext';
-import type { DataProvider } from '../data/types';
+import { type DataProvider, DataRoot } from '@bnc/core';
 
 const config = defineConfig({
   app: { name: 'Test' },

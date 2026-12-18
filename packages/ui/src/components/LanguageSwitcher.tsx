@@ -1,7 +1,7 @@
 import { GlobalOutlined } from '@ant-design/icons';
 import { Select } from 'antd';
 import { useState, type CSSProperties } from 'react';
-import { useLocale, useT } from '../i18n/I18nProvider';
+import { useLocale, useT } from '@bnc/core';
 
 export interface LanguageSwitcherProps {
   size?: 'small' | 'middle' | 'large';

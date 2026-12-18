@@ -11,9 +11,14 @@ import {
 } from 'antd';
 import dayjs from 'dayjs';
 import { useState } from 'react';
-import { useDataProviders } from '../data/DataContext';
-import { useT } from '../i18n/I18nProvider';
-import { useFieldOptions, useFieldText, useFormatters, type AnyField } from './helpers';
+import {
+  type AnyField,
+  useDataProviders,
+  useFieldOptions,
+  useFieldText,
+  useFormatters,
+  useT,
+} from '@bnc/core';
 import { RelationSelect, useRelationTarget } from './relations';
 
 export interface FieldInputProps {

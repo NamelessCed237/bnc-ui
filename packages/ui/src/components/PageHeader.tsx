@@ -1,8 +1,7 @@
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import { Button, Flex, Typography } from 'antd';
 import type { ReactNode } from 'react';
-import { useT } from '../i18n/I18nProvider';
-import { useRouterAdapter } from '../router/RouterContext';
+import { useRouterAdapter, useT } from '@bnc/core';
 
 export interface PageHeaderProps {
   title: ReactNode;

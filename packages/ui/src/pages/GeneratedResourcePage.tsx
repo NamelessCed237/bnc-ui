@@ -1,4 +1,4 @@
-import { useResourcePage } from '../core/resources/RegistryContext';
+import { useResourcePage } from '@bnc/core';
 import { FormPage } from './crud/FormPage';
 import { ListPage } from './crud/ListPage';
 import { ShowPage } from './crud/ShowPage';

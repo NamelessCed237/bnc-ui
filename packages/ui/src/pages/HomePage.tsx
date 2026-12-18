@@ -1,10 +1,15 @@
 import { AppstoreOutlined, ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
 import { Card, Col, Empty, Flex, Row, Typography, theme } from 'antd';
-import { useAuth } from '../core/auth/AuthContext';
-import { useAccess } from '../core/access/AccessContext';
-import { useResourceLabel, useResourceRegistry } from '../core/resources/RegistryContext';
-import { useLocale, useT } from '../i18n/I18nProvider';
-import { useRouterAdapter } from '../router/RouterContext';
+import {
+  useAccess,
+  useAuth,
+  useLocale,
+  useResourceLabel,
+  useResourceRegistry,
+  useRouterAdapter,
+  useT,
+} from '@bnc/core';
+import { useIconResolver } from '../icons';
 
 /** Accueil par défaut : message de bienvenue et raccourcis vers les resources accessibles. */
 export function HomePage() {
@@ -12,6 +17,7 @@ export function HomePage() {
   const registry = useResourceRegistry();
   const { can } = useAccess();
   const label = useResourceLabel();
+  const iconOf = useIconResolver();
   const { Link } = useRouterAdapter();
   const { token } = theme.useToken();
   const t = useT();
@@ -53,7 +59,7 @@ export function HomePage() {
                         flexShrink: 0,
                       }}
                     >
-                      {resource.icon ?? <AppstoreOutlined />}
+                      {iconOf(resource.icon) ?? <AppstoreOutlined />}
                     </Flex>
                     <Typography.Text strong style={{ flex: 1 }} ellipsis>
                       {label(resource)}

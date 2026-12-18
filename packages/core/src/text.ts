@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useLocale, useT } from '../i18n/I18nProvider';
+import { useLocale, useT } from './i18n/I18nProvider';
 
 /**
  * Texte affichable : clé de traduction, texte littéral, ou valeur par langue

@@ -30,46 +30,48 @@ import {
   type TableProps,
 } from 'antd';
 import { useState, type MouseEvent, type ReactElement, type ReactNode } from 'react';
-import { useCanFn } from '../../core/access/AccessContext';
-import { useOptionalResourceRegistry } from '../../core/resources/RegistryContext';
-import type { AnyResource } from '../../core/resources/registry';
-import type {
-  BulkActionConfig,
-  ColumnConfig,
-  Id,
-  ListConfig,
-  ResourceActions,
-  RowActionConfig,
-  ToolbarActionConfig,
-} from '../../core/resources/types';
-import { useResolveText } from '../../core/text';
 import {
+  type AnyField,
+  type AnyResource,
+  type BulkActionConfig,
+  type ColumnConfig,
+  type CrudFilter,
+  type CrudSort,
   dataKeys,
   fetchMany,
+  type Id,
+  type ListConfig,
+  pickFields,
+  recordLabel,
+  type ResourceActions,
+  type RowActionConfig,
+  type TableState,
+  type ToolbarActionConfig,
+  useCanFn,
   useDelete,
   useDeleteMany,
+  useFieldText,
   useInvalidate,
   useList,
+  useOptionalResourceRegistry,
+  useOptionalRouterAdapter,
   useProviderResolver,
+  useResolveText,
+  useT,
+  useTableState,
   useUpdate,
   useUpdateMany,
-} from '../../data/hooks';
-import type { CrudFilter, CrudSort } from '../../data/types';
-import { FieldValue } from '../../fields/FieldValue';
-import { pickFields, recordLabel, useFieldText, type AnyField } from '../../fields/helpers';
-import { RelationLabelsProvider, relationKey, resolveRelationTarget } from '../../fields/relations';
-import { useT } from '../../i18n/I18nProvider';
-import { useOptionalRouterAdapter } from '../../router/RouterContext';
-import {
   cleanFilterValues,
   filterKind,
-  FilterDropdown,
   staticFilterOptions,
   toCrudFilters,
-} from './filters';
+} from '@bnc/core';
+import { FieldValue } from '../../fields/FieldValue';
+import { RelationLabelsProvider, relationKey, resolveRelationTarget } from '../../fields/relations';
+import { FilterDropdown } from './filters';
+import { useIconResolver } from '../../icons';
 import { CardList } from './CardList';
 import { ResourceFilters } from './ResourceFilters';
-import { useTableState, type TableState } from './state';
 import { useExport } from './useExport';
 
 type Row = Record<string, unknown>;
@@ -160,6 +162,7 @@ function defaultColumns(definitions: Record<string, AnyField>): string[] {
  * actions par ligne et groupées, export CSV / Excel.
  */
 export function DataTable(props: DataTableProps) {
+  const iconOf = useIconResolver();
   const { resource: resourceName } = props;
   const t = useT();
   const resolve = useResolveText();
@@ -382,7 +385,7 @@ export function DataTable(props: DataTableProps) {
         type="text"
         size="small"
         danger={action.danger}
-        icon={action.icon}
+        icon={iconOf(action.icon)}
         aria-label={label}
         onClick={action.confirm ? undefined : () => void run()}
       >
@@ -669,7 +672,7 @@ export function DataTable(props: DataTableProps) {
             typeof action === 'string' ? null : (
               <Button
                 key={action.key}
-                icon={action.icon}
+                icon={iconOf(action.icon)}
                 onClick={() => action.onClick({ navigate: (to) => go(to), refresh })}
               >
                 {actionLabel(action)}
@@ -766,7 +769,7 @@ export function DataTable(props: DataTableProps) {
                 key={action.key}
                 size="small"
                 danger={action.danger}
-                icon={action.icon}
+                icon={iconOf(action.icon)}
                 onClick={() => runBulk(action)}
               >
                 {actionLabel(action)}

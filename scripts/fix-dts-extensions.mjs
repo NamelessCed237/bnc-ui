@@ -3,9 +3,10 @@
 // vite.config.ts) ne suit pas ces imports et ne voit pas les types du package.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
+// Dossier des déclarations, relatif au package qui lance le script : node ../../scripts/fix-dts-extensions.mjs dist
+if (!process.argv[2]) throw new Error('Usage : fix-dts-extensions.mjs <dossier dist>');
+const dist = resolve(process.cwd(), process.argv[2]);
 const specifier = /(from\s+|import\s*\(\s*)(['"])(\.{1,2}\/[^'"]+)\2/g;
 
 function withExtension(file, path) {

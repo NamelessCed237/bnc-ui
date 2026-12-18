@@ -1,9 +1,7 @@
 import { Card, Checkbox, Descriptions, Flex, Skeleton, Typography } from 'antd';
 import type { MouseEvent, ReactNode } from 'react';
-import type { ColumnConfig, Id } from '../../core/resources/types';
-import { useResolveText } from '../../core/text';
+import { type AnyField, type ColumnConfig, type Id, useFieldText, useResolveText } from '@bnc/core';
 import { FieldValue } from '../../fields/FieldValue';
-import { useFieldText, type AnyField } from '../../fields/helpers';
 
 type Row = Record<string, unknown>;
 

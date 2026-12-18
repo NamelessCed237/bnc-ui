@@ -3,19 +3,22 @@ import { App, Button, Card, Flex, Popconfirm, Result, Skeleton } from 'antd';
 import { DataTable } from '../../components/DataTable/DataTable';
 import { ResourceDetails } from '../../components/ResourceComponents';
 import { PageHeader } from '../../components/PageHeader';
-import { useCanFn } from '../../core/access/AccessContext';
 import {
+  type Id,
+  recordLabel,
+  showConfigOf,
+  useCanFn,
+  useDelete,
+  useGoBack,
+  useOne,
+  usePaths,
+  useResolveText,
   useResourceLabel,
   useResourcePage,
   useResourceRegistry,
-} from '../../core/resources/RegistryContext';
-import type { Id } from '../../core/resources/types';
-import { useResolveText } from '../../core/text';
-import { useDelete, useOne } from '../../data/hooks';
-import { recordLabel } from '../../fields/helpers';
-import { useT } from '../../i18n/I18nProvider';
-import { useRouterAdapter } from '../../router/RouterContext';
-import { showConfigOf, useGoBack, usePaths } from './shared';
+  useRouterAdapter,
+  useT,
+} from '@bnc/core';
 
 type Row = Record<string, unknown>;
 

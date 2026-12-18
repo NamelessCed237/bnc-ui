@@ -8,13 +8,19 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { useOptionalResourceRegistry } from '../core/resources/RegistryContext';
-import type { AnyResource, ResourceRegistry } from '../core/resources/registry';
-import type { Id } from '../core/resources/types';
-import { useList, useMany } from '../data/hooks';
-import type { CrudFilter, CrudSort } from '../data/types';
-import { useT } from '../i18n/I18nProvider';
-import { recordLabel, type AnyField } from './helpers';
+import {
+  type AnyField,
+  type AnyResource,
+  type CrudFilter,
+  type CrudSort,
+  type Id,
+  recordLabel,
+  type ResourceRegistry,
+  useList,
+  useMany,
+  useOptionalResourceRegistry,
+  useT,
+} from '@bnc/core';
 
 export interface RelationTarget {
   /** Resource liée. */

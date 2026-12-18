@@ -1,6 +1,35 @@
-import type { FormRule } from 'antd';
 import type { ComponentType, ReactNode } from 'react';
-import type { CrudFilter } from '../../data/types';
+
+/**
+ * Icône : un nom (ex. 'shopping', 'account-group', 'cash'), affiché par chaque plateforme
+ * (Ant Design sur le web, Material Community Icons sur mobile), ou un élément React (web seulement).
+ * Les noms sont ceux de Material Community Icons : https://pictogrammers.com/library/mdi/
+ */
+export type ResourceIcon = string | ReactNode;
+
+/**
+ * Règle de validation d'un champ, commune au web et au mobile.
+ * Même forme que les règles d'Ant Design : le web les lui passe telles quelles.
+ */
+export interface FieldRule {
+  required?: boolean;
+  /** Type attendu de la valeur. */
+  type?: 'string' | 'number' | 'boolean' | 'integer' | 'float' | 'email' | 'url' | 'date' | 'array';
+  pattern?: RegExp;
+  /** Longueur minimale (texte, liste) ou valeur minimale (nombre). */
+  min?: number;
+  /** Longueur maximale (texte, liste) ou valeur maximale (nombre). */
+  max?: number;
+  /** Longueur exacte. */
+  len?: number;
+  /** Refuse une valeur faite seulement d'espaces. */
+  whitespace?: boolean;
+  /** Message d'erreur. Défaut : celui de la plateforme. */
+  message?: string;
+  /** Validation libre : rejeter (ou lever une erreur) avec le message à afficher. */
+  validator?: (rule: FieldRule, value: unknown) => Promise<void> | void;
+}
+import type { CrudFilter } from '../data/types';
 import type { I18nText } from '../text';
 
 export type Id = string | number;
@@ -78,8 +107,8 @@ export interface FieldConfig<T = BaseRecord, V = unknown> {
   help?: I18nText;
   placeholder?: I18nText;
   required?: boolean;
-  /** Règles de validation antd ajoutées à celles du type (required, email, url). */
-  rules?: FormRule[];
+  /** Règles de validation ajoutées à celles du type (required, email, url). */
+  rules?: FieldRule[];
   /** Options de `select`, `multiselect` et `tags` : liste, ou chargement asynchrone. */
   options?: Array<FieldOption | string | number> | (() => Promise<FieldOption[]>);
   /** Nom de la relation (dans `relations`) pour le type `relation`. */
@@ -217,7 +246,7 @@ export interface RowActionConfig<T> {
   /** Identifiant : il sert aussi de clé d'accès (`access.<key>`) et de clé i18n `resources.<resource>.actions.<key>`. */
   key: string;
   label?: I18nText;
-  icon?: ReactNode;
+  icon?: ResourceIcon;
   danger?: boolean;
   /** Masquée pour cet enregistrement. */
   hidden?: (record: T) => boolean;
@@ -229,7 +258,7 @@ export interface RowActionConfig<T> {
 export interface BulkActionConfig<T> {
   key: string;
   label?: I18nText;
-  icon?: ReactNode;
+  icon?: ResourceIcon;
   danger?: boolean;
   confirm?: boolean | I18nText;
   onClick: (context: {
@@ -245,7 +274,7 @@ export interface BulkActionConfig<T> {
 export interface ToolbarActionConfig {
   key: string;
   label?: I18nText;
-  icon?: ReactNode;
+  icon?: ResourceIcon;
   onClick: (context: {
     navigate: (to: string) => void;
     refresh: () => Promise<unknown>;
@@ -266,7 +295,7 @@ export interface ResourceDefinition<T extends BaseRecord = BaseRecord> {
   name: string;
   /** URL de base. Défaut : `/<name>`. */
   path?: string;
-  icon?: ReactNode;
+  icon?: ResourceIcon;
   /** Libellé. Défaut : clé `resources.<name>.label`, sinon le nom mis en forme. */
   label?: I18nText;
   menu?: ResourceMenuOptions;

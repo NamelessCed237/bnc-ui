@@ -1,4 +1,3 @@
-import { CheckOutlined, InboxOutlined, ShoppingOutlined } from '@ant-design/icons';
 import { defineResource } from '@bnc/ui';
 
 export interface Product {
@@ -18,7 +17,7 @@ export interface Product {
 
 export const products = defineResource<Product>({
   name: 'products',
-  icon: <ShoppingOutlined />,
+  icon: 'shopping',
   menu: { order: 10, group: 'catalog' },
   recordTitle: (product) => product.name,
   fields: {
@@ -67,7 +66,7 @@ export const products = defineResource<Product>({
       'edit',
       {
         key: 'publish',
-        icon: <CheckOutlined />,
+        icon: 'check',
         hidden: (product) => product.status === 'published',
         confirm: true,
         onClick: ({ update }) => update({ status: 'published' }),
@@ -78,7 +77,7 @@ export const products = defineResource<Product>({
       'delete',
       {
         key: 'archive',
-        icon: <InboxOutlined />,
+        icon: 'archive',
         confirm: true,
         onClick: ({ ids, updateMany }) => updateMany(ids, { status: 'archived' }),
       },

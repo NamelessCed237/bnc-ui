@@ -2,9 +2,7 @@ import { UserOutlined } from '@ant-design/icons';
 import { App, Avatar, Button, Card, Descriptions, Flex, Form, Input, Tag, Typography } from 'antd';
 import { useState } from 'react';
 import { PageHeader } from '../components/PageHeader';
-import { useAuth } from '../core/auth/AuthContext';
-import type { Identity } from '../core/auth/types';
-import { useT } from '../i18n/I18nProvider';
+import { type Identity, useAuth, useT } from '@bnc/core';
 
 export function ProfilePage() {
   const { identity, roles, provider, refresh } = useAuth();

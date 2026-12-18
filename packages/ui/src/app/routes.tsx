@@ -1,31 +1,33 @@
 import type { ComponentType, ReactNode } from 'react';
 import { FullPageSpin } from '../components/FullPageSpin';
-import { evaluateRule, useAccess } from '../core/access/AccessContext';
-import { useAuth } from '../core/auth/AuthContext';
-import type { AnyResource, ResourceRegistry } from '../core/resources/registry';
 import {
+  type AnyResource,
+  type AppRoute,
+  evaluateRule,
+  formConfigOf,
+  type PageAction,
+  recordLabel,
   ResourcePageProvider,
+  type ResourceRegistry,
+  useAccess,
+  useAuth,
+  useHasDataProvider,
+  useOne,
+  useResolveText,
   useResourceLabel,
   useResourceRegistry,
-} from '../core/resources/RegistryContext';
-import type { PageAction } from '../core/resources/types';
-import { useResolveText } from '../core/text';
-import { useT } from '../i18n/I18nProvider';
+  useRouterAdapter,
+  useT,
+} from '@bnc/core';
 import { DashboardLayout } from '../layout/DashboardLayout';
 import { PageMeta, type Crumb } from '../layout/PageMeta';
 import { ForbiddenPage, NotFoundPage } from '../pages/ErrorPages';
-import { useHasDataProvider } from '../data/DataContext';
-import { useOne } from '../data/hooks';
-import { recordLabel } from '../fields/helpers';
 import { FormOverlay } from '../pages/crud/FormPage';
-import { formConfigOf } from '../pages/crud/shared';
 import { GeneratedResourcePage } from '../pages/GeneratedResourcePage';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
 import { ProfilePage } from '../pages/ProfilePage';
 import { SettingsPage } from '../pages/SettingsPage';
-import { useRouterAdapter } from '../router/RouterContext';
-import type { AppRoute } from '../router/types';
 import { useBncConfig } from './BncProvider';
 import type { BncConfig, CustomRoute } from './config';
 

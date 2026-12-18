@@ -6,7 +6,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query';
 import { useCallback } from 'react';
-import { useOptionalResourceRegistry } from '../core/resources/RegistryContext';
+import { useOptionalResourceRegistry } from '../resources/RegistryContext';
 import { DEFAULT_PROVIDER, useDataProviders } from './DataContext';
 import type { DataProvider, GetListParams, GetListResult, Id, Meta } from './types';
 

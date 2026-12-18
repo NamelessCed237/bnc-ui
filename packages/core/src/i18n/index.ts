@@ -20,6 +20,7 @@ export { fr } from './locales/fr';
 export type {
   DeepPartial,
   I18nOptions,
+  I18nPlatform,
   LoadedLocale,
   LocaleDefinition,
   MaybeLoader,

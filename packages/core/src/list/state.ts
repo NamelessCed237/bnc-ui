@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import type { CrudSort } from '../../data/types';
-import { useOptionalRouterAdapter } from '../../router/RouterContext';
+import type { CrudSort } from '../data/types';
+import { useOptionalRouterAdapter } from '../router/RouterContext';
 
 export type FilterValues = Record<string, Array<string | number | boolean>>;
 

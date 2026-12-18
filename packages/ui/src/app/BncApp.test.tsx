@@ -1,10 +1,8 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import type { AuthProvider } from '../core/auth/types';
-import { defineResource } from '../core/resources/defineResource';
-import { useResourcePage } from '../core/resources/RegistryContext';
-import { memoryDataProvider } from '../providers/memory';
+import { type AuthProvider, defineResource, useResourcePage } from '@bnc/core';
+import { memoryDataProvider } from '@bnc/core/providers/memory';
 import { reactRouter } from '../router/react-router';
 import { BncApp } from './BncApp';
 import { defineConfig, type BncConfig } from './config';

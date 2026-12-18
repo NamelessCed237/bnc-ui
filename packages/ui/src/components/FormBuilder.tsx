@@ -1,13 +1,21 @@
 import { Alert, Button, Col, Flex, Form, Row, Steps, type FormInstance, type FormRule } from 'antd';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { useOptionalResourceRegistry } from '../core/resources/RegistryContext';
-import type { AnyResource } from '../core/resources/registry';
-import type { FormStep, StandardSchema } from '../core/resources/types';
-import { humanize, useResolveText, type I18nText } from '../core/text';
-import { isHttpError } from '../data/types';
+import {
+  type AnyField,
+  type AnyResource,
+  type FieldEntry,
+  type FormStep,
+  humanize,
+  type I18nText,
+  isHttpError,
+  pickFields,
+  type StandardSchema,
+  useFieldText,
+  useOptionalResourceRegistry,
+  useResolveText,
+  useT,
+} from '@bnc/core';
 import { FieldInput } from '../fields/FieldInput';
-import { pickFields, useFieldText, type AnyField, type FieldEntry } from '../fields/helpers';
-import { useT } from '../i18n/I18nProvider';
 
 export interface FormBuilderProps {
   /** Resource dont les champs sont utilisés (nom ou objet). */
@@ -41,7 +49,8 @@ function buildRules(config: AnyField): FormRule[] {
   if (config.required) rules.push({ required: true });
   if (config.type === 'email') rules.push({ type: 'email' });
   if (config.type === 'url') rules.push({ type: 'url' });
-  return [...rules, ...(config.rules ?? [])];
+  // Les règles du core ont la forme de celles d'antd.
+  return [...rules, ...((config.rules ?? []) as FormRule[])];
 }
 
 function isVisible(config: AnyField, values: Record<string, unknown>): boolean {

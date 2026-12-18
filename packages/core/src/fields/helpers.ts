@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useOptionalBncConfig } from '../app/BncProvider';
-import type { AnyResource } from '../core/resources/registry';
-import type { BaseRecord, FieldConfig, FieldMap, FieldOption } from '../core/resources/types';
-import { humanize, useResolveText, type I18nText } from '../core/text';
+import { useOptionalBncConfig } from '../config';
+import type { AnyResource } from '../resources/registry';
+import type { BaseRecord, FieldConfig, FieldMap, FieldOption } from '../resources/types';
+import { humanize, useResolveText, type I18nText } from '../text';
 import { useLocale, useT } from '../i18n/I18nProvider';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

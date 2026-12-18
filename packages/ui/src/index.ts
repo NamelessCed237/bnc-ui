@@ -1,4 +1,9 @@
-// Application
+// @bnc/ui : rendu web (Ant Design) de bnc-ui.
+// Tout le cœur partagé avec le mobile (resources, données, auth, permissions, i18n) vient de @bnc/core
+// et reste importable depuis '@bnc/ui', comme avant.
+export * from '@bnc/core';
+
+// Application web
 export { BncApp, type BncAppProps } from './app/BncApp';
 export {
   BncProvider,
@@ -8,52 +13,13 @@ export {
 } from './app/BncProvider';
 export {
   defineConfig,
-  type AppOptions,
   type BncConfig,
   type CustomRoute,
-  type FormatOptions,
   type LayoutOptions,
   type PagesOptions,
 } from './app/config';
-
-// Resources
-export { defineResource } from './core/resources/defineResource';
-export {
-  createResourceRegistry,
-  type AnyResource,
-  type ResourceRegistry,
-} from './core/resources/registry';
-export {
-  useResourceLabel,
-  useResourceNavigation,
-  useOptionalResourceRegistry,
-  useResourcePage,
-  useResourceRegistry,
-} from './core/resources/RegistryContext';
-export type * from './core/resources/types';
-export { humanize, useResolveText, type I18nText } from './core/text';
-
-// Auth et permissions
-export { useAuth, type AuthContextValue, type AuthStatus } from './core/auth/AuthContext';
-export type { AuthProvider, CheckResult, Identity, LoginResult } from './core/auth/types';
-export {
-  Can,
-  evaluateRule,
-  useAccess,
-  useCan,
-  useCanFn,
-  type CanFn,
-} from './core/access/AccessContext';
-
-// Routing
-export { useOptionalRouterAdapter, useRouterAdapter } from './router/RouterContext';
-export type {
-  AppRoute,
-  LinkProps,
-  NavigateOptions,
-  RouterAdapter,
-  RouterLocation,
-} from './router/types';
+export { webI18nPlatform } from './i18n/web';
+export { BncIcon, type BncIconProps } from './icons';
 
 // Layout et pages
 export { DashboardLayout } from './layout/DashboardLayout';
@@ -69,21 +35,15 @@ export { LoginPage, type LoginFormValues, type LoginPageProps } from './pages/Lo
 export { ProfilePage } from './pages/ProfilePage';
 export { SettingsPage } from './pages/SettingsPage';
 
-// Données
-export * from './data';
-
 // Champs
 export { FieldInput, type FieldInputProps as FieldInputComponentProps } from './fields/FieldInput';
 export { FieldValue, type FieldValueProps } from './fields/FieldValue';
-export { recordLabel, useFieldText, useFormatters } from './fields/helpers';
 
 // Composants
 export { ChartCard, useChartTheme, type ChartCardProps } from './components/ChartCard';
 export { DataTable, type DataTableProps } from './components/DataTable/DataTable';
 export { CardList, type CardListProps } from './components/DataTable/CardList';
 export { ResourceFilters, type ResourceFiltersProps } from './components/DataTable/ResourceFilters';
-export { filterKind, toCrudFilters, type FilterKind } from './components/DataTable/filters';
-export type { FilterValues } from './components/DataTable/state';
 export {
   ResourceDetails,
   ResourceStat,
@@ -101,6 +61,5 @@ export { LanguageSwitcher, type LanguageSwitcherProps } from './components/Langu
 export { PageHeader, type PageHeaderProps } from './components/PageHeader';
 export { ThemeSwitcher, type ThemeSwitcherProps } from './components/ThemeSwitcher';
 
-// Thème et i18n
-export * from './i18n';
+// Thème
 export * from './theme';

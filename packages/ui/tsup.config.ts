@@ -24,5 +24,6 @@ export default defineConfig({
     /^react(\/.*)?$/,
     /^react-dom(\/.*)?$/,
     /^@tanstack\//,
+    /^@bnc\/core/,
   ],
 });

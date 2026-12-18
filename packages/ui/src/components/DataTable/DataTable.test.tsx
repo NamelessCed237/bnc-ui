@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { memoryDataProvider } from '../../providers/memory';
+import { memoryDataProvider } from '@bnc/core/providers/memory';
 import { renderWithBnc } from '../../test-utils/render';
 import { DataTable } from './DataTable';
 

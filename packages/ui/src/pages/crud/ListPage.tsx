@@ -2,11 +2,14 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Button, Card } from 'antd';
 import { DataTable } from '../../components/DataTable/DataTable';
 import { PageHeader } from '../../components/PageHeader';
-import { useCan } from '../../core/access/AccessContext';
-import { useResourceLabel, useResourcePage } from '../../core/resources/RegistryContext';
-import { useT } from '../../i18n/I18nProvider';
-import { useRouterAdapter } from '../../router/RouterContext';
-import { usePaths } from './shared';
+import {
+  useCan,
+  usePaths,
+  useResourceLabel,
+  useResourcePage,
+  useRouterAdapter,
+  useT,
+} from '@bnc/core';
 
 /** Liste générée : en-tête avec bouton Créer, puis le DataTable de la resource (état dans l'URL). */
 export function ListPage() {

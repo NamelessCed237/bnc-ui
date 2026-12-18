@@ -1,11 +1,17 @@
 import { Descriptions, Result, Skeleton } from 'antd';
-import { useOptionalResourceRegistry, useResourceLabel } from '../core/resources/RegistryContext';
-import type { Id } from '../core/resources/types';
-import { useList, useOne } from '../data/hooks';
-import type { CrudFilter } from '../data/types';
+import {
+  type AnyField,
+  type CrudFilter,
+  type Id,
+  pickFields,
+  useFieldText,
+  useList,
+  useOne,
+  useOptionalResourceRegistry,
+  useResourceLabel,
+  useT,
+} from '@bnc/core';
 import { FieldValue } from '../fields/FieldValue';
-import { pickFields, useFieldText, type AnyField } from '../fields/helpers';
-import { useT } from '../i18n/I18nProvider';
 import { DataTable, type DataTableProps } from './DataTable/DataTable';
 import { StatCard, type StatCardProps } from './StatCard';
 

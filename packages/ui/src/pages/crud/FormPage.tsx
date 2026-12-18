@@ -2,19 +2,23 @@ import { App, Card, Drawer, Grid, Modal, Result, Skeleton } from 'antd';
 import { useState } from 'react';
 import { FormBuilder } from '../../components/FormBuilder';
 import { PageHeader } from '../../components/PageHeader';
-import { useCan } from '../../core/access/AccessContext';
-import type { AnyResource } from '../../core/resources/registry';
 import {
+  type AnyResource,
+  formConfigOf,
+  type Id,
+  recordLabel,
+  useCan,
+  useCreate,
+  useGoBack,
+  useOne,
+  usePaths,
   useResourceLabel,
   useResourcePage,
   useResourceRegistry,
-} from '../../core/resources/RegistryContext';
-import type { Id } from '../../core/resources/types';
-import { useCreate, useOne, useUpdate } from '../../data/hooks';
-import { recordLabel } from '../../fields/helpers';
-import { useT } from '../../i18n/I18nProvider';
-import { useRouterAdapter } from '../../router/RouterContext';
-import { formConfigOf, useGoBack, usePaths } from './shared';
+  useRouterAdapter,
+  useT,
+  useUpdate,
+} from '@bnc/core';
 
 type Row = Record<string, unknown>;
 

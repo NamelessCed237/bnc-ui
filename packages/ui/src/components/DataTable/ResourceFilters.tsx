@@ -1,11 +1,17 @@
 import { Button, Col, Flex, Row, Typography } from 'antd';
 import { useState, type ReactNode } from 'react';
-import { useOptionalResourceRegistry } from '../../core/resources/RegistryContext';
-import { pickFields, useFieldText, type AnyField } from '../../fields/helpers';
+import {
+  type AnyField,
+  type FilterValues,
+  pickFields,
+  useFieldText,
+  useOptionalResourceRegistry,
+  useT,
+  cleanFilterValues,
+  filterKind,
+} from '@bnc/core';
 import { resolveRelationTarget } from '../../fields/relations';
-import { useT } from '../../i18n/I18nProvider';
-import { cleanFilterValues, FilterControl, filterKind } from './filters';
-import type { FilterValues } from './state';
+import { FilterControl } from './filters';
 
 export interface ResourceFiltersProps {
   /** Resource filtrée : ses champs donnent les filtres. */
