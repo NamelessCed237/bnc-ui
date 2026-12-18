@@ -105,6 +105,8 @@ export const en: Messages = {
       sortBy: 'Sort by',
       sortAsc: '{{field}} (ascending)',
       sortDesc: '{{field}} (descending)',
+      columns: 'Columns',
+      resetColumns: 'Default columns',
       applyFilter: 'Filter',
       min: 'Min',
       max: 'Max',

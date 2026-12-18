@@ -25,7 +25,13 @@ export const products = defineResource<Product>({
     sku: { type: 'text', required: true, searchable: true, rules: [{ pattern: /^SKU-\d+$/ }] },
     description: { type: 'textarea' },
     price: { type: 'money', required: true, sortable: true, filterable: true },
-    stock: { type: 'number', sortable: true, rules: [{ type: 'number', min: 0 }] },
+    stock: {
+      type: 'number',
+      sortable: true,
+      rules: [{ type: 'number', min: 0 }],
+      // Le stock est caché aux lecteurs ; les éditeurs le voient sans pouvoir le changer.
+      access: { view: ['admin', 'editor'], edit: ['admin'] },
+    },
     status: {
       type: 'select',
       required: true,
@@ -47,7 +53,18 @@ export const products = defineResource<Product>({
     category: { type: 'belongsTo', resource: 'categories', foreignKey: 'categoryId' },
   },
   list: {
-    columns: ['images', 'name', 'sku', 'categoryId', 'price', 'stock', 'status', 'publishedAt'],
+    columns: [
+      'images',
+      'name',
+      'sku',
+      'categoryId',
+      'price',
+      'stock',
+      'status',
+      'publishedAt',
+      // Proposée dans le choix des colonnes, masquée au départ.
+      { field: 'featured', defaultHidden: true },
+    ],
     defaultSort: { field: 'publishedAt', order: 'desc' },
     export: true,
   },

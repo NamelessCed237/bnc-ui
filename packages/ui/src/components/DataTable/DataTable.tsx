@@ -5,12 +5,14 @@ import {
   EyeOutlined,
   FilterOutlined,
   ReloadOutlined,
+  TableOutlined,
 } from '@ant-design/icons';
 import { useQueries } from '@tanstack/react-query';
 import {
   App,
   Badge,
   Button,
+  Checkbox,
   Drawer,
   Dropdown,
   Empty,
@@ -19,6 +21,7 @@ import {
   Input,
   Pagination,
   Popconfirm,
+  Popover,
   Result,
   Select,
   Space,
@@ -65,6 +68,8 @@ import {
   filterKind,
   staticFilterOptions,
   toCrudFilters,
+  useColumnVisibility,
+  useVisibleFields,
 } from '@bnc/core';
 import { FieldValue } from '../../fields/FieldValue';
 import { RelationLabelsProvider, relationKey, resolveRelationTarget } from '../../fields/relations';
@@ -107,6 +112,11 @@ export interface DataTableProps {
   filterBar?: boolean;
   /** Présentation : 'auto' (défaut) passe en cartes sous 768 px, 'table' ou 'cards' la fixent. */
   layout?: 'auto' | 'table' | 'cards';
+  /**
+   * Bouton « Colonnes » : l'utilisateur choisit les colonnes affichées parmi celles que ses rôles
+   * lui permettent de voir. Choix mémorisé sur l'appareil. Défaut : `list.columnSettings`, sinon true.
+   */
+  columnSettings?: boolean;
 }
 
 const DEFAULT_PAGE_SIZE = 10;
@@ -179,7 +189,11 @@ export function DataTable(props: DataTableProps) {
   const resource: AnyResource | undefined = registry?.get(resourceName);
   const listConfig: ListConfig<Row> =
     resource?.list && typeof resource.list === 'object' ? (resource.list as ListConfig<Row>) : {};
-  const definitions = (props.definitions ?? resource?.fields ?? {}) as Record<string, AnyField>;
+  const allDefinitions = (props.definitions ?? resource?.fields ?? {}) as Record<string, AnyField>;
+  // Champs visibles pour les rôles de l'utilisateur (`access` des champs) : les autres
+  // disparaissent des colonnes, filtres, recherche, tri, cartes et export.
+  const definitions = useVisibleFields(allDefinitions);
+  const isForbidden = (field: string) => field in allDefinitions && !(field in definitions);
   const idField = resource?.idField ?? 'id';
   const pages = resource?.pages ?? {};
 
@@ -191,7 +205,10 @@ export function DataTable(props: DataTableProps) {
     filters: {},
     search: '',
   };
-  const [state, setState] = useTableState(defaults, props.syncWithUrl ?? false);
+  const [rawState, setState] = useTableState(defaults, props.syncWithUrl ?? false);
+  // Un tri venu de l'URL sur un champ interdit est ignoré (les filtres le sont par toCrudFilters).
+  const state =
+    rawState.sort && isForbidden(rawState.sort.field) ? { ...rawState, sort: undefined } : rawState;
   const [selected, setSelected] = useState<Id[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const screens = Grid.useBreakpoint();
@@ -222,13 +239,25 @@ export function DataTable(props: DataTableProps) {
   const rows = list.data?.data ?? [];
 
   // --- colonnes ---
-  const columnConfigs: Array<ColumnConfig<Row>> = (
+  // Colonnes permises : déclarées, moins celles retirées et celles que les rôles interdisent.
+  const allowedColumns: Array<ColumnConfig<Row>> = (
     props.columns ??
     listConfig.columns ??
     defaultColumns(definitions)
   )
     .map((column) => (typeof column === 'string' ? { field: column } : column))
-    .filter((column) => !props.hiddenColumns?.includes(column.field));
+    .filter((column) => !props.hiddenColumns?.includes(column.field) && !isForbidden(column.field));
+  // Puis le choix de l'utilisateur parmi elles.
+  const columnSettings = props.columnSettings ?? listConfig.columnSettings ?? true;
+  const columnVisibility = useColumnVisibility(
+    resourceName,
+    allowedColumns.map((column) => column.field),
+    allowedColumns.filter((column) => column.defaultHidden).map((column) => column.field),
+    columnSettings,
+  );
+  const columnConfigs = allowedColumns.filter((column) => columnVisibility.isVisible(column.field));
+  const columnLabel = ({ field, title }: ColumnConfig<Row>) =>
+    title !== undefined ? resolve(title) : text.label(field, definitions[field]);
 
   // Libellés des relations de la page, chargés en une requête par colonne.
   const relationColumns = columnConfigs.flatMap((column) => {
@@ -668,6 +697,44 @@ export function DataTable(props: DataTableProps) {
           ) : null}
         </Flex>
         <Flex gap={8} align="center">
+          {columnSettings && allowedColumns.length > 1 ? (
+            <Popover
+              trigger="click"
+              placement="bottomRight"
+              title={t('crud.table.columns')}
+              content={
+                <Flex vertical gap={4}>
+                  {allowedColumns.map((column) => (
+                    <Checkbox
+                      key={column.field}
+                      checked={columnVisibility.isVisible(column.field)}
+                      disabled={
+                        columnVisibility.visible.length === 1 &&
+                        columnVisibility.isVisible(column.field)
+                      }
+                      onChange={(event) =>
+                        columnVisibility.toggle(column.field, event.target.checked)
+                      }
+                    >
+                      {columnLabel(column)}
+                    </Checkbox>
+                  ))}
+                  <Button
+                    size="small"
+                    type="link"
+                    style={{ paddingInline: 0, alignSelf: 'flex-start' }}
+                    onClick={columnVisibility.reset}
+                  >
+                    {t('crud.table.resetColumns')}
+                  </Button>
+                </Flex>
+              }
+            >
+              <Tooltip title={t('crud.table.columns')}>
+                <Button icon={<TableOutlined />} aria-label={t('crud.table.columns')} />
+              </Tooltip>
+            </Popover>
+          ) : null}
           {toolbarActions.map((action) =>
             typeof action === 'string' ? null : (
               <Button

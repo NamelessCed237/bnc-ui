@@ -30,7 +30,9 @@ export * from './i18n';
 
 // Champs, listes et formulaires : logique commune aux écrans web et mobiles
 export * from './fields/helpers';
+export * from './fields/access';
 export * from './list/state';
 export * from './list/filters';
+export * from './list/columns';
 export * from './crud/shared';
 export { deepMerge } from './utils/deepMerge';

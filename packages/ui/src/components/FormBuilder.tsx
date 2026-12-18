@@ -14,6 +14,8 @@ import {
   useOptionalResourceRegistry,
   useResolveText,
   useT,
+  useFieldAccess,
+  useVisibleFields,
 } from '@bnc/core';
 import { FieldInput } from '../fields/FieldInput';
 
@@ -61,10 +63,13 @@ function FieldItem({
   resourceName,
   entry,
   span,
+  readOnly,
 }: {
   resourceName?: string;
   entry: FieldEntry;
   span: number;
+  /** Visible mais non modifiable pour les rôles de l'utilisateur. */
+  readOnly?: boolean;
 }) {
   const text = useFieldText(resourceName);
   const { key, config } = entry;
@@ -73,10 +78,10 @@ function FieldItem({
       <Form.Item
         name={key}
         label={text.label(key, config)}
-        rules={buildRules(config)}
+        rules={readOnly ? undefined : buildRules(config)}
         extra={text.optional(config.help)}
       >
-        <FieldInput resource={resourceName} name={key} config={config} />
+        <FieldInput resource={resourceName} name={key} config={config} disabled={readOnly} />
       </Form.Item>
     </Col>
   );
@@ -129,7 +134,11 @@ export function FormBuilder({
 
   const resourceObject = typeof resource === 'string' ? registry?.get(resource) : resource;
   const resourceName = typeof resource === 'string' ? resource : resource?.name;
-  const allDefinitions = (definitions ?? resourceObject?.fields ?? {}) as Record<string, AnyField>;
+  const declared = (definitions ?? resourceObject?.fields ?? {}) as Record<string, AnyField>;
+  // Droits des rôles sur les champs : invisibles retirés, non modifiables en lecture seule.
+  const fieldAccess = useFieldAccess();
+  const allDefinitions = useVisibleFields(declared, initialValues);
+  const readOnly = (config: AnyField) => !fieldAccess.canEdit(config, initialValues);
 
   const groups = steps?.length
     ? steps.map((step) => ({ title: step.title, entries: pickFields(allDefinitions, step.fields) }))
@@ -154,7 +163,8 @@ export function FormBuilder({
     const all = form.getFieldsValue(true) as Record<string, unknown>;
     const values: Record<string, unknown> = {};
     for (const { key, config } of entries) {
-      if (!isVisible(config, all)) continue;
+      // Un champ en lecture seule n'est jamais envoyé : le serveur garde sa valeur.
+      if (!isVisible(config, all) || readOnly(config)) continue;
       const value = all[key];
       if (value !== undefined) values[key] = value;
       else if (initialValues && initialValues[key] !== undefined && initialValues[key] !== null)
@@ -264,7 +274,13 @@ export function FormBuilder({
         <div key={index} hidden={index !== current}>
           <Row gutter={16}>
             {group.entries.map((entry) => (
-              <FieldItem key={entry.key} resourceName={resourceName} entry={entry} span={span} />
+              <FieldItem
+                key={entry.key}
+                resourceName={resourceName}
+                entry={entry}
+                span={span}
+                readOnly={readOnly(entry.config)}
+              />
             ))}
           </Row>
         </div>

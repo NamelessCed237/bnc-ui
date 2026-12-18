@@ -196,6 +196,8 @@ export default defineMessages({
       sortBy: 'Ordenar por',
       sortAsc: '{{field}} (ascendente)',
       sortDesc: '{{field}} (descendente)',
+      columns: 'Columnas',
+      resetColumns: 'Columnas por defecto',
       applyFilter: 'Filtrar',
       clearFilters_one: 'Borrar el filtro',
       clearFilters_other: 'Borrar {{count}} filtros',

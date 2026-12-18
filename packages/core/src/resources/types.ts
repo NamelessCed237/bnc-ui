@@ -48,6 +48,15 @@ export interface AccessContext<T = BaseRecord> {
 /** Rôles autorisés, ou fonction de décision. Absent : autorisé à tout utilisateur connecté. */
 export type AccessRule<T = BaseRecord> = string[] | ((context: AccessContext<T>) => boolean);
 
+/**
+ * Accès à un champ selon les rôles :
+ * - une règle seule : qui voit le champ (colonne, filtre, détail, export, formulaire) ;
+ * - `{ view, edit }` : qui le voit, et qui peut le modifier (sinon il est affiché en lecture seule).
+ *   `edit` absent : mêmes droits que `view`.
+ */
+export type FieldAccess<T = BaseRecord> =
+  AccessRule<T> | { view?: AccessRule<T>; edit?: AccessRule<T> };
+
 export type AccessConfig<T = BaseRecord> = Partial<
   Record<ResourceAction | (string & {}), AccessRule<T>>
 >;
@@ -125,6 +134,12 @@ export interface FieldConfig<T = BaseRecord, V = unknown> {
   editable?: boolean;
   /** false : absent des colonnes par défaut du tableau. */
   listed?: boolean;
+  /**
+   * Rôles qui voient (et modifient) ce champ. Un champ invisible pour l'utilisateur disparaît
+   * partout : colonnes, filtres, recherche, tri, cartes, détail, export et formulaires.
+   * Ex. `access: ['admin']`, ou `access: { view: ['admin', 'editor'], edit: ['admin'] }`.
+   */
+  access?: FieldAccess<T>;
   sortable?: boolean;
   /** true : filtre selon le type ; ou un filtre précis. */
   filterable?: boolean | 'select' | 'range' | 'date-range';
@@ -151,6 +166,8 @@ export interface ColumnConfig<T> {
   width?: number;
   fixed?: 'left' | 'right';
   render?: (value: unknown, record: T) => ReactNode;
+  /** Colonne masquée au départ : l'utilisateur peut l'afficher avec le choix des colonnes. */
+  defaultHidden?: boolean;
 }
 
 export interface ListConfig<T> {
@@ -165,6 +182,11 @@ export interface ListConfig<T> {
   permanentFilters?: CrudFilter[];
   /** Clic sur une ligne. Défaut : 'show' si la page existe. */
   rowClick?: 'show' | 'edit' | false;
+  /**
+   * Choix des colonnes par l'utilisateur (parmi celles que ses rôles lui permettent de voir),
+   * mémorisé sur l'appareil. Défaut : true.
+   */
+  columnSettings?: boolean;
 }
 
 /** Schéma de validation conforme à Standard Schema (zod 4, valibot, arktype…). */

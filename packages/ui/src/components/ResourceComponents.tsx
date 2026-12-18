@@ -10,6 +10,8 @@ import {
   useOptionalResourceRegistry,
   useResourceLabel,
   useT,
+  filterVisibleFields,
+  useFieldAccess,
 } from '@bnc/core';
 import { FieldValue } from '../fields/FieldValue';
 import { DataTable, type DataTableProps } from './DataTable/DataTable';
@@ -52,6 +54,7 @@ export function ResourceDetails({
   const definition = useOptionalResourceRegistry()?.get(resource);
   const loaded = useOne<Row>({ resource, id, enabled: !record && id !== undefined });
   const data = record ?? loaded.data;
+  const { roles } = useFieldAccess();
 
   if (!record && loaded.isLoading) return <Skeleton active paragraph={{ rows: 4 }} />;
   if (!data) {
@@ -65,7 +68,7 @@ export function ResourceDetails({
   }
   const show = definition?.show && typeof definition.show === 'object' ? definition.show : {};
   const entries = pickFields(
-    definition?.fields as Record<string, AnyField> | undefined,
+    filterVisibleFields((definition?.fields ?? {}) as Record<string, AnyField>, roles, data),
     fields ?? (show as { fields?: string[] }).fields,
   );
   return (
@@ -103,6 +106,8 @@ export interface ResourceValueProps {
 export function ResourceValue({ resource, field, value, record, compact }: ResourceValueProps) {
   const config = (useOptionalResourceRegistry()?.get(resource)?.fields?.[field] as
     AnyField | undefined) ?? { type: 'text' };
+  const { canView } = useFieldAccess();
+  if (!canView(config, record)) return null;
   return (
     <FieldValue
       resource={resource}

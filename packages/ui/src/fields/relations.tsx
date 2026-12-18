@@ -20,6 +20,7 @@ import {
   useMany,
   useOptionalResourceRegistry,
   useT,
+  useFieldAccess,
 } from '@bnc/core';
 
 export interface RelationTarget {
@@ -131,9 +132,13 @@ export function RelationSelect({
   const t = useT();
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
-  // Champs cherchés : ceux marqués `searchable` dans la resource liée.
+  // Champs cherchés : ceux marqués `searchable` dans la resource liée, et visibles pour l'utilisateur.
+  const { canView } = useFieldAccess();
   const searchFields = Object.entries(target.resource?.fields ?? {})
-    .filter(([, field]) => (field as AnyField | undefined)?.searchable)
+    .filter(([, field]) => {
+      const config = field as AnyField | undefined;
+      return config?.searchable && canView(config);
+    })
     .map(([key]) => key);
   const list = useList<Record<string, unknown>>({
     resource: target.name,

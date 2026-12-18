@@ -104,6 +104,8 @@ export const fr = {
       sortBy: 'Trier par',
       sortAsc: '{{field}} (croissant)',
       sortDesc: '{{field}} (décroissant)',
+      columns: 'Colonnes',
+      resetColumns: 'Colonnes par défaut',
       applyFilter: 'Filtrer',
       min: 'Min',
       max: 'Max',

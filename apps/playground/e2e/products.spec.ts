@@ -112,3 +112,58 @@ test('un lecteur voit les produits sans pouvoir les modifier', async ({ page }) 
   await page.goto('/products/create');
   await expect(page.getByText('Accès refusé').first()).toBeVisible();
 });
+
+test('les colonnes et champs suivent les rôles', async ({ page }) => {
+  // Lecteur : le stock n'apparaît ni dans le tableau, ni dans le choix des colonnes, ni en détail.
+  await signIn(page, 'viewer@demo.test');
+  await page.goto('/products');
+  const table = page.locator('.ant-table');
+  await expect(table.getByRole('columnheader', { name: 'Prix' })).toBeVisible();
+  await expect(table.getByRole('columnheader', { name: 'Stock' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Colonnes' }).click();
+  await expect(page.locator('.ant-popover').getByText('Stock')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await table.getByRole('row').nth(1).getByRole('cell').nth(1).click();
+  await expect(page).toHaveURL(/\/products\/\d+/);
+  await expect(page.locator('.ant-descriptions').getByText('Prix', { exact: true })).toBeVisible();
+  await expect(page.locator('.ant-descriptions').getByText('Stock', { exact: true })).toHaveCount(
+    0,
+  );
+
+  // Éditeur : il voit le stock, mais ne peut pas le modifier.
+  await page.evaluate(() => localStorage.removeItem('playground-session'));
+  await signIn(page, 'editor@demo.test');
+  await page.goto('/products');
+  await expect(table.getByRole('columnheader', { name: 'Stock' })).toBeVisible();
+  await table.getByRole('row').nth(1).getByRole('button', { name: 'Modifier' }).click();
+  const drawer = page.locator('.ant-drawer-open');
+  await drawer.getByRole('button', { name: 'Suivant' }).click();
+  await expect(drawer.getByLabel('Prix', { exact: true })).toBeEnabled();
+  await expect(drawer.getByLabel('Stock')).toBeDisabled();
+});
+
+test("l'utilisateur choisit ses colonnes, et le choix est gardé", async ({ page }) => {
+  await signIn(page, 'admin@demo.test');
+  await page.goto('/products');
+  const table = page.locator('.ant-table');
+  // Le nom d'un en-tête filtrable se termine par « filter » (icône du filtre).
+  const header = (name: string) =>
+    table.getByRole('columnheader', { name: new RegExp(`^${name}`) });
+  await expect(header('Mis en avant')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Colonnes' }).click();
+  const chooser = page.locator('.ant-popover');
+  await chooser.getByLabel('Prix').uncheck();
+  await chooser.getByLabel('Mis en avant').check();
+  await expect(header('Prix')).toHaveCount(0);
+  await expect(header('Mis en avant')).toBeVisible();
+
+  await page.reload();
+  await expect(header('Mis en avant')).toBeVisible();
+  await expect(header('Prix')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Colonnes' }).click();
+  await chooser.getByRole('button', { name: 'Colonnes par défaut' }).click();
+  await expect(header('Prix')).toBeVisible();
+  await expect(header('Mis en avant')).toHaveCount(0);
+});

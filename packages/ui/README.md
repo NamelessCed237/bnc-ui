@@ -155,6 +155,23 @@ const authProvider: AuthProvider = {
 
 Les règles `access` des resources et des routes listent les rôles autorisés, ou prennent une fonction. `can` dans l'authProvider remplace entièrement ces règles. Les boutons et entrées de menu non autorisés sont masqués, et les pages renvoient 403.
 
+### Champs et colonnes selon les rôles
+
+Chaque champ peut limiter qui le voit et qui le modifie :
+
+```ts
+fields: {
+  // Caché aux lecteurs ; les éditeurs le voient en lecture seule, seul l'admin le modifie.
+  stock: { type: 'number', access: { view: ['admin', 'editor'], edit: ['admin'] } },
+  // Une règle seule vaut pour la lecture et la modification.
+  margin: { type: 'money', access: ['admin'] },
+},
+```
+
+Un champ invisible disparaît partout : colonnes, filtres, recherche, tri, cartes mobiles, fiche détail, export et formulaires. Un champ en lecture seule s'affiche désactivé dans le formulaire et n'est pas envoyé au serveur. Ces règles servent l'affichage : le serveur doit aussi refuser les champs interdits.
+
+Le bouton « Colonnes » du tableau permet à l'utilisateur de choisir ses colonnes parmi celles que ses rôles lui permettent de voir. Le choix est gardé sur l'appareil. Une colonne déclarée `{ field: 'featured', defaultHidden: true }` est proposée mais masquée au départ. `list.columnSettings: false` retire le bouton.
+
 ## Langues
 
 Français et anglais sont inclus. Le projet ajoute ses textes, une langue ou une surcharge :

@@ -9,6 +9,7 @@ import {
   useT,
   cleanFilterValues,
   filterKind,
+  useVisibleFields,
 } from '@bnc/core';
 import { resolveRelationTarget } from '../../fields/relations';
 import { FilterControl } from './filters';
@@ -46,7 +47,9 @@ export function ResourceFilters({
   const t = useT();
   const text = useFieldText(resource);
   const registry = useOptionalResourceRegistry();
-  const all = (definitions ?? registry?.get(resource)?.fields ?? {}) as Record<string, AnyField>;
+  const all = useVisibleFields(
+    (definitions ?? registry?.get(resource)?.fields ?? {}) as Record<string, AnyField>,
+  );
   const entries = pickFields(all, fields).flatMap(({ key, config }) => {
     const kind = filterKind(config, fields !== undefined);
     return kind ? [{ key, config, kind }] : [];
