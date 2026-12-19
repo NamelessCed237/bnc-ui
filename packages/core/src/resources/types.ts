@@ -153,6 +153,14 @@ export interface FieldConfig<T = BaseRecord, V = unknown> {
   render?: (value: V, record: T) => ReactNode;
   /** Saisie sur mesure. */
   input?: (props: FieldInputProps<V>) => ReactNode;
+  /**
+   * Affichage et saisie sur mesure pour le mobile (@bnc/native). `render` et `input` ci-dessus
+   * rendent des éléments web : le mobile les ignore et utilise ceux-ci, sinon le rendu par défaut du type.
+   */
+  native?: {
+    render?: (value: V, record: T) => ReactNode;
+    input?: (props: FieldInputProps<V>) => ReactNode;
+  };
 }
 
 export type FieldMap<T> = { [K in keyof T]?: FieldConfig<T, T[K]> };

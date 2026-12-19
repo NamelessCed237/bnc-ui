@@ -11,11 +11,11 @@ Ce qui est partagé, c'est la description du métier. L'affichage reste natif su
 
 ## Décisions validées
 
-| Sujet                   | Choix                                                                  |
-| ----------------------- | ---------------------------------------------------------------------- |
-| Architecture            | un core partagé, un package de rendu par plateforme                    |
-| Mobile                  | Expo (Expo Router) + React Native Paper (Material Design 3, maintenu)  |
-| Web                     | `@bnc/ui` reste sur Ant Design ; aucun changement cassant pour un projet existant |
+| Sujet        | Choix                                                                             |
+| ------------ | --------------------------------------------------------------------------------- |
+| Architecture | un core partagé, un package de rendu par plateforme                               |
+| Mobile       | Expo (Expo Router) + React Native Paper (Material Design 3, maintenu)             |
+| Web          | `@bnc/ui` reste sur Ant Design ; aucun changement cassant pour un projet existant |
 
 ## Packages
 
@@ -42,13 +42,13 @@ apps/
 
 Les 5 points qui dépendent aujourd'hui du web deviennent des adaptateurs :
 
-| Aujourd'hui                                   | Demain                                                              |
-| --------------------------------------------- | ------------------------------------------------------------------- |
-| règles de champ typées `FormRule` d'Ant Design | type `FieldRule` du core (même forme : required, pattern, min, max, type, message, validator) |
-| locales Ant Design chargées par l'i18n        | chargées par `@bnc/ui` seulement                                    |
-| `localStorage` (langue, thème, données mémoire) | `StorageAdapter` : localStorage sur le web, AsyncStorage sur mobile |
-| `document.documentElement.lang/dir`           | fait par `@bnc/ui` ; sur mobile, `I18nManager` pour le RTL          |
-| icônes Ant Design dans les resources          | nom d'icône neutre (`icon: 'shopping'`), traduit par chaque plateforme ; un élément React reste accepté pour le web |
+| Aujourd'hui                                     | Demain                                                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| règles de champ typées `FormRule` d'Ant Design  | type `FieldRule` du core (même forme : required, pattern, min, max, type, message, validator)                       |
+| locales Ant Design chargées par l'i18n          | chargées par `@bnc/ui` seulement                                                                                    |
+| `localStorage` (langue, thème, données mémoire) | `StorageAdapter` : localStorage sur le web, AsyncStorage sur mobile                                                 |
+| `document.documentElement.lang/dir`             | fait par `@bnc/ui` ; sur mobile, `I18nManager` pour le RTL                                                          |
+| icônes Ant Design dans les resources            | nom d'icône neutre (`icon: 'shopping'`), traduit par chaque plateforme ; un élément React reste accepté pour le web |
 
 ### @bnc/native
 
@@ -76,12 +76,12 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
 
 ## Étapes (validation après chacune)
 
-| Étape | Contenu                                                                                       | Terminée quand                                                                   |
-| ----- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| M1    | extraire `@bnc/core`, adaptateurs de stockage, d'icônes et de règles ; `@bnc/ui` le réexporte | tous les tests web et e2e passent sans changer le code du playground (sauf icônes) |
-| M2    | `@bnc/native` : thème Paper, i18n et RTL, connexion, navigation depuis les resources ; app Expo | l'app mobile démarre, se connecte et affiche le menu des resources               |
-| M3    | écrans mobiles générés : liste, filtres, formulaire, fiche, relations, actions, permissions   | le CRUD Produits marche sur mobile avec le même fichier de resource que le web   |
-| M4    | `apps/shared`, `bnc init --mobile`, README, tests, publication des 4 packages                 | un projet vierge obtient le web et le mobile depuis les mêmes définitions        |
+| Étape | Contenu                                                                                         | Terminée quand                                                                     |
+| ----- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| M1    | extraire `@bnc/core`, adaptateurs de stockage, d'icônes et de règles ; `@bnc/ui` le réexporte   | tous les tests web et e2e passent sans changer le code du playground (sauf icônes) |
+| M2    | `@bnc/native` : thème Paper, i18n et RTL, connexion, navigation depuis les resources ; app Expo | l'app mobile démarre, se connecte et affiche le menu des resources                 |
+| M3    | écrans mobiles générés : liste, filtres, formulaire, fiche, relations, actions, permissions     | le CRUD Produits marche sur mobile avec le même fichier de resource que le web     |
+| M4    | `apps/shared`, `bnc init --mobile`, README, tests, publication des 4 packages                   | un projet vierge obtient le web et le mobile depuis les mêmes définitions          |
 
 ## Risques et limites
 
@@ -97,3 +97,7 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
   resources, liste simple par resource) et `apps/mobile` (Expo SDK 58).
   `apps/shared` (prévu en M4) est avancé : sans lui, l'app mobile n'aurait pas pu reprendre les
   resources du playground. React est aligné sur 19.3.0 dans tout le dépôt (version fixée par Expo).
+- **M3** (fait) : écrans CRUD mobiles générés (liste avec recherche, filtres, tri et actions ;
+  fiche avec relations `hasMany` ; formulaire en étapes avec validation et erreurs du serveur),
+  droits des rôles appliqués. La logique sans interface est passée dans `@bnc/core`
+  (`useResourceForm`, `useResourceList`, `useRecordActions`, `validateField`).

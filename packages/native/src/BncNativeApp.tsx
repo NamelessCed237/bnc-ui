@@ -1,6 +1,8 @@
 import { BncConfigProvider, BncCoreProviders, I18nProvider } from '@bnc/core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Portal } from 'react-native-paper';
 import type { BncNativeConfig } from './config';
+import { FeedbackProvider } from './feedback';
 import { nativeI18nPlatform } from './i18n';
 import { Splash } from './Splash';
 import { nativeStorage } from './storage';
@@ -41,7 +43,12 @@ export function BncNativeApp({ config, loading, children }: BncNativeAppProps) {
     <BncConfigProvider config={fullConfig}>
       <I18nProvider options={config.i18n} platform={platform} fallback={fallback}>
         <NativeThemeProvider options={config.theme} storage={storage}>
-          <BncCoreProviders config={fullConfig}>{children}</BncCoreProviders>
+          <BncCoreProviders config={fullConfig}>
+            {/* Les boîtes de dialogue (Portal de Paper) s'affichent ici, sous les providers de données. */}
+            <Portal.Host>
+              <FeedbackProvider>{children}</FeedbackProvider>
+            </Portal.Host>
+          </BncCoreProviders>
         </NativeThemeProvider>
       </I18nProvider>
     </BncConfigProvider>

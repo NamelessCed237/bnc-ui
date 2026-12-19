@@ -19,6 +19,8 @@ export const en: Messages = {
     back: 'Back',
     close: 'Close',
     retry: 'Retry',
+    clear: 'Clear',
+    add: 'Add',
   },
   theme: {
     label: 'Theme',
@@ -85,6 +87,19 @@ export const en: Messages = {
     forbiddenTitle: 'Access denied',
     forbiddenSubtitle: 'You do not have permission to access this page.',
     backHome: 'Back to home',
+  },
+  validation: {
+    required: '{{field}} is required',
+    email: 'Invalid email',
+    url: 'Invalid web address (https://…)',
+    type: '{{field}} has the wrong format',
+    pattern: '{{field}} has the wrong format',
+    min_length: '{{field}}: at least {{min}} characters',
+    max_length: '{{field}}: at most {{max}} characters',
+    len_length: '{{field}}: exactly {{len}} characters',
+    min_value: '{{field}} must be at least {{min}}',
+    max_value: '{{field}} must be at most {{max}}',
+    len_value: '{{field}} must be {{len}}',
   },
   crud: {
     list: '{{resource}}',

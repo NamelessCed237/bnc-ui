@@ -20,6 +20,8 @@ export default defineMessages({
     back: 'Volver',
     close: 'Cerrar',
     retry: 'Reintentar',
+    clear: 'Borrar',
+    add: 'Añadir',
   },
   theme: {
     label: 'Tema',
@@ -181,6 +183,19 @@ export default defineMessages({
     forbiddenTitle: 'Acceso denegado',
     forbiddenSubtitle: 'No tienes permiso para acceder a esta página.',
     backHome: 'Volver al inicio',
+  },
+  validation: {
+    required: '{{field}} es obligatorio',
+    email: 'Correo electrónico no válido',
+    url: 'Dirección web no válida (https://…)',
+    type: '{{field}} no tiene el formato correcto',
+    pattern: '{{field}} no tiene el formato correcto',
+    min_length: '{{field}}: mínimo {{min}} caracteres',
+    max_length: '{{field}}: máximo {{max}} caracteres',
+    len_length: '{{field}}: exactamente {{len}} caracteres',
+    min_value: '{{field}} debe ser al menos {{min}}',
+    max_value: '{{field}} debe ser como máximo {{max}}',
+    len_value: '{{field}} debe ser {{len}}',
   },
   crud: {
     create: 'Crear',

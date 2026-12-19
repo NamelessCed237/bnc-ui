@@ -18,6 +18,8 @@ export const fr = {
     back: 'Retour',
     close: 'Fermer',
     retry: 'Réessayer',
+    clear: 'Effacer',
+    add: 'Ajouter',
   },
   theme: {
     label: 'Thème',
@@ -84,6 +86,19 @@ export const fr = {
     forbiddenTitle: 'Accès refusé',
     forbiddenSubtitle: 'Vous n’avez pas les droits pour accéder à cette page.',
     backHome: 'Retour à l’accueil',
+  },
+  validation: {
+    required: '{{field}} est obligatoire',
+    email: 'E-mail invalide',
+    url: 'Adresse web invalide (https://…)',
+    type: '{{field}} n’a pas le bon format',
+    pattern: '{{field}} n’a pas le bon format',
+    min_length: '{{field}} : {{min}} caractères minimum',
+    max_length: '{{field}} : {{max}} caractères maximum',
+    len_length: '{{field}} : {{len}} caractères exactement',
+    min_value: '{{field}} doit être au moins {{min}}',
+    max_value: '{{field}} doit être au plus {{max}}',
+    len_value: '{{field}} doit valoir {{len}}',
   },
   crud: {
     list: '{{resource}}',

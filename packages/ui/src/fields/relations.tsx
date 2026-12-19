@@ -10,50 +10,18 @@ import {
 } from 'react';
 import {
   type AnyField,
-  type AnyResource,
+  type RelationTarget,
   type CrudFilter,
   type CrudSort,
   type Id,
   recordLabel,
-  type ResourceRegistry,
   useList,
   useMany,
-  useOptionalResourceRegistry,
   useT,
   useFieldAccess,
 } from '@bnc/core';
 
-export interface RelationTarget {
-  /** Resource liée. */
-  name: string;
-  resource?: AnyResource;
-  labelField?: string;
-  idField: string;
-}
-
-/**
- * Resource liée d'un champ `relation` : `relation` désigne une entrée de `relations`,
- * ou directement le nom d'une resource.
- */
-export function useRelationTarget(
-  resourceName: string | undefined,
-  config: AnyField,
-): RelationTarget | null {
-  return resolveRelationTarget(useOptionalResourceRegistry(), resourceName, config);
-}
-
-export function resolveRelationTarget(
-  registry: ResourceRegistry | null,
-  resourceName: string | undefined,
-  config: AnyField,
-): RelationTarget | null {
-  if (!config.relation) return null;
-  const source = resourceName ? registry?.get(resourceName) : undefined;
-  const relation = source?.relations?.[config.relation];
-  const name = relation?.resource ?? config.relation;
-  const resource = registry?.get(name);
-  return { name, resource, labelField: relation?.labelField, idField: resource?.idField ?? 'id' };
-}
+export { resolveRelationTarget, useRelationTarget, type RelationTarget } from '@bnc/core';
 
 /** Libellés des relations chargés en lot par le tableau (clé `resource::id`), pour éviter une requête par cellule. */
 interface RelationLabels {

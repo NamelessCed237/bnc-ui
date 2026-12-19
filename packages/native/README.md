@@ -31,18 +31,42 @@ export const config = defineNativeConfig({
 
 Fichiers Expo Router :
 
-| Fichier                          | Contenu                                                           |
-| -------------------------------- | ----------------------------------------------------------------- |
-| `app/_layout.tsx`                | `<BncNativeApp config={config}><Slot /></BncNativeApp>`           |
-| `app/login.tsx`                  | `export { LoginScreen as default } from '@bnc/native'`            |
-| `app/(app)/_layout.tsx`          | `export { BncDrawerLayout as default } from '@bnc/native/drawer'` |
-| `app/(app)/index.tsx`            | `HomeScreen`                                                      |
-| `app/(app)/settings.tsx`         | `SettingsScreen`                                                  |
-| `app/(app)/[resource]/index.tsx` | `ResourceListScreen`                                              |
+| Fichier                               | Contenu                                                           |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| `app/_layout.tsx`                     | `<BncNativeApp config={config}><Slot /></BncNativeApp>`           |
+| `app/login.tsx`                       | `export { LoginScreen as default } from '@bnc/native'`            |
+| `app/(app)/_layout.tsx`               | `export { BncDrawerLayout as default } from '@bnc/native/drawer'` |
+| `app/(app)/index.tsx`                 | `HomeScreen`                                                      |
+| `app/(app)/settings.tsx`              | `SettingsScreen`                                                  |
+| `app/(app)/[resource]/index.tsx`      | `ResourceListScreen`                                              |
+| `app/(app)/[resource]/create.tsx`     | `<ResourceFormScreen action="create" />`                          |
+| `app/(app)/[resource]/[id]/index.tsx` | `ResourceShowScreen`                                              |
+| `app/(app)/[resource]/[id]/edit.tsx`  | `<ResourceFormScreen action="edit" />`                            |
 
 Le tiroir liste les resources permises à l'utilisateur, groupées comme sur le web.
 Les icônes sont des noms [Material Community Icons](https://pictogrammers.com/library/mdi/)
 (`icon: 'shopping'`), affichés aussi sur le web.
+
+## Écrans CRUD générés
+
+Les écrans sont construits depuis le même fichier de resource que le web :
+
+- **Liste** : recherche (champs `searchable`), filtres (`filterable` : choix, intervalle, dates,
+  relation, texte), tri (`sortable`), chargement par pages, actualisation en tirant, appui long
+  pour les actions (`actions.row`, avec confirmation), bouton de création.
+- **Fiche** : champs permis, actions, relations `hasMany` (premiers éléments, « Voir », « Ajouter »).
+- **Formulaire** : étapes (`steps`), champs conditionnels (`visibleWhen`), validation des
+  `rules` et du `schema`, erreurs du serveur sous les champs.
+- **Rôles** : un champ non visible (`access.view`) disparaît partout ; un champ non modifiable
+  (`access.edit`) est grisé et jamais envoyé. Les actions et pages suivent `access`.
+- **Liens entre écrans** : un paramètre de route qui porte le nom d'un champ filtre la liste
+  (`/products?categoryId=3`) ou préremplit la création (`/products/create?categoryId=3`).
+
+`render` et `input` d'un champ rendent des éléments web : le mobile les ignore. Pour un rendu
+sur mesure sur mobile, déclarez `native: { render, input }` dans le champ.
+
+Limites actuelles : les dates se saisissent au clavier (`AAAA-MM-JJ`, `AAAA-MM-JJ HH:mm`),
+les images et fichiers par leur adresse (pas encore de sélecteur de fichiers).
 
 ## Plateformes
 

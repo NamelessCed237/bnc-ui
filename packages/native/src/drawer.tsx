@@ -118,7 +118,8 @@ export interface BncDrawerLayoutProps {
 /**
  * Layout des écrans connectés (fichier `app/(app)/_layout.tsx`) : redirige vers la connexion,
  * puis affiche un tiroir de navigation construit depuis les resources.
- * Écrans attendus : `index` (accueil), `settings`, `[resource]/index` (liste d'une resource).
+ * Écrans attendus : `index` (accueil), `settings`, et pour les resources `[resource]/index` (liste),
+ * `[resource]/create`, `[resource]/[id]/index` (fiche), `[resource]/[id]/edit`.
  */
 export function BncDrawerLayout({
   screenOptions,
@@ -133,6 +134,7 @@ export function BncDrawerLayout({
 
   return (
     <Drawer
+      backBehavior="history"
       drawerContent={(props) => <BncDrawerContent {...props} />}
       screenOptions={{
         headerStyle: { backgroundColor: theme.colors.surface },
@@ -146,6 +148,9 @@ export function BncDrawerLayout({
       <Drawer.Screen name="index" options={{ title: t('layout.home') }} />
       <Drawer.Screen name="settings" options={{ title: t('settings.title') }} />
       <Drawer.Screen name="[resource]/index" options={{ title: '' }} />
+      <Drawer.Screen name="[resource]/create" options={{ title: '' }} />
+      <Drawer.Screen name="[resource]/[id]/index" options={{ title: '' }} />
+      <Drawer.Screen name="[resource]/[id]/edit" options={{ title: '' }} />
       {children}
     </Drawer>
   );
