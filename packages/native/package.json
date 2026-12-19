@@ -1,0 +1,95 @@
+{
+  "name": "@bnc/native",
+  "version": "0.1.0",
+  "description": "Rendu mobile (React Native, Expo Router, React Native Paper) des resources bnc-ui.",
+  "license": "MIT",
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-router",
+    "react-native-paper",
+    "admin",
+    "crud",
+    "resources"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamelessCed237/bnc-ui.git",
+    "directory": "packages/native"
+  },
+  "homepage": "https://github.com/NamelessCed237/bnc-ui#readme",
+  "bugs": {
+    "url": "https://github.com/NamelessCed237/bnc-ui/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "default": "./dist/drawer.js"
+    },
+    "./providers/rest": {
+      "types": "./dist/providers/rest.d.ts",
+      "default": "./dist/providers-rest.js"
+    },
+    "./providers/memory": {
+      "types": "./dist/providers/memory.d.ts",
+      "default": "./dist/providers-memory.js"
+    },
+    "./providers/refine": {
+      "types": "./dist/providers/refine.d.ts",
+      "default": "./dist/providers-refine.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../scripts/fix-dts-extensions.mjs dist",
+    "dev": "tsup --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bnc/core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@expo/vector-icons": ">=15.0.0",
+    "@react-native-async-storage/async-storage": ">=2.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "dayjs": "^1.11.0",
+    "expo-localization": ">=58.0.0",
+    "expo-router": ">=58.0.0",
+    "i18next": ">=25.0.0",
+    "react": "^19.0.0",
+    "react-i18next": ">=15.0.0",
+    "react-native": ">=0.88.0",
+    "react-native-paper": "^5.15.0",
+    "react-native-safe-area-context": ">=5.4.0"
+  },
+  "devDependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@tanstack/react-query": "^5.108.7",
+    "@types/react": "^19.3.4",
+    "dayjs": "^1.11.23",
+    "expo-localization": "~58.0.5",
+    "expo-router": "~58.1.1",
+    "i18next": "^27.2.13",
+    "react": "19.3.0",
+    "react-i18next": "^18.0.3",
+    "react-native": "0.88.2",
+    "react-native-paper": "^5.15.5",
+    "react-native-safe-area-context": "~5.11.1",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

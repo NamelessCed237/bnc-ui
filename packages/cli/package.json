@@ -1,0 +1,49 @@
+{
+  "name": "@bnc/cli",
+  "version": "0.1.0",
+  "description": "CLI de bnc-ui : crée un projet web, ou web et mobile (init), et génère des resources (make:resource).",
+  "license": "MIT",
+  "keywords": [
+    "cli",
+    "scaffold",
+    "react",
+    "antd",
+    "dashboard",
+    "react-native",
+    "expo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamelessCed237/bnc-ui.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/NamelessCed237/bnc-ui#readme",
+  "bugs": {
+    "url": "https://github.com/NamelessCed237/bnc-ui/issues"
+  },
+  "type": "module",
+  "bin": {
+    "bnc": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

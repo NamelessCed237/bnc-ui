@@ -1,0 +1,80 @@
+{
+  "name": "@bnc/core",
+  "version": "0.1.0",
+  "description": "Cœur de bnc-ui, sans affichage : resources, données, authentification, permissions et i18n, pour le web (@bnc/ui) comme pour le mobile (@bnc/native).",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "react-native",
+    "admin",
+    "crud",
+    "resources",
+    "i18n"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamelessCed237/bnc-ui.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/NamelessCed237/bnc-ui#readme",
+  "bugs": {
+    "url": "https://github.com/NamelessCed237/bnc-ui/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./providers/rest": {
+      "types": "./dist/providers/rest.d.ts",
+      "import": "./dist/providers-rest.js"
+    },
+    "./providers/memory": {
+      "types": "./dist/providers/memory.d.ts",
+      "import": "./dist/providers-memory.js"
+    },
+    "./providers/refine": {
+      "types": "./dist/providers/refine.d.ts",
+      "import": "./dist/providers-refine.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../scripts/fix-dts-extensions.mjs dist",
+    "dev": "tsup --watch --onSuccess \"tsc -p tsconfig.build.json\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "dayjs": "^1.11.0",
+    "i18next": ">=25.0.0",
+    "react": "^19.0.0",
+    "react-i18next": ">=15.0.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "dayjs": "^1.11.23",
+    "i18next": "^27.2.13",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

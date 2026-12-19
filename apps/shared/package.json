@@ -1,0 +1,25 @@
+{
+  "name": "demo-shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Resources, langues, auth et données de démo partagées par le playground web et l'app mobile.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@bnc/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "@types/react": "^19.3.4",
+    "dayjs": "^1.11.23",
+    "i18next": "^27.2.13",
+    "react": "19.3.0",
+    "react-i18next": "^18.0.3",
+    "typescript": "~6.0.3"
+  }
+}

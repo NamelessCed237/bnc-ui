@@ -1,0 +1,85 @@
+# @bnc/native
+
+Rendu mobile de bnc-ui : React Native, Expo Router et React Native Paper (Material Design 3).
+Les resources, langues, permissions et data providers sont ceux du web (`@bnc/core`) : un même
+fichier de resource sert les deux applications.
+
+## Le plus rapide
+
+```bash
+npx @bnc/cli init mon-app --mobile
+```
+
+crée un projet avec le dashboard web et l'app Expo, branchés sur les mêmes resources (voir le [README de la CLI](../cli/README.md)). La suite explique comment l'ajouter à une app Expo existante.
+
+## Installation (app Expo existante)
+
+```bash
+npx expo install @bnc/native react-native-paper @expo/vector-icons expo-router expo-localization \
+  @react-native-async-storage/async-storage react-native-safe-area-context react-native-screens \
+  react-native-gesture-handler react-native-reanimated
+npm install @tanstack/react-query i18next react-i18next dayjs
+```
+
+## Utilisation
+
+```ts
+// src/config.ts
+import { defineNativeConfig, nativeStorage } from '@bnc/native';
+import { restDataProvider } from '@bnc/native/providers/rest';
+import { sharedConfig } from './shared'; // resources et langues communes avec le web
+
+export const config = defineNativeConfig({
+  ...sharedConfig,
+  storage: nativeStorage(),
+  theme: { primaryColor: '#4f46e5' },
+  dataProvider: restDataProvider({ apiUrl: 'https://api.example.com' }),
+});
+```
+
+Fichiers Expo Router :
+
+| Fichier                               | Contenu                                                           |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| `app/_layout.tsx`                     | `<BncNativeApp config={config}><Slot /></BncNativeApp>`           |
+| `app/login.tsx`                       | `export { LoginScreen as default } from '@bnc/native'`            |
+| `app/(app)/_layout.tsx`               | `export { BncDrawerLayout as default } from '@bnc/native/drawer'` |
+| `app/(app)/index.tsx`                 | `HomeScreen`                                                      |
+| `app/(app)/settings.tsx`              | `SettingsScreen`                                                  |
+| `app/(app)/[resource]/index.tsx`      | `ResourceListScreen`                                              |
+| `app/(app)/[resource]/create.tsx`     | `<ResourceFormScreen action="create" />`                          |
+| `app/(app)/[resource]/[id]/index.tsx` | `ResourceShowScreen`                                              |
+| `app/(app)/[resource]/[id]/edit.tsx`  | `<ResourceFormScreen action="edit" />`                            |
+
+Le tiroir liste les resources permises à l'utilisateur, groupées comme sur le web.
+Les icônes sont des noms [Material Community Icons](https://pictogrammers.com/library/mdi/)
+(`icon: 'shopping'`), affichés aussi sur le web.
+
+## Écrans CRUD générés
+
+Les écrans sont construits depuis le même fichier de resource que le web :
+
+- **Liste** : recherche (champs `searchable`), filtres (`filterable` : choix, intervalle, dates,
+  relation, texte), tri (`sortable`), chargement par pages, actualisation en tirant, appui long
+  pour les actions (`actions.row`, avec confirmation), bouton de création.
+- **Fiche** : champs permis, actions, relations `hasMany` (premiers éléments, « Voir », « Ajouter »).
+- **Formulaire** : étapes (`steps`), champs conditionnels (`visibleWhen`), validation des
+  `rules` et du `schema`, erreurs du serveur sous les champs.
+- **Rôles** : un champ non visible (`access.view`) disparaît partout ; un champ non modifiable
+  (`access.edit`) est grisé et jamais envoyé. Les actions et pages suivent `access`.
+- **Liens entre écrans** : un paramètre de route qui porte le nom d'un champ filtre la liste
+  (`/products?categoryId=3`) ou préremplit la création (`/products/create?categoryId=3`).
+
+`render` et `input` d'un champ rendent des éléments web : le mobile les ignore. Pour un rendu
+sur mesure sur mobile, déclarez `native: { render, input }` dans le champ.
+
+Limites actuelles : les dates se saisissent au clavier (`AAAA-MM-JJ`, `AAAA-MM-JJ HH:mm`),
+les images et fichiers par leur adresse (pas encore de sélecteur de fichiers).
+
+## Plateformes
+
+- **Stockage** : `nativeStorage()` charge AsyncStorage au démarrage et répond ensuite de façon
+  synchrone (langue, thème, colonnes, session). `<BncNativeApp>` attend ce chargement.
+- **Langue** : celle de l'appareil (`expo-localization`) au premier lancement.
+- **Arabe et autres langues RTL** : sur iOS et Android, le sens de lecture change au prochain
+  lancement (limite de React Native) ; l'écran Paramètres le signale.

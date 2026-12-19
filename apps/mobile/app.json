@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "bnc-ui mobile",
+    "slug": "bnc-ui-mobile",
+    "scheme": "bncmobile",
+    "version": "0.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "dev.bncui.mobile" },
+    "android": { "package": "dev.bncui.mobile", "edgeToEdgeEnabled": true },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router", "expo-localization"],
+    "extra": { "supportsRTL": true }
+  }
+}
