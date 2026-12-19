@@ -3,12 +3,25 @@
   "version": "0.1.0",
   "description": "Rendu mobile (React Native, Expo Router, React Native Paper) des resources bnc-ui.",
   "license": "MIT",
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-router",
+    "react-native-paper",
+    "admin",
+    "crud",
+    "resources"
+  ],
   "type": "module",
   "sideEffects": false,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NamelessCed237/bnc-ui.git",
     "directory": "packages/native"
+  },
+  "homepage": "https://github.com/NamelessCed237/bnc-ui#readme",
+  "bugs": {
+    "url": "https://github.com/NamelessCed237/bnc-ui/issues"
   },
   "exports": {
     ".": {

@@ -159,7 +159,8 @@ export default defineConfig({
 `;
 }
 
-export const resourcesIndex = `import type { AnyResource } from '@bnc/ui';
+/** @param from '@bnc/core' quand les resources servent aussi au mobile. */
+export const resourcesIndex = (from = '@bnc/ui') => `import type { AnyResource } from '${from}';
 // ${MARKERS.imports} : \`bnc make:resource\` ajoute ses imports au-dessus de cette ligne.
 
 export const resources: AnyResource[] = [
@@ -167,12 +168,12 @@ export const resources: AnyResource[] = [
 ];
 `;
 
-export function localeFile(lang: 'fr' | 'en'): string {
+export function localeFile(lang: 'fr' | 'en', from = '@bnc/ui'): string {
   const comment =
     lang === 'fr'
       ? '// Traductions du projet, ajoutées à celles du package.'
       : "// Project translations, added to the package's own.";
-  return `import { defineMessages } from '@bnc/ui';
+  return `import { defineMessages } from '${from}';
 
 ${comment}
 export default defineMessages({
@@ -194,6 +195,8 @@ export const seed: Record<string, object[]> = ${JSON.stringify(tables, null, 2)}
 export const example = {
   name: 'contacts',
   icon: 'TeamOutlined',
+  /** Même icône, en nom neutre (projet web et mobile). */
+  sharedIcon: 'account-group',
   fields: [
     'name:text:required:sortable:searchable',
     'email:email:searchable',

@@ -138,6 +138,81 @@ describe('init', () => {
   });
 });
 
+describe('init --mobile', () => {
+  it('ajoute une app Expo qui lit les mêmes resources que le web', () => {
+    const root = join(tempDir(), 'mon-crm');
+    const { log, warnings } = logger();
+    init({ root, mobile: true, install: false, logger: log });
+
+    const pkg = JSON.parse(read(root, 'package.json'));
+    expect(pkg.main).toBe('expo-router/entry');
+    expect(pkg.scripts.mobile).toBe('expo start');
+    expect(pkg.scripts.dev).toBe('vite');
+    expect(pkg.dependencies['@bnc/native']).toBe(pkg.dependencies['@bnc/ui']);
+    expect(pkg.dependencies['@bnc/core']).toBe(pkg.dependencies['@bnc/ui']);
+    expect(pkg.dependencies.react).toBe('19.3.0');
+    expect(pkg.dependencies.expo).toBeDefined();
+    // Configuration commune, puis une par plateforme.
+    expect(read(root, 'src/shared.ts')).toContain('defineCoreConfig');
+    expect(read(root, 'src/bnc.config.tsx')).toContain('...sharedConfig');
+    expect(read(root, 'src/native.config.ts')).toContain('...sharedConfig');
+    expect(read(root, 'app/_layout.tsx')).toContain('<BncNativeApp config={config}>');
+    expect(read(root, 'app/(app)/[resource]/[id]/edit.tsx')).toContain('action="edit"');
+    expect(JSON.parse(read(root, 'app.json')).expo.slug).toBe('mon-crm');
+    expect(read(root, 'tsconfig.json')).toContain('expo/tsconfig.base');
+    expect(read(root, '.gitignore')).toContain('.expo/');
+    // Les resources ne dépendent ni d'Ant Design ni de React Native.
+    const contacts = read(root, 'src/resources/contacts.ts');
+    expect(contacts).toContain("import { defineResource } from '@bnc/core';");
+    expect(contacts).toContain("icon: 'account-group',");
+    expect(contacts).not.toContain('@ant-design');
+    expect(read(root, 'src/resources/index.ts')).toContain("from '@bnc/core'");
+    expect(read(root, 'src/locales/fr.ts')).toContain("from '@bnc/core'");
+    expect(warnings).toEqual([]);
+  });
+
+  it('complète un .gitignore et signale les resources réservées au web', () => {
+    const root = tempDir();
+    init({ root, install: false, logger: logger().log });
+    writeFileSync(join(root, '.gitignore'), 'node_modules\n.expo/\n');
+    const { log, warnings } = logger();
+    init({ root, mobile: true, install: false, logger: log });
+    const gitignore = read(root, '.gitignore');
+    expect(gitignore.match(/\.expo\//g)).toHaveLength(1);
+    expect(gitignore).toContain('android/');
+    expect(warnings.join()).toMatch(/bnc\.config\.tsx existait déjà/);
+    expect(warnings.join()).toMatch(/réservées au web.*contacts\.tsx/);
+  });
+
+  it('make:resource écrit une resource commune, avec une icône neutre', () => {
+    const root = tempDir();
+    init({ root, mobile: true, example: false, install: false, logger: logger().log });
+    makeResource({
+      root,
+      name: 'products',
+      fields: ['name!'],
+      icon: 'shopping',
+      logger: logger().log,
+    });
+    const file = read(root, 'src/resources/products.ts');
+    expect(file).toContain("import { defineResource } from '@bnc/core';");
+    expect(file).toContain("icon: 'shopping',");
+    expect(existsSync(join(root, 'src/resources/products.tsx'))).toBe(false);
+    expect(() =>
+      makeResource({
+        root,
+        name: 'orders',
+        fields: [],
+        icon: 'ShoppingOutlined',
+        logger: logger().log,
+      }),
+    ).toThrow(/nom d'icône neutre/);
+    expect(() =>
+      makeResource({ root, name: 'products', fields: [], logger: logger().log }),
+    ).toThrow(/existe déjà/);
+  });
+});
+
 describe('make:resource', () => {
   function project() {
     const root = tempDir();
@@ -188,6 +263,23 @@ describe('make:resource', () => {
     expect(() => makeResource({ root, name: 'tags', fields: [], logger: logger().log })).toThrow(
       /existe déjà/,
     );
+  });
+
+  it('accepte une icône neutre dans un projet web', () => {
+    const root = project();
+    makeResource({ root, name: 'tags', fields: [], icon: 'tag', logger: logger().log });
+    const file = read(root, 'src/resources/tags.tsx');
+    expect(file).toContain("icon: 'tag',");
+    expect(file).not.toContain('@ant-design/icons');
+    expect(() =>
+      makeResource({
+        root,
+        name: 'notes',
+        fields: [],
+        icon: 'Pas une icône',
+        logger: logger().log,
+      }),
+    ).toThrow(/--icon/);
   });
 
   it('explique quoi faire sans les marqueurs', () => {

@@ -5,8 +5,13 @@ export interface ResourceTemplateOptions {
   fields: FieldSpec[];
   /** Où s'ouvrent la création et l'édition. */
   mode: 'page' | 'modal' | 'drawer';
-  /** Icône @ant-design/icons, ex. ShoppingOutlined. */
+  /**
+   * Icône : nom neutre (ex. shopping), compris par le web et le mobile,
+   * ou composant @ant-design/icons (ex. ShoppingOutlined), web seulement.
+   */
   icon: string;
+  /** Resource commune au web et au mobile : importe @bnc/core au lieu de @bnc/ui. */
+  shared?: boolean;
 }
 
 const tsType: Record<FieldSpec['type'], string> = {
@@ -59,8 +64,19 @@ function fieldDefinition(field: FieldSpec): string {
   return `    ${field.name}: { ${parts.join(', ')} },`;
 }
 
-/** Fichier `src/resources/<name>.tsx`. */
-export function resourceFile({ name, fields, mode, icon }: ResourceTemplateOptions): string {
+/** Nom de composant @ant-design/icons (sinon : nom d'icône neutre). */
+export const isAntdIcon = (icon: string) =>
+  /^[A-Z][A-Za-z0-9]*(Outlined|Filled|TwoTone)$/.test(icon);
+
+/** Fichier `src/resources/<name>.tsx` (ou `.ts` pour une resource commune). */
+export function resourceFile({
+  name,
+  fields,
+  mode,
+  icon,
+  shared = false,
+}: ResourceTemplateOptions): string {
+  const antd = isAntdIcon(icon);
   const variable = camelCase(name);
   const type = typeName(name);
   const title = titleField(fields);
@@ -68,8 +84,8 @@ export function resourceFile({ name, fields, mode, icon }: ResourceTemplateOptio
   const sortField = fields.find((field) => field.type === 'datetime' || field.type === 'date');
 
   const lines = [
-    `import { ${icon} } from '@ant-design/icons';`,
-    `import { defineResource } from '@bnc/ui';`,
+    ...(antd ? [`import { ${icon} } from '@ant-design/icons';`] : []),
+    `import { defineResource } from '${shared ? '@bnc/core' : '@bnc/ui'}';`,
     '',
     `export interface ${type} {`,
     '  id: number;',
@@ -78,7 +94,7 @@ export function resourceFile({ name, fields, mode, icon }: ResourceTemplateOptio
     '',
     `export const ${variable} = defineResource<${type}>({`,
     `  name: ${quote(name)},`,
-    `  icon: <${icon} />,`,
+    antd ? `  icon: <${icon} />,` : `  icon: ${quote(icon)},`,
     ...(title
       ? [`  recordTitle: (record) => record.${title.name}${title.required ? '' : " ?? ''"},`]
       : []),

@@ -2,7 +2,7 @@ name: Release
 
 # À chaque push sur main :
 # - s'il reste des changesets, ouvre (ou met à jour) la PR « Version Packages » ;
-# - quand cette PR est fusionnée, publie @bnc/ui et @bnc/cli sur npm.
+# - quand cette PR est fusionnée, publie @bnc/core, @bnc/ui, @bnc/native et @bnc/cli sur npm.
 on:
   push:
     branches: [main]

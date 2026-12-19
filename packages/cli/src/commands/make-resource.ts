@@ -8,8 +8,8 @@ import {
   withDefaults,
   type FieldSpec,
 } from '../fields';
-import { Changes, insertBeforeMarker, type Logger } from '../project';
-import { localeEntry, resourceFile, type LocaleTexts } from '../resource-template';
+import { Changes, insertBeforeMarker, type Logger, type PackageJson } from '../project';
+import { isAntdIcon, localeEntry, resourceFile, type LocaleTexts } from '../resource-template';
 import { MARKERS } from '../templates';
 
 export interface MakeResourceOptions {
@@ -31,7 +31,20 @@ export interface MakeResourceOptions {
 const MODES = ['page', 'modal', 'drawer'];
 
 /**
- * Crée `src/resources/<name>.tsx`, l'ajoute à `src/resources/index.ts`
+ * Projet web et mobile (`bnc init --mobile`) : ses resources sont lues par les deux, elles
+ * importent @bnc/core et leurs icônes sont des noms.
+ */
+export function isSharedProject(changes: Changes): boolean {
+  if (!changes.exists('package.json')) return false;
+  const pkg = JSON.parse(changes.read('package.json')) as PackageJson;
+  return Boolean(pkg.dependencies?.['@bnc/native'] ?? pkg.devDependencies?.['@bnc/native']);
+}
+
+const resourceExists = (changes: Changes, name: string) =>
+  ['.ts', '.tsx'].some((ext) => changes.exists(`src/resources/${name}${ext}`));
+
+/**
+ * Crée `src/resources/<name>.tsx` (`.ts` dans un projet web et mobile), l'ajoute à `src/resources/index.ts`
  * et ajoute ses libellés dans chaque `src/locales/<lang>.ts` qui a le marqueur `bnc:resources`.
  */
 export function makeResource(options: MakeResourceOptions): Changes {
@@ -43,26 +56,36 @@ export function makeResource(options: MakeResourceOptions): Changes {
   }
   const mode = options.mode ?? 'drawer';
   if (!MODES.includes(mode)) throw new CliError(`--mode : ${MODES.join(', ')}.`);
-  const icon = options.icon ?? 'AppstoreOutlined';
-  if (!/^[A-Z][A-Za-z0-9]*(Outlined|Filled|TwoTone)$/.test(icon)) {
-    throw new CliError(`--icon : nom d'icône @ant-design/icons, ex. ShoppingOutlined.`);
+  const changes = options.changes ?? new Changes(root, logger);
+  const shared = isSharedProject(changes);
+  const icon = options.icon ?? (shared ? 'apps' : 'AppstoreOutlined');
+  if (shared && isAntdIcon(icon)) {
+    throw new CliError(
+      `--icon : ce projet a aussi une app mobile, donnez un nom d'icône neutre (Material Design Icons), ex. shopping.`,
+    );
+  }
+  if (!isAntdIcon(icon) && !/^[a-z][a-z0-9-]*$/.test(icon)) {
+    throw new CliError(
+      `--icon : nom neutre (ex. shopping, account-group) ou composant @ant-design/icons (ex. ShoppingOutlined).`,
+    );
   }
   const fields: FieldSpec[] = withDefaults(
     (options.fields.length ? options.fields : DEFAULT_FIELDS).map(parseField),
   );
 
-  const changes = options.changes ?? new Changes(root, logger);
-  const file = `src/resources/${name}.tsx`;
-  if (changes.exists(file)) {
-    throw new CliError(`${file} existe déjà : la CLI ne réécrit pas un fichier du projet.`);
+  const file = `src/resources/${name}.${shared ? 'ts' : 'tsx'}`;
+  if (resourceExists(changes, name)) {
+    throw new CliError(
+      `src/resources/${name} existe déjà : la CLI ne réécrit pas un fichier du projet.`,
+    );
   }
-  changes.create(file, resourceFile({ name, fields, mode, icon }));
+  changes.create(file, resourceFile({ name, fields, mode, icon, shared }));
 
   register(changes, name);
   translate(changes, name, fields, options);
 
   for (const field of fields) {
-    if (field.type === 'relation' && !changes.exists(`src/resources/${field.target}.tsx`)) {
+    if (field.type === 'relation' && !resourceExists(changes, field.target!)) {
       logger.warn(
         `« ${field.name} » est lié à la resource « ${field.target} », absente de src/resources. ` +
           `Créez-la (bnc make:resource ${field.target}) ou corrigez la cible : ${field.name}:relation=<resource>.`,
@@ -75,7 +98,7 @@ export function makeResource(options: MakeResourceOptions): Changes {
 function register(changes: Changes, name: string) {
   const index = 'src/resources/index.ts';
   const variable = camelCase(name);
-  const manual = `Ajoutez-la vous-même : import { ${variable} } from './resources/${name}'; puis ${variable} dans resources (bnc.config.tsx).`;
+  const manual = `Ajoutez-la vous-même : import { ${variable} } from './resources/${name}'; puis ${variable} dans resources (bnc.config.tsx ou shared.ts).`;
   if (!changes.exists(index)) {
     changes.logger.warn(`${index} introuvable. ${manual}`);
     return;
@@ -122,9 +145,11 @@ function translate(
   }
 }
 
-/** `defaultLocale` lu dans src/bnc.config.tsx, s'il y est écrit simplement. */
+/** `defaultLocale` lu dans src/shared.ts ou src/bnc.config.tsx, s'il y est écrit simplement. */
 function defaultLocale(changes: Changes): string | undefined {
-  const config = ['src/bnc.config.tsx', 'src/bnc.config.ts'].find((file) => changes.exists(file));
+  const config = ['src/shared.ts', 'src/bnc.config.tsx', 'src/bnc.config.ts'].find((file) =>
+    changes.exists(file),
+  );
   if (!config) return undefined;
   return /defaultLocale:\s*['"]([a-zA-Z-]+)['"]/.exec(changes.read(config))?.[1];
 }

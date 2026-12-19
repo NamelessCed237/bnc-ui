@@ -4,7 +4,15 @@ Rendu mobile de bnc-ui : React Native, Expo Router et React Native Paper (Materi
 Les resources, langues, permissions et data providers sont ceux du web (`@bnc/core`) : un même
 fichier de resource sert les deux applications.
 
-## Installation (app Expo)
+## Le plus rapide
+
+```bash
+npx @bnc/cli init mon-app --mobile
+```
+
+crée un projet avec le dashboard web et l'app Expo, branchés sur les mêmes resources (voir le [README de la CLI](../cli/README.md)). La suite explique comment l'ajouter à une app Expo existante.
+
+## Installation (app Expo existante)
 
 ```bash
 npx expo install @bnc/native react-native-paper @expo/vector-icons expo-router expo-localization \

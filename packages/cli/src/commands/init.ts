@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readdirSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { CliError } from '../fields';
 import {
@@ -28,6 +28,18 @@ import {
   viteConfig,
   vitePluginImports,
 } from '../templates';
+import {
+  appJson,
+  mobileDependencies,
+  mobileGitignore,
+  mobileRoutes,
+  mobileScripts,
+  mobileTsconfig,
+  nativeConfigFile,
+  REACT_VERSION,
+  sharedFile,
+  webConfigFile,
+} from '../templates-mobile';
 import { makeResource } from './make-resource';
 
 export interface InitOptions {
@@ -41,7 +53,9 @@ export interface InitOptions {
   example?: boolean;
   /** Lance l'installation des dépendances. Défaut : true. */
   install?: boolean;
-  /** Version de @bnc/ui à installer. Défaut : celle de la CLI. */
+  /** Ajoute une app mobile Expo qui lit les mêmes resources que le web. */
+  mobile?: boolean;
+  /** Version de @bnc/ui (et de @bnc/core, @bnc/native) à installer. Défaut : celle de la CLI. */
   uiVersion?: string;
   /** Version de @bnc/cli à installer. Défaut : celle-ci. */
   cliVersion?: string;
@@ -64,6 +78,9 @@ export function init(options: InitOptions): Changes {
   const locale = options.locale ?? 'fr';
   if (locale !== 'fr' && locale !== 'en') throw new CliError('--locale : fr ou en.');
   const version = cliVersion();
+  const mobile = options.mobile === true;
+  const bncVersion = options.uiVersion ?? `^${version}`;
+  const from = mobile ? '@bnc/core' : '@bnc/ui';
 
   // package.json : créé, ou complété sans changer les versions déjà choisies.
   if (!changes.exists('package.json'))
@@ -71,33 +88,46 @@ export function init(options: InitOptions): Changes {
   const pkg = JSON.parse(changes.read('package.json')) as PackageJson;
   const added = addDependencies(
     pkg,
-    dependencies(options.uiVersion ?? `^${version}`),
+    { ...dependencies(bncVersion), ...(mobile ? mobileDependencies(bncVersion) : {}) },
     devDependencies(options.cliVersion ?? `^${version}`),
   );
-  if (added.length) changes.update('package.json', `${JSON.stringify(pkg, null, 2)}\n`);
+  if (mobile) setupMobilePackage(pkg, changes);
+  if (added.length || mobile) changes.update('package.json', `${JSON.stringify(pkg, null, 2)}\n`);
 
   changes.create('index.html', indexHtml(appName, locale));
   if (!['tsconfig.json', 'tsconfig.app.json'].some((file) => changes.exists(file))) {
-    changes.create('tsconfig.json', tsconfig);
+    changes.create('tsconfig.json', mobile ? mobileTsconfig : tsconfig);
   }
   setupVite(changes);
 
   changes.create('src/theme.ts', themeFile);
-  changes.create('src/bnc.config.tsx', configFile(appName, locale, `${packageName(folder)}-data`));
-  changes.create('src/resources/index.ts', resourcesIndex);
-  changes.create('src/locales/fr.ts', localeFile('fr'));
-  changes.create('src/locales/en.ts', localeFile('en'));
+  const storageKey = `${packageName(folder)}-data`;
+  if (mobile) {
+    changes.create('src/shared.ts', sharedFile(appName, locale));
+    changes.create('src/bnc.config.tsx', webConfigFile(storageKey));
+    changes.create('src/native.config.ts', nativeConfigFile);
+    changes.create('app.json', appJson(appName, packageName(folder)));
+    for (const [file, content] of Object.entries(mobileRoutes)) changes.create(file, content);
+    setupGitignore(changes);
+  } else {
+    changes.create('src/bnc.config.tsx', configFile(appName, locale, storageKey));
+  }
+  changes.create('src/resources/index.ts', resourcesIndex(from));
+  changes.create('src/locales/fr.ts', localeFile('fr', from));
+  changes.create('src/locales/en.ts', localeFile('en', from));
+  if (mobile) warnWebOnly(changes);
   setupMain(changes);
 
   const withExample =
-    options.example !== false && !changes.exists(`src/resources/${example.name}.tsx`);
+    options.example !== false &&
+    !['.ts', '.tsx'].some((ext) => changes.exists(`src/resources/${example.name}${ext}`));
   changes.create('src/data/seed.ts', seedFile(withExample ? { [example.name]: example.rows } : {}));
   if (withExample && changes.created.includes('src/resources/index.ts')) {
     makeResource({
       root,
       name: example.name,
       fields: example.fields,
-      icon: example.icon,
+      icon: mobile ? example.sharedIcon : example.icon,
       texts: example.texts,
       logger,
       changes,
@@ -115,11 +145,76 @@ export function init(options: InitOptions): Changes {
     options.install === false ? `${manager} install` : null,
     runScript(manager, 'dev'),
   ].filter(Boolean);
+  const mobileHelp = mobile
+    ? `\nPour lancer l'app mobile (Expo Go, émulateur ou navigateur) :\n  ${runScript(manager, 'mobile')}\n`
+    : '';
   logger.info(
-    `\nPrêt. Pour lancer le dashboard :\n${steps.map((step) => `  ${step}`).join('\n')}\n\n` +
+    `\nPrêt. Pour lancer le dashboard :\n${steps.map((step) => `  ${step}`).join('\n')}\n${mobileHelp}\n` +
       `Ajouter une resource :\n  ${manager === 'npm' ? 'npx' : manager} bnc make:resource products name:text:required price:money\n`,
   );
   return changes;
+}
+
+/** Point d'entrée Expo Router et scripts mobiles, sans remplacer ceux du projet. */
+function setupMobilePackage(pkg: PackageJson, changes: Changes) {
+  if (pkg.main && pkg.main !== 'expo-router/entry') {
+    changes.logger.warn(
+      `package.json : « main » vaut déjà ${String(pkg.main)}. Expo attend « expo-router/entry ».`,
+    );
+  } else {
+    pkg.main = 'expo-router/entry';
+  }
+  for (const name of ['react', 'react-dom']) {
+    const current = pkg.dependencies?.[name];
+    if (current && current !== REACT_VERSION) {
+      changes.logger.warn(
+        `package.json : ${name} ${current}. Expo SDK 58 demande ${REACT_VERSION} : mettez la même version pour le web et le mobile.`,
+      );
+    }
+  }
+  const scripts = (pkg.scripts ??= {});
+  for (const [name, command] of Object.entries(mobileScripts)) scripts[name] ??= command;
+}
+
+function setupGitignore(changes: Changes) {
+  const file = '.gitignore';
+  if (!changes.exists(file)) {
+    changes.create(file, ['node_modules', 'dist', ...mobileGitignore, ''].join('\n'));
+    return;
+  }
+  const content = changes.read(file);
+  const present = new Set(content.split(/\r?\n/).map((line) => line.trim()));
+  const missing = mobileGitignore.filter((line) => !present.has(line));
+  if (missing.length) {
+    changes.update(file, `${content.replace(/\s*$/, '')}\n\n# Expo\n${missing.join('\n')}\n`);
+  }
+}
+
+/**
+ * Projet web déjà initialisé : ses fichiers sont gardés, mais le mobile ne peut pas importer
+ * Ant Design. On signale ce qui reste à faire à la main.
+ */
+function warnWebOnly(changes: Changes) {
+  if (
+    changes.skipped.includes('src/bnc.config.tsx') &&
+    !changes.read('src/bnc.config.tsx').includes('./shared')
+  ) {
+    changes.logger.warn(
+      'src/bnc.config.tsx existait déjà : il est gardé. Pour que le web et le mobile lisent les mêmes resources, partez de sharedConfig (src/shared.ts) : defineConfig({ ...sharedConfig, theme, router, dataProvider }).',
+    );
+  }
+  const dir = 'src/resources';
+  if (!changes.exists(dir)) return;
+  const webOnly = readdirSync(changes.path(dir)).filter((file) => {
+    if (!/\.tsx?$/.test(file)) return false;
+    const content = changes.read(`${dir}/${file}`);
+    return content.includes('@ant-design/icons') || /from ['"]@bnc\/ui['"]/.test(content);
+  });
+  if (webOnly.length) {
+    changes.logger.warn(
+      `Resources réservées au web (Ant Design ou @bnc/ui) : ${webOnly.join(', ')}. Pour le mobile, importez defineResource de '@bnc/core' et remplacez l'icône par un nom (ex. icon: 'shopping').`,
+    );
+  }
 }
 
 function setupVite(changes: Changes) {

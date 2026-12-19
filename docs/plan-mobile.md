@@ -101,3 +101,7 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
   fiche avec relations `hasMany` ; formulaire en étapes avec validation et erreurs du serveur),
   droits des rôles appliqués. La logique sans interface est passée dans `@bnc/core`
   (`useResourceForm`, `useResourceList`, `useRecordActions`, `validateField`).
+- **M4** (fait) : `bnc init --mobile` crée dans un seul dossier le dashboard Vite et l'app Expo,
+  branchés sur `src/shared.ts` ; `make:resource` y écrit des resources communes (`@bnc/core`,
+  icône par nom). Les 4 packages sortent ensemble (Changesets). Vérifié sur un projet vierge
+  installé depuis les paquets locaux : build web, typecheck des deux apps, CRUD mobile sur Expo web.

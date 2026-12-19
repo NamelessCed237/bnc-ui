@@ -13,22 +13,25 @@ Usage
   bnc init [dossier] [options]
   bnc make:resource <nom> [champ…] [options]
 
-init : prépare un projet Vite + React (dossier vide ou créé par « npm create vite »).
+init : prépare un projet Vite + React (dossier vide ou créé par « npm create vite »),
+  et avec --mobile une app Expo (iOS, Android) dans le même dossier.
   --name <nom>          nom affiché de l'application (défaut : nom du dossier)
   --locale <fr|en>      langue par défaut (défaut : fr)
+  --mobile              ajoute une app mobile Expo qui lit les mêmes resources
   --no-example          sans la resource d'exemple « contacts »
   --no-install          sans installer les dépendances
-  --ui-version <spec>   version de @bnc/ui à installer (défaut : celle de la CLI)
+  --ui-version <spec>   version de @bnc/ui, @bnc/core et @bnc/native (défaut : celle de la CLI)
   --cli-version <spec>  version de @bnc/cli à installer (défaut : celle de la CLI)
 
-make:resource : crée src/resources/<nom>.tsx, l'enregistre et ajoute ses traductions.
+make:resource : crée src/resources/<nom>.tsx (.ts avec le mobile), l'enregistre et ajoute ses traductions.
   champ                 nom:type[=valeurs][:option…], ex.
                           name:text:required   price:money   status:select=draft|published
                           categoryId:relation=categories   tags:tags   publishedAt:datetime
                         options : required (ou « ! » final), sortable, searchable, filterable, hidden
                         types : ${FIELD_TYPES.join(', ')}
   --mode <page|modal|drawer>  ouverture des formulaires (défaut : drawer)
-  --icon <Icône>        icône @ant-design/icons (défaut : AppstoreOutlined)
+  --icon <icône>        nom neutre (ex. shopping), ou composant @ant-design/icons pour un projet
+                        web seulement (défaut : apps ou AppstoreOutlined)
   --label <texte>       libellé de la resource dans les traductions
 
 Options communes
@@ -49,6 +52,7 @@ export function run(argv: string[], logger: Logger = consoleLogger): number {
         cwd: { type: 'string' },
         name: { type: 'string' },
         locale: { type: 'string' },
+        mobile: { type: 'boolean', default: false },
         example: { type: 'boolean', default: true },
         install: { type: 'boolean', default: true },
         'ui-version': { type: 'string' },
@@ -76,6 +80,7 @@ export function run(argv: string[], logger: Logger = consoleLogger): number {
           root: resolve(cwd, rest[0] ?? '.'),
           name: values.name,
           locale: values.locale as 'fr' | 'en' | undefined,
+          mobile: values.mobile,
           example: values.example,
           install: values.install,
           uiVersion: values['ui-version'],

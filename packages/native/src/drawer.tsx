@@ -1,7 +1,7 @@
 import { useAuth, useOptionalBncConfig, useResourceMenu, useT } from '@bnc/core';
 import { Redirect, usePathname, useRouter } from 'expo-router';
 import { Drawer, type DrawerContentComponentProps } from 'expo-router/drawer';
-import type { ComponentProps, ReactNode } from 'react';
+import { Children, type ComponentProps, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar, Drawer as PaperDrawer, Text, useTheme } from 'react-native-paper';
@@ -145,16 +145,25 @@ export function BncDrawerLayout({
         ...(typeof screenOptions === 'object' ? screenOptions : {}),
       }}
     >
-      <Drawer.Screen name="index" options={{ title: t('layout.home') }} />
-      <Drawer.Screen name="settings" options={{ title: t('settings.title') }} />
-      <Drawer.Screen name="[resource]/index" options={{ title: '' }} />
-      <Drawer.Screen name="[resource]/create" options={{ title: '' }} />
-      <Drawer.Screen name="[resource]/[id]/index" options={{ title: '' }} />
-      <Drawer.Screen name="[resource]/[id]/edit" options={{ title: '' }} />
-      {children}
+      {[
+        <Drawer.Screen key="index" name="index" options={{ title: t('layout.home') }} />,
+        <Drawer.Screen key="settings" name="settings" options={{ title: t('settings.title') }} />,
+        ...RESOURCE_SCREENS.map((name) => (
+          <Drawer.Screen key={name} name={name} options={{ title: '' }} />
+        )),
+        // Sans écran ajouté, pas d'enfant vide : Expo Router signale tout enfant qui n'est pas un Screen.
+        ...Children.toArray(children),
+      ]}
     </Drawer>
   );
 }
+
+const RESOURCE_SCREENS = [
+  '[resource]/index',
+  '[resource]/create',
+  '[resource]/[id]/index',
+  '[resource]/[id]/edit',
+];
 
 const styles = StyleSheet.create({
   header: {
