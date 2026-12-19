@@ -1,5 +1,5 @@
-import type { CrudFilter, FilterOperator, GetListParams, HttpError } from '@bnc/ui';
-import { memoryDataProvider } from '@bnc/ui/providers/memory';
+import type { CrudFilter, FilterOperator, GetListParams, HttpError } from '@bncui/ui';
+import { memoryDataProvider } from '@bncui/ui/providers/memory';
 import { delay, http, HttpResponse } from 'msw';
 import { seed } from 'demo-shared';
 

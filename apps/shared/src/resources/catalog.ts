@@ -1,4 +1,4 @@
-import { defineResource } from '@bnc/core';
+import { defineResource } from '@bncui/core';
 
 export { products, type Product } from './products';
 

@@ -1,13 +1,13 @@
-# @bnc/native
+# @bncui/native
 
 Rendu mobile de bnc-ui : React Native, Expo Router et React Native Paper (Material Design 3).
-Les resources, langues, permissions et data providers sont ceux du web (`@bnc/core`) : un même
+Les resources, langues, permissions et data providers sont ceux du web (`@bncui/core`) : un même
 fichier de resource sert les deux applications.
 
 ## Le plus rapide
 
 ```bash
-npx @bnc/cli init mon-app --mobile
+npx @bncui/cli init mon-app --mobile
 ```
 
 crée un projet avec le dashboard web et l'app Expo, branchés sur les mêmes resources (voir le [README de la CLI](../cli/README.md)). La suite explique comment l'ajouter à une app Expo existante.
@@ -15,7 +15,7 @@ crée un projet avec le dashboard web et l'app Expo, branchés sur les mêmes re
 ## Installation (app Expo existante)
 
 ```bash
-npx expo install @bnc/native react-native-paper @expo/vector-icons expo-router expo-localization \
+npx expo install @bncui/native react-native-paper @expo/vector-icons expo-router expo-localization \
   @react-native-async-storage/async-storage react-native-safe-area-context react-native-screens \
   react-native-gesture-handler react-native-reanimated
 npm install @tanstack/react-query i18next react-i18next dayjs
@@ -25,8 +25,8 @@ npm install @tanstack/react-query i18next react-i18next dayjs
 
 ```ts
 // src/config.ts
-import { defineNativeConfig, nativeStorage } from '@bnc/native';
-import { restDataProvider } from '@bnc/native/providers/rest';
+import { defineNativeConfig, nativeStorage } from '@bncui/native';
+import { restDataProvider } from '@bncui/native/providers/rest';
 import { sharedConfig } from './shared'; // resources et langues communes avec le web
 
 export const config = defineNativeConfig({
@@ -39,17 +39,17 @@ export const config = defineNativeConfig({
 
 Fichiers Expo Router :
 
-| Fichier                               | Contenu                                                           |
-| ------------------------------------- | ----------------------------------------------------------------- |
-| `app/_layout.tsx`                     | `<BncNativeApp config={config}><Slot /></BncNativeApp>`           |
-| `app/login.tsx`                       | `export { LoginScreen as default } from '@bnc/native'`            |
-| `app/(app)/_layout.tsx`               | `export { BncDrawerLayout as default } from '@bnc/native/drawer'` |
-| `app/(app)/index.tsx`                 | `HomeScreen`                                                      |
-| `app/(app)/settings.tsx`              | `SettingsScreen`                                                  |
-| `app/(app)/[resource]/index.tsx`      | `ResourceListScreen`                                              |
-| `app/(app)/[resource]/create.tsx`     | `<ResourceFormScreen action="create" />`                          |
-| `app/(app)/[resource]/[id]/index.tsx` | `ResourceShowScreen`                                              |
-| `app/(app)/[resource]/[id]/edit.tsx`  | `<ResourceFormScreen action="edit" />`                            |
+| Fichier                               | Contenu                                                             |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| `app/_layout.tsx`                     | `<BncNativeApp config={config}><Slot /></BncNativeApp>`             |
+| `app/login.tsx`                       | `export { LoginScreen as default } from '@bncui/native'`            |
+| `app/(app)/_layout.tsx`               | `export { BncDrawerLayout as default } from '@bncui/native/drawer'` |
+| `app/(app)/index.tsx`                 | `HomeScreen`                                                        |
+| `app/(app)/settings.tsx`              | `SettingsScreen`                                                    |
+| `app/(app)/[resource]/index.tsx`      | `ResourceListScreen`                                                |
+| `app/(app)/[resource]/create.tsx`     | `<ResourceFormScreen action="create" />`                            |
+| `app/(app)/[resource]/[id]/index.tsx` | `ResourceShowScreen`                                                |
+| `app/(app)/[resource]/[id]/edit.tsx`  | `<ResourceFormScreen action="edit" />`                              |
 
 Le tiroir liste les resources permises à l'utilisateur, groupées comme sur le web.
 Les icônes sont des noms [Material Community Icons](https://pictogrammers.com/library/mdi/)

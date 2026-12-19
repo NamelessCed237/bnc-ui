@@ -9,7 +9,7 @@ import {
   useResourcePage,
   useRouterAdapter,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 
 /** Liste générée : en-tête avec bouton Créer, puis le DataTable de la resource (état dans l'URL). */
 export function ListPage() {

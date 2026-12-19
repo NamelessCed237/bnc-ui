@@ -15,23 +15,23 @@ Ce qui est partagé, c'est la description du métier. L'affichage reste natif su
 | ------------ | --------------------------------------------------------------------------------- |
 | Architecture | un core partagé, un package de rendu par plateforme                               |
 | Mobile       | Expo (Expo Router) + React Native Paper (Material Design 3, maintenu)             |
-| Web          | `@bnc/ui` reste sur Ant Design ; aucun changement cassant pour un projet existant |
+| Web          | `@bncui/ui` reste sur Ant Design ; aucun changement cassant pour un projet existant |
 
 ## Packages
 
 ```
 packages/
-├─ core/     → @bnc/core   : sans balise ni CSS, utilisable partout
-├─ ui/       → @bnc/ui     : rendu web (Ant Design), réexporte @bnc/core
-├─ native/   → @bnc/native : rendu mobile (React Native Paper, Expo Router)
-└─ cli/      → @bnc/cli
+├─ core/     → @bncui/core   : sans balise ni CSS, utilisable partout
+├─ ui/       → @bncui/ui     : rendu web (Ant Design), réexporte @bncui/core
+├─ native/   → @bncui/native : rendu mobile (React Native Paper, Expo Router)
+└─ cli/      → @bncui/cli
 apps/
 ├─ shared/      définitions de l'exemple (resources, API, auth, traductions)
 ├─ playground/  app web qui les utilise
 └─ mobile/      app Expo qui les utilise
 ```
 
-### @bnc/core (déplacé depuis @bnc/ui, sans réécriture)
+### @bncui/core (déplacé depuis @bncui/ui, sans réécriture)
 
 - `defineResource`, types des champs, relations, actions, règles d'accès, registre ;
 - couche de données : `DataProvider`, hooks `useList`, `useOne`… (TanStack Query), providers REST, mémoire et Refine ;
@@ -45,12 +45,12 @@ Les 5 points qui dépendent aujourd'hui du web deviennent des adaptateurs :
 | Aujourd'hui                                     | Demain                                                                                                              |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | règles de champ typées `FormRule` d'Ant Design  | type `FieldRule` du core (même forme : required, pattern, min, max, type, message, validator)                       |
-| locales Ant Design chargées par l'i18n          | chargées par `@bnc/ui` seulement                                                                                    |
+| locales Ant Design chargées par l'i18n          | chargées par `@bncui/ui` seulement                                                                                    |
 | `localStorage` (langue, thème, données mémoire) | `StorageAdapter` : localStorage sur le web, AsyncStorage sur mobile                                                 |
-| `document.documentElement.lang/dir`             | fait par `@bnc/ui` ; sur mobile, `I18nManager` pour le RTL                                                          |
+| `document.documentElement.lang/dir`             | fait par `@bncui/ui` ; sur mobile, `I18nManager` pour le RTL                                                          |
 | icônes Ant Design dans les resources            | nom d'icône neutre (`icon: 'shopping'`), traduit par chaque plateforme ; un élément React reste accepté pour le web |
 
-### @bnc/native
+### @bncui/native
 
 - `<BncNativeApp config={…} />` avec Expo Router : menu latéral (drawer) construit depuis les resources et leurs droits, accueil, connexion, profil, réglages (thème, langue).
 - Thème Paper construit depuis le même `theme` (couleur principale, rayon, clair, sombre ou système).
@@ -78,8 +78,8 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
 
 | Étape | Contenu                                                                                         | Terminée quand                                                                     |
 | ----- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| M1    | extraire `@bnc/core`, adaptateurs de stockage, d'icônes et de règles ; `@bnc/ui` le réexporte   | tous les tests web et e2e passent sans changer le code du playground (sauf icônes) |
-| M2    | `@bnc/native` : thème Paper, i18n et RTL, connexion, navigation depuis les resources ; app Expo | l'app mobile démarre, se connecte et affiche le menu des resources                 |
+| M1    | extraire `@bncui/core`, adaptateurs de stockage, d'icônes et de règles ; `@bncui/ui` le réexporte   | tous les tests web et e2e passent sans changer le code du playground (sauf icônes) |
+| M2    | `@bncui/native` : thème Paper, i18n et RTL, connexion, navigation depuis les resources ; app Expo | l'app mobile démarre, se connecte et affiche le menu des resources                 |
 | M3    | écrans mobiles générés : liste, filtres, formulaire, fiche, relations, actions, permissions     | le CRUD Produits marche sur mobile avec le même fichier de resource que le web     |
 | M4    | `apps/shared`, `bnc init --mobile`, README, tests, publication des 4 packages                   | un projet vierge obtient le web et le mobile depuis les mêmes définitions          |
 
@@ -92,16 +92,16 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
 
 ## Avancement
 
-- **M1** (fait) : `@bnc/core` extrait, web inchangé.
-- **M2** (fait) : `@bnc/native` (thème Paper, i18n et RTL, stockage, connexion, tiroir depuis les
+- **M1** (fait) : `@bncui/core` extrait, web inchangé.
+- **M2** (fait) : `@bncui/native` (thème Paper, i18n et RTL, stockage, connexion, tiroir depuis les
   resources, liste simple par resource) et `apps/mobile` (Expo SDK 58).
   `apps/shared` (prévu en M4) est avancé : sans lui, l'app mobile n'aurait pas pu reprendre les
   resources du playground. React est aligné sur 19.3.0 dans tout le dépôt (version fixée par Expo).
 - **M3** (fait) : écrans CRUD mobiles générés (liste avec recherche, filtres, tri et actions ;
   fiche avec relations `hasMany` ; formulaire en étapes avec validation et erreurs du serveur),
-  droits des rôles appliqués. La logique sans interface est passée dans `@bnc/core`
+  droits des rôles appliqués. La logique sans interface est passée dans `@bncui/core`
   (`useResourceForm`, `useResourceList`, `useRecordActions`, `validateField`).
 - **M4** (fait) : `bnc init --mobile` crée dans un seul dossier le dashboard Vite et l'app Expo,
-  branchés sur `src/shared.ts` ; `make:resource` y écrit des resources communes (`@bnc/core`,
+  branchés sur `src/shared.ts` ; `make:resource` y écrit des resources communes (`@bncui/core`,
   icône par nom). Les 4 packages sortent ensemble (Changesets). Vérifié sur un projet vierge
   installé depuis les paquets locaux : build web, typecheck des deux apps, CRUD mobile sur Expo web.

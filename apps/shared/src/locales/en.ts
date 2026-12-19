@@ -1,4 +1,4 @@
-import { defineMessages } from '@bnc/core';
+import { defineMessages } from '@bncui/core';
 
 // Project keys, added to the package's English messages.
 export default defineMessages({

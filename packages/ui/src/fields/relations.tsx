@@ -19,9 +19,9 @@ import {
   useMany,
   useT,
   useFieldAccess,
-} from '@bnc/core';
+} from '@bncui/core';
 
-export { resolveRelationTarget, useRelationTarget, type RelationTarget } from '@bnc/core';
+export { resolveRelationTarget, useRelationTarget, type RelationTarget } from '@bncui/core';
 
 /** Libellés des relations chargés en lot par le tableau (clé `resource::id`), pour éviter une requête par cellule. */
 interface RelationLabels {

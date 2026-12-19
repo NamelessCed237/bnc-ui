@@ -1,4 +1,4 @@
-import type { I18nPlatform, KeyValueStorage, TextDirection } from '@bnc/core';
+import type { I18nPlatform, KeyValueStorage, TextDirection } from '@bncui/core';
 import { getLocales } from 'expo-localization';
 import { I18nManager, Platform } from 'react-native';
 

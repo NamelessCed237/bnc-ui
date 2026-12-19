@@ -70,7 +70,7 @@ import {
   toCrudFilters,
   useColumnVisibility,
   useVisibleFields,
-} from '@bnc/core';
+} from '@bncui/core';
 import { FieldValue } from '../../fields/FieldValue';
 import { RelationLabelsProvider, relationKey, resolveRelationTarget } from '../../fields/relations';
 import { FilterDropdown } from './filters';

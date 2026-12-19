@@ -8,8 +8,8 @@ export const REACT_VERSION = '19.3.0';
 
 export function mobileDependencies(bncVersion: string) {
   return {
-    '@bnc/core': bncVersion,
-    '@bnc/native': bncVersion,
+    '@bncui/core': bncVersion,
+    '@bncui/native': bncVersion,
     '@expo/metro-runtime': '~58.0.19',
     '@expo/vector-icons': '^15.0.2',
     '@react-native-async-storage/async-storage': '2.2.0',
@@ -86,14 +86,14 @@ export const mobileGitignore = ['.expo/', 'expo-env.d.ts', 'android/', 'ios/', '
 /** Configuration commune : ce que le web et le mobile partagent. */
 export function sharedFile(appName: string, locale: string): string {
   const fallback = locale === 'en' ? 'fr' : 'en';
-  return `import { defineCoreConfig } from '@bnc/core';
+  return `import { defineCoreConfig } from '@bncui/core';
 import en from './locales/en';
 import fr from './locales/fr';
 import { resources } from './resources';
 
 // Écrit une fois pour le web (bnc.config.tsx) et le mobile (native.config.ts).
 // Ce fichier et ceux qu'il importe ne doivent dépendre ni d'Ant Design ni de React Native :
-// les resources importent '@bnc/core' et leurs icônes sont des noms (ex. 'shopping').
+// les resources importent '@bncui/core' et leurs icônes sont des noms (ex. 'shopping').
 export const sharedConfig = defineCoreConfig({
   app: { name: '${appName.replace(/'/g, "\\'")}' },
   resources,
@@ -111,9 +111,9 @@ export const sharedConfig = defineCoreConfig({
 
 /** bnc.config.tsx du web, construit sur la configuration commune. */
 export function webConfigFile(storageKey: string): string {
-  return `import { defineConfig } from '@bnc/ui';
-import { memoryDataProvider } from '@bnc/ui/providers/memory';
-import { reactRouter } from '@bnc/ui/router/react-router';
+  return `import { defineConfig } from '@bncui/ui';
+import { memoryDataProvider } from '@bncui/ui/providers/memory';
+import { reactRouter } from '@bncui/ui/router/react-router';
 import { seed } from './data/seed';
 import { sharedConfig } from './shared';
 import { theme } from './theme';
@@ -125,16 +125,16 @@ export default defineConfig({
   theme,
   router: reactRouter(),
   // Données gardées dans le navigateur, pour démarrer sans backend. Avec une API REST :
-  //   import { restDataProvider } from '@bnc/ui/providers/rest';
+  //   import { restDataProvider } from '@bncui/ui/providers/rest';
   //   dataProvider: restDataProvider({ apiUrl: import.meta.env.VITE_API_URL }),
   dataProvider: memoryDataProvider(seed, { persistKey: '${storageKey}' }),
-  // Connexion et rôles : ajouter un authProvider (voir le README de @bnc/ui).
+  // Connexion et rôles : ajouter un authProvider (voir le README de @bncui/ui).
 });
 `;
 }
 
-export const nativeConfigFile = `import { defineNativeConfig, nativeStorage } from '@bnc/native';
-import { memoryDataProvider } from '@bnc/native/providers/memory';
+export const nativeConfigFile = `import { defineNativeConfig, nativeStorage } from '@bncui/native';
+import { memoryDataProvider } from '@bncui/native/providers/memory';
 import { seed } from './data/seed';
 import { sharedConfig } from './shared';
 import { theme } from './theme';
@@ -146,16 +146,16 @@ export const config = defineNativeConfig({
   storage: nativeStorage(),
   theme: { primaryColor: theme.primaryColor, defaultMode: theme.defaultMode },
   // Données en mémoire, remises à zéro à chaque lancement. Avec une API REST :
-  //   import { restDataProvider } from '@bnc/native/providers/rest';
+  //   import { restDataProvider } from '@bncui/native/providers/rest';
   //   dataProvider: restDataProvider({ apiUrl: process.env.EXPO_PUBLIC_API_URL! }),
   dataProvider: memoryDataProvider(seed),
-  // Connexion et rôles : le même authProvider que le web (voir le README de @bnc/native).
+  // Connexion et rôles : le même authProvider que le web (voir le README de @bncui/native).
 });
 `;
 
-/** Écrans Expo Router : tous fournis par @bnc/native, à remplacer un par un si besoin. */
+/** Écrans Expo Router : tous fournis par @bncui/native, à remplacer un par un si besoin. */
 export const mobileRoutes: Record<string, string> = {
-  'app/_layout.tsx': `import { BncNativeApp } from '@bnc/native';
+  'app/_layout.tsx': `import { BncNativeApp } from '@bncui/native';
 import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -173,27 +173,27 @@ export default function RootLayout() {
 }
 `,
   'app/login.tsx': `// Utilisée seulement quand un authProvider est configuré.
-export { LoginScreen as default } from '@bnc/native';
+export { LoginScreen as default } from '@bncui/native';
 `,
   'app/(app)/_layout.tsx': `// Tiroir de navigation construit depuis les resources (et leurs droits).
-export { BncDrawerLayout as default } from '@bnc/native/drawer';
+export { BncDrawerLayout as default } from '@bncui/native/drawer';
 `,
-  'app/(app)/index.tsx': `export { HomeScreen as default } from '@bnc/native';
+  'app/(app)/index.tsx': `export { HomeScreen as default } from '@bncui/native';
 `,
-  'app/(app)/settings.tsx': `export { SettingsScreen as default } from '@bnc/native';
+  'app/(app)/settings.tsx': `export { SettingsScreen as default } from '@bncui/native';
 `,
   'app/(app)/[resource]/index.tsx': `// Liste de n'importe quelle resource : /contacts, /products…
-export { ResourceListScreen as default } from '@bnc/native';
+export { ResourceListScreen as default } from '@bncui/native';
 `,
-  'app/(app)/[resource]/create.tsx': `import { ResourceFormScreen } from '@bnc/native';
+  'app/(app)/[resource]/create.tsx': `import { ResourceFormScreen } from '@bncui/native';
 
 export default function Create() {
   return <ResourceFormScreen action="create" />;
 }
 `,
-  'app/(app)/[resource]/[id]/index.tsx': `export { ResourceShowScreen as default } from '@bnc/native';
+  'app/(app)/[resource]/[id]/index.tsx': `export { ResourceShowScreen as default } from '@bncui/native';
 `,
-  'app/(app)/[resource]/[id]/edit.tsx': `import { ResourceFormScreen } from '@bnc/native';
+  'app/(app)/[resource]/[id]/edit.tsx': `import { ResourceFormScreen } from '@bncui/native';
 
 export default function Edit() {
   return <ResourceFormScreen action="edit" />;

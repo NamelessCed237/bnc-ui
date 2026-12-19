@@ -1,4 +1,4 @@
-import type { I18nPlatform, KeyValueStorage, LoadedLocale } from '@bnc/core';
+import type { I18nPlatform, KeyValueStorage, LoadedLocale } from '@bncui/core';
 import type { Locale } from 'antd/es/locale';
 import enUSModule from 'antd/locale/en_US';
 import frFRModule from 'antd/locale/fr_FR';

@@ -15,7 +15,7 @@ import { useState, type ReactNode } from 'react';
 import { useBncConfig } from '../app/BncProvider';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
-import { useLocale, useRouterAdapter, useT } from '@bnc/core';
+import { useLocale, useRouterAdapter, useT } from '@bncui/core';
 import { useBreadcrumbs } from './PageMeta';
 import { findOpenKey, findSelectedKey, useMenuItems } from './useMenuItems';
 import { UserMenu } from './UserMenu';

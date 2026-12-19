@@ -1,6 +1,6 @@
-// @bnc/core : tout ce qu'un projet décrit une seule fois, pour le web comme pour le mobile.
+// @bncui/core : tout ce qu'un projet décrit une seule fois, pour le web comme pour le mobile.
 // Aucune balise, aucun CSS, aucune dépendance au DOM ni à une bibliothèque d'interface.
-// Les data providers sont importés à part : '@bnc/core/providers/rest', '/memory', '/refine'.
+// Les data providers sont importés à part : '@bncui/core/providers/rest', '/memory', '/refine'.
 
 // Configuration partagée
 export * from './config';

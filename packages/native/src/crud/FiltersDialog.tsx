@@ -1,4 +1,4 @@
-import { type AnyField, type FilterValues, type ResourceListState, useT } from '@bnc/core';
+import { type AnyField, type FilterValues, type ResourceListState, useT } from '@bncui/core';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Dialog, Portal, RadioButton, Text } from 'react-native-paper';

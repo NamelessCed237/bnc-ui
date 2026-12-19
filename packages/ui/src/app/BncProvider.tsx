@@ -3,7 +3,7 @@ import {
   I18nProvider,
   useLocale,
   useOptionalBncConfig as useOptionalCoreConfig,
-} from '@bnc/core';
+} from '@bncui/core';
 import { App as AntdApp, ConfigProvider, theme } from 'antd';
 import type { Locale } from 'antd/es/locale';
 import { useLayoutEffect, useState, type ReactNode } from 'react';

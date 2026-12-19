@@ -1,4 +1,4 @@
-import { defineMessages } from '@bnc/core';
+import { defineMessages } from '@bncui/core';
 
 // Clés propres au projet, ajoutées aux traductions françaises du package.
 export default defineMessages({

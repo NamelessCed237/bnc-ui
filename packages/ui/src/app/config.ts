@@ -1,4 +1,4 @@
-import type { AccessRule, BncCoreConfig, I18nText, ResourceIcon, RouterAdapter } from '@bnc/core';
+import type { AccessRule, BncCoreConfig, I18nText, ResourceIcon, RouterAdapter } from '@bncui/core';
 import type { ComponentType, ReactNode } from 'react';
 import type { ThemeOptions } from '../theme/buildTheme';
 

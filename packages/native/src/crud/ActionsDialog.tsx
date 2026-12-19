@@ -1,4 +1,4 @@
-import type { RecordAction } from '@bnc/core';
+import type { RecordAction } from '@bncui/core';
 import { Dialog, List, Portal, useTheme } from 'react-native-paper';
 import { iconName } from '../icons';
 

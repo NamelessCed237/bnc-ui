@@ -8,7 +8,7 @@ import {
   useResourceRegistry,
   useRouterAdapter,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { useIconResolver } from '../icons';
 
 /** Accueil par défaut : message de bienvenue et raccourcis vers les resources accessibles. */

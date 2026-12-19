@@ -1,4 +1,4 @@
-import { bnc } from '@bnc/ui/vite';
+import { bnc } from '@bncui/ui/vite';
 import react from '@vitejs/plugin-react';
 import { msw } from 'msw/vite';
 import { defineConfig } from 'vite';
@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: {
     // Une seule copie de chaque peerDependency, même si le package est lié depuis le monorepo.
     dedupe: [
-      '@bnc/core',
+      '@bncui/core',
       'react',
       'react-dom',
       'antd',

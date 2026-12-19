@@ -18,7 +18,7 @@ import {
   useRouterAdapter,
   useT,
   useUpdate,
-} from '@bnc/core';
+} from '@bncui/core';
 
 type Row = Record<string, unknown>;
 

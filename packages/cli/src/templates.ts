@@ -6,11 +6,11 @@ export const MARKERS = {
   resources: 'bnc:resources',
 } as const;
 
-/** Versions installées par `init`. @bnc/ui et @bnc/cli suivent la version de la CLI. */
+/** Versions installées par `init`. @bncui/ui et @bncui/cli suivent la version de la CLI. */
 export function dependencies(uiVersion: string) {
   return {
     '@ant-design/icons': '^6.3.4',
-    '@bnc/ui': uiVersion,
+    '@bncui/ui': uiVersion,
     '@tanstack/react-query': '^5.108.7',
     antd: '^6.7.4',
     dayjs: '^1.11.23',
@@ -24,7 +24,7 @@ export function dependencies(uiVersion: string) {
 
 export function devDependencies(cliVersion: string) {
   return {
-    '@bnc/cli': cliVersion,
+    '@bncui/cli': cliVersion,
     '@types/react': '^19.3.4',
     '@types/react-dom': '^19.3.0',
     '@vitejs/plugin-react': '^6.3.1',
@@ -86,7 +86,7 @@ export const tsconfig = `{
 }
 `;
 
-export const viteConfig = `import { bnc } from '@bnc/ui/vite';
+export const viteConfig = `import { bnc } from '@bncui/ui/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { theme } from './src/theme.ts';
@@ -99,11 +99,11 @@ export default defineConfig({
 
 /** Lignes à ajouter à un vite.config existant. */
 export const vitePluginImports = [
-  "import { bnc } from '@bnc/ui/vite';",
+  "import { bnc } from '@bncui/ui/vite';",
   "import { theme } from './src/theme.ts';",
 ];
 
-export const themeFile = `import type { ThemeOptions } from '@bnc/ui';
+export const themeFile = `import type { ThemeOptions } from '@bncui/ui';
 
 // Importé par bnc.config.tsx et par vite.config.ts (script anti-flash) : un seul endroit à modifier.
 // Ce fichier doit rester un objet simple, sans import de composant.
@@ -114,7 +114,7 @@ export const theme = {
 } satisfies ThemeOptions;
 `;
 
-export const mainFile = `import { BncApp } from '@bnc/ui';
+export const mainFile = `import { BncApp } from '@bncui/ui';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import config from './bnc.config';
@@ -128,9 +128,9 @@ createRoot(document.getElementById('root')!).render(
 
 export function configFile(appName: string, locale: string, storageKey: string): string {
   const fallback = locale === 'en' ? 'fr' : 'en';
-  return `import { defineConfig } from '@bnc/ui';
-import { memoryDataProvider } from '@bnc/ui/providers/memory';
-import { reactRouter } from '@bnc/ui/router/react-router';
+  return `import { defineConfig } from '@bncui/ui';
+import { memoryDataProvider } from '@bncui/ui/providers/memory';
+import { reactRouter } from '@bncui/ui/router/react-router';
 import { seed } from './data/seed';
 import en from './locales/en';
 import fr from './locales/fr';
@@ -142,10 +142,10 @@ export default defineConfig({
   theme,
   router: reactRouter(),
   // Données gardées dans le navigateur, pour démarrer sans backend. Avec une API REST :
-  //   import { restDataProvider } from '@bnc/ui/providers/rest';
+  //   import { restDataProvider } from '@bncui/ui/providers/rest';
   //   dataProvider: restDataProvider({ apiUrl: import.meta.env.VITE_API_URL }),
   dataProvider: memoryDataProvider(seed, { persistKey: '${storageKey}' }),
-  // Connexion et rôles : ajouter un authProvider (voir le README de @bnc/ui).
+  // Connexion et rôles : ajouter un authProvider (voir le README de @bncui/ui).
   resources,
   i18n: {
     defaultLocale: '${locale}',
@@ -159,8 +159,8 @@ export default defineConfig({
 `;
 }
 
-/** @param from '@bnc/core' quand les resources servent aussi au mobile. */
-export const resourcesIndex = (from = '@bnc/ui') => `import type { AnyResource } from '${from}';
+/** @param from '@bncui/core' quand les resources servent aussi au mobile. */
+export const resourcesIndex = (from = '@bncui/ui') => `import type { AnyResource } from '${from}';
 // ${MARKERS.imports} : \`bnc make:resource\` ajoute ses imports au-dessus de cette ligne.
 
 export const resources: AnyResource[] = [
@@ -168,7 +168,7 @@ export const resources: AnyResource[] = [
 ];
 `;
 
-export function localeFile(lang: 'fr' | 'en', from = '@bnc/ui'): string {
+export function localeFile(lang: 'fr' | 'en', from = '@bncui/ui'): string {
   const comment =
     lang === 'fr'
       ? '// Traductions du projet, ajoutées à celles du package.'

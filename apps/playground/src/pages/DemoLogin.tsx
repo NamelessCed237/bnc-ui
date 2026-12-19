@@ -1,4 +1,4 @@
-import { LoginPage, useT } from '@bnc/ui';
+import { LoginPage, useT } from '@bncui/ui';
 import { Alert, Tag, Typography } from 'antd';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from 'demo-shared';
 

@@ -57,7 +57,7 @@ Avant chaque phase de code, je relirai la doc officielle d'antd 6 (migration v5 
    - Recharts : plus léger, moins cohérent visuellement.
    - `ChartCard` agnostique uniquement (l'hôte passe son graphique).
 5. **Lint/format** : **ESLint 10 (flat config) + Prettier** (recommandé, règles `react-hooks` officielles) ou Biome 2 (plus rapide, une seule config).
-6. **Nom et registre** : à fixer par toi. Proposition : `@bnc/ui` et `@bnc/cli`, sur GitHub Packages (privé gratuit) ou npm public.
+6. **Nom et registre** : à fixer par toi. Proposition : `@bncui/ui` et `@bncui/cli`, sur GitHub Packages (privé gratuit) ou npm public.
 
 ## 4. Arborescence du monorepo
 

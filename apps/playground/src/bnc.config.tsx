@@ -1,7 +1,7 @@
 import { AppstoreOutlined, BlockOutlined, BarChartOutlined } from '@ant-design/icons';
-import { defineConfig, defineResource } from '@bnc/ui';
-import { restDataProvider } from '@bnc/ui/providers/rest';
-import { reactRouter } from '@bnc/ui/router/react-router';
+import { defineConfig, defineResource } from '@bncui/ui';
+import { restDataProvider } from '@bncui/ui/providers/rest';
+import { reactRouter } from '@bncui/ui/router/react-router';
 import { categories, createDemoAuthProvider, sharedConfig } from 'demo-shared';
 import { CategoryList } from './pages/CategoryList';
 import { DemoLogin } from './pages/DemoLogin';

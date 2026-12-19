@@ -11,7 +11,7 @@ import {
   useResourceLabel,
   useResourceRegistry,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 
 type MenuItem = NonNullable<MenuProps['items']>[number];
 

@@ -12,7 +12,7 @@ import {
   useRoutes,
   type RouteObject,
 } from 'react-router';
-import type { AppRoute, RouterAdapter } from '@bnc/core';
+import type { AppRoute, RouterAdapter } from '@bncui/core';
 
 export interface ReactRouterOptions {
   /** 'browser' (défaut), 'hash' pour un hébergement statique sans réécriture d'URL, 'memory' pour les tests. */

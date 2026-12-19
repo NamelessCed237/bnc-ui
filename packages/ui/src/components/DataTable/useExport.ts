@@ -14,7 +14,7 @@ import {
   useOptionalResourceRegistry,
   useProviderResolver,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { resolveRelationTarget } from '../../fields/relations';
 import { csvSeparator, downloadBlob, toCsv, toXlsx, type Cell } from '../../utils/export';
 

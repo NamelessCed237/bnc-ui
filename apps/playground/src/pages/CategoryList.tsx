@@ -8,7 +8,7 @@ import {
   useResourcePage,
   useRouterAdapter,
   useT,
-} from '@bnc/ui';
+} from '@bncui/ui';
 import { Badge, Button, Card, Col, Row, Skeleton, Typography } from 'antd';
 import type { Category } from 'demo-shared';
 

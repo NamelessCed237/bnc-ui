@@ -14,7 +14,7 @@ export const consoleLogger: Logger = {
   warn: (message) => console.warn(`⚠ ${message}`),
 };
 
-/** Version de la CLI : les 4 packages @bnc/* sont publiés ensemble, à la même version. */
+/** Version de la CLI : les 4 packages @bncui/* sont publiés ensemble, à la même version. */
 export function cliVersion(): string {
   const require = createRequire(import.meta.url);
   return (require('../package.json') as { version: string }).version;

@@ -18,7 +18,7 @@ import {
   useResourceRegistry,
   useRouterAdapter,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { DashboardLayout } from '../layout/DashboardLayout';
 import { PageMeta, type Crumb } from '../layout/PageMeta';
 import { ForbiddenPage, NotFoundPage } from '../pages/ErrorPages';

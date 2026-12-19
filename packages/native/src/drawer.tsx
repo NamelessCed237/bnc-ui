@@ -1,4 +1,4 @@
-import { useAuth, useOptionalBncConfig, useResourceMenu, useT } from '@bnc/core';
+import { useAuth, useOptionalBncConfig, useResourceMenu, useT } from '@bncui/core';
 import { Redirect, usePathname, useRouter } from 'expo-router';
 import { Drawer, type DrawerContentComponentProps } from 'expo-router/drawer';
 import { Children, type ComponentProps, type ReactNode } from 'react';

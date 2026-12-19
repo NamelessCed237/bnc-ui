@@ -7,8 +7,8 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @bnc/ui --filter playground dev",
-    "mobile": "pnpm --filter @bnc/core --filter @bnc/native build && pnpm --filter mobile start",
+    "dev": "pnpm --parallel --filter @bncui/ui --filter playground dev",
+    "mobile": "pnpm --filter @bncui/core --filter @bncui/native build && pnpm --filter mobile start",
     "build": "pnpm -r build",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",

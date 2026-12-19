@@ -1,5 +1,5 @@
 import { Flex, Spin } from 'antd';
-import { useT } from '@bnc/core';
+import { useT } from '@bncui/core';
 
 export function FullPageSpin() {
   const t = useT();

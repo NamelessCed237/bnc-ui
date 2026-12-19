@@ -7,7 +7,7 @@ import { makeResource } from './commands/make-resource';
 import { CliError, FIELD_TYPES } from './fields';
 import { cliVersion, consoleLogger, type Logger } from './project';
 
-const HELP = `bnc — CLI de @bnc/ui
+const HELP = `bnc — CLI de @bncui/ui
 
 Usage
   bnc init [dossier] [options]
@@ -20,8 +20,8 @@ init : prépare un projet Vite + React (dossier vide ou créé par « npm create
   --mobile              ajoute une app mobile Expo qui lit les mêmes resources
   --no-example          sans la resource d'exemple « contacts »
   --no-install          sans installer les dépendances
-  --ui-version <spec>   version de @bnc/ui, @bnc/core et @bnc/native (défaut : celle de la CLI)
-  --cli-version <spec>  version de @bnc/cli à installer (défaut : celle de la CLI)
+  --ui-version <spec>   version de @bncui/ui, @bncui/core et @bncui/native (défaut : celle de la CLI)
+  --cli-version <spec>  version de @bncui/cli à installer (défaut : celle de la CLI)
 
 make:resource : crée src/resources/<nom>.tsx (.ts avec le mobile), l'enregistre et ajoute ses traductions.
   champ                 nom:type[=valeurs][:option…], ex.

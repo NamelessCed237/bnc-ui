@@ -1,5 +1,10 @@
 import { useMemo, type ReactNode } from 'react';
-import { BncCoreProviders, RouterContext, useResourceRegistry, useRouterAdapter } from '@bnc/core';
+import {
+  BncCoreProviders,
+  RouterContext,
+  useResourceRegistry,
+  useRouterAdapter,
+} from '@bncui/core';
 import { PageMetaProvider } from '../layout/PageMeta';
 import { BncProvider, useBncConfig } from './BncProvider';
 import type { BncConfig } from './config';

@@ -1,4 +1,4 @@
-import type { BncCoreConfig } from '@bnc/core';
+import type { BncCoreConfig } from '@bncui/core';
 import type { NativeThemeOptions } from './theme';
 
 /** Configuration de l'app mobile : la configuration partagée avec le web, plus le thème mobile. */

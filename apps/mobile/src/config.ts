@@ -1,5 +1,5 @@
-import { defineNativeConfig, nativeStorage } from '@bnc/native';
-import { memoryDataProvider } from '@bnc/native/providers/memory';
+import { defineNativeConfig, nativeStorage } from '@bncui/native';
+import { memoryDataProvider } from '@bncui/native/providers/memory';
 import { createDemoAuthProvider, seed, sharedConfig } from 'demo-shared';
 
 // Resources, langues et formats : les mêmes fichiers que le playground web (demo-shared).

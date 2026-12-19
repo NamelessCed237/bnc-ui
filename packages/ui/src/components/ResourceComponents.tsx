@@ -12,7 +12,7 @@ import {
   useT,
   filterVisibleFields,
   useFieldAccess,
-} from '@bnc/core';
+} from '@bncui/core';
 import { FieldValue } from '../fields/FieldValue';
 import { DataTable, type DataTableProps } from './DataTable/DataTable';
 import { StatCard, type StatCardProps } from './StatCard';

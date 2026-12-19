@@ -1,5 +1,5 @@
 import { Button, Result } from 'antd';
-import { useRouterAdapter, useT } from '@bnc/core';
+import { useRouterAdapter, useT } from '@bncui/core';
 
 function BackHome() {
   const t = useT();

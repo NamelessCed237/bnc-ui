@@ -1,4 +1,4 @@
-import { useT } from '@bnc/core';
+import { useT } from '@bncui/core';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import {

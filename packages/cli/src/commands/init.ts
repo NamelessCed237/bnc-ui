@@ -55,9 +55,9 @@ export interface InitOptions {
   install?: boolean;
   /** Ajoute une app mobile Expo qui lit les mêmes resources que le web. */
   mobile?: boolean;
-  /** Version de @bnc/ui (et de @bnc/core, @bnc/native) à installer. Défaut : celle de la CLI. */
+  /** Version de @bncui/ui (et de @bncui/core, @bncui/native) à installer. Défaut : celle de la CLI. */
   uiVersion?: string;
-  /** Version de @bnc/cli à installer. Défaut : celle-ci. */
+  /** Version de @bncui/cli à installer. Défaut : celle-ci. */
   cliVersion?: string;
   logger: Logger;
 }
@@ -65,7 +65,7 @@ export interface InitOptions {
 const VITE_CONFIGS = ['vite.config.ts', 'vite.config.mts', 'vite.config.js', 'vite.config.mjs'];
 
 /**
- * Prépare un projet Vite + React pour @bnc/ui : dossier vide, ou projet créé par `npm create vite`.
+ * Prépare un projet Vite + React pour @bncui/ui : dossier vide, ou projet créé par `npm create vite`.
  * Ne remplace aucun fichier du projet, sauf `src/main.tsx` quand c'est encore celui du modèle Vite.
  */
 export function init(options: InitOptions): Changes {
@@ -80,7 +80,7 @@ export function init(options: InitOptions): Changes {
   const version = cliVersion();
   const mobile = options.mobile === true;
   const bncVersion = options.uiVersion ?? `^${version}`;
-  const from = mobile ? '@bnc/core' : '@bnc/ui';
+  const from = mobile ? '@bncui/core' : '@bncui/ui';
 
   // package.json : créé, ou complété sans changer les versions déjà choisies.
   if (!changes.exists('package.json'))
@@ -208,11 +208,11 @@ function warnWebOnly(changes: Changes) {
   const webOnly = readdirSync(changes.path(dir)).filter((file) => {
     if (!/\.tsx?$/.test(file)) return false;
     const content = changes.read(`${dir}/${file}`);
-    return content.includes('@ant-design/icons') || /from ['"]@bnc\/ui['"]/.test(content);
+    return content.includes('@ant-design/icons') || /from ['"]@bncui\/ui['"]/.test(content);
   });
   if (webOnly.length) {
     changes.logger.warn(
-      `Resources réservées au web (Ant Design ou @bnc/ui) : ${webOnly.join(', ')}. Pour le mobile, importez defineResource de '@bnc/core' et remplacez l'icône par un nom (ex. icon: 'shopping').`,
+      `Resources réservées au web (Ant Design ou @bncui/ui) : ${webOnly.join(', ')}. Pour le mobile, importez defineResource de '@bncui/core' et remplacez l'icône par un nom (ex. icon: 'shopping').`,
     );
   }
 }
@@ -224,7 +224,7 @@ function setupVite(changes: Changes) {
     return;
   }
   const content = changes.read(existing);
-  if (content.includes('@bnc/ui/vite')) {
+  if (content.includes('@bncui/ui/vite')) {
     changes.skipped.push(existing);
     return;
   }
@@ -232,7 +232,7 @@ function setupVite(changes: Changes) {
   const plugins = /plugins:\s*\[/.exec(content);
   if (!plugins) {
     changes.logger.warn(
-      `${existing} : liste plugins introuvable. Ajoutez bnc({ theme }) de '@bnc/ui/vite' à vos plugins.`,
+      `${existing} : liste plugins introuvable. Ajoutez bnc({ theme }) de '@bncui/ui/vite' à vos plugins.`,
     );
     return;
   }

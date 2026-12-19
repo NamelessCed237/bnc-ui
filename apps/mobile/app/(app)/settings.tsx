@@ -1,1 +1,1 @@
-export { SettingsScreen as default } from '@bnc/native';
+export { SettingsScreen as default } from '@bncui/native';

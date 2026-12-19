@@ -1,4 +1,4 @@
-import type { ResourceIcon } from '@bnc/core';
+import type { ResourceIcon } from '@bncui/core';
 
 /**
  * Nom d'icône Material Community Icons (https://pictogrammers.com/library/mdi/) pour React Native

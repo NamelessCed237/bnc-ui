@@ -154,7 +154,7 @@ export interface FieldConfig<T = BaseRecord, V = unknown> {
   /** Saisie sur mesure. */
   input?: (props: FieldInputProps<V>) => ReactNode;
   /**
-   * Affichage et saisie sur mesure pour le mobile (@bnc/native). `render` et `input` ci-dessus
+   * Affichage et saisie sur mesure pour le mobile (@bncui/native). `render` et `input` ci-dessus
    * rendent des éléments web : le mobile les ignore et utilise ceux-ci, sinon le rendu par défaut du type.
    */
   native?: {

@@ -18,7 +18,7 @@ import {
   useFieldText,
   useFormatters,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { RelationSelect, useRelationTarget } from './relations';
 
 export interface FieldInputProps {

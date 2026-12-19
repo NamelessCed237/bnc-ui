@@ -12,7 +12,7 @@ import {
   useMany,
   useRelationTarget,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { useDeferredValue, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { Chip, HelperText, IconButton, Switch, Text, TextInput } from 'react-native-paper';

@@ -1,4 +1,4 @@
-import { useResourcePage } from '@bnc/core';
+import { useResourcePage } from '@bncui/core';
 import { FormPage } from './crud/FormPage';
 import { ListPage } from './crud/ListPage';
 import { ShowPage } from './crud/ShowPage';

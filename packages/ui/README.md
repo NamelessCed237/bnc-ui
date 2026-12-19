@@ -1,4 +1,4 @@
-# @bnc/ui
+# @bncui/ui
 
 Kit de dashboard React basé sur Ant Design 6. Une resource se décrit en quelques lignes ; le package en tire le menu, les routes, le breadcrumb, le tableau (tri, recherche, filtres, export), les formulaires et la fiche détail. Thème clair, sombre ou système sans flash, français et anglais inclus, RTL, authentification et rôles.
 
@@ -7,20 +7,20 @@ Kit de dashboard React basé sur Ant Design 6. Une resource se décrit en quelqu
 Le plus rapide est la CLI :
 
 ```bash
-npx @bnc/cli init mon-dashboard
+npx @bncui/cli init mon-dashboard
 cd mon-dashboard
 npm run dev
 ```
 
-Voir [@bnc/cli](../cli/README.md). Pour l'installer à la main dans un projet Vite + React :
+Voir [@bncui/cli](../cli/README.md). Pour l'installer à la main dans un projet Vite + React :
 
 ```bash
-npm install @bnc/ui antd @ant-design/icons @tanstack/react-query dayjs i18next react-i18next react-router
+npm install @bncui/ui antd @ant-design/icons @tanstack/react-query dayjs i18next react-i18next react-router
 ```
 
 ```ts
 // vite.config.ts
-import { bnc } from '@bnc/ui/vite';
+import { bnc } from '@bncui/ui/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { theme } from './src/theme.ts';
@@ -30,7 +30,7 @@ export default defineConfig({ plugins: [react(), bnc({ theme })] });
 
 ```tsx
 // src/main.tsx
-import { BncApp } from '@bnc/ui';
+import { BncApp } from '@bncui/ui';
 import { createRoot } from 'react-dom/client';
 import config from './bnc.config';
 
@@ -41,9 +41,9 @@ createRoot(document.getElementById('root')!).render(<BncApp config={config} />);
 
 ```tsx
 // src/bnc.config.tsx
-import { defineConfig } from '@bnc/ui';
-import { restDataProvider } from '@bnc/ui/providers/rest';
-import { reactRouter } from '@bnc/ui/router/react-router';
+import { defineConfig } from '@bncui/ui';
+import { restDataProvider } from '@bncui/ui/providers/rest';
+import { reactRouter } from '@bncui/ui/router/react-router';
 import { products } from './resources/products';
 import { theme } from './theme';
 
@@ -77,7 +77,7 @@ export default defineConfig({
 
 ```tsx
 import { ShoppingOutlined } from '@ant-design/icons';
-import { defineResource } from '@bnc/ui';
+import { defineResource } from '@bncui/ui';
 
 export const products = defineResource<Product>({
   name: 'products',
@@ -138,7 +138,7 @@ Les hooks `useList`, `useOne`, `useMany`, `useCreate`, `useUpdate`, `useDelete`�
 
 - `restDataProvider({ apiUrl, headers })` : conventions json-server (`_start`, `_end`, `_sort`, `_order`, `q`, total dans `X-Total-Count`).
 - `memoryDataProvider(seed, { persistKey })` : données en mémoire, gardées dans le navigateur avec `persistKey`.
-- `fromRefineDataProvider(provider)` (`@bnc/ui/providers/refine`) : réutilise un data provider Refine existant.
+- `fromRefineDataProvider(provider)` (`@bncui/ui/providers/refine`) : réutilise un data provider Refine existant.
 - Toute autre API : implémenter l'interface `DataProvider` (`getList`, `getOne`, `create`, `update`, `deleteOne`, et en option `getMany`, `updateMany`, `deleteMany`, `upload`, `custom`).
 
 ## Authentification et rôles
@@ -211,4 +211,4 @@ Le même objet va dans `bnc.config.tsx` et dans le plugin Vite `bnc({ theme })`,
 
 ## Mises à jour
 
-Le package ne contient que du code d'exécution. La configuration, les resources, les traductions et les pages du projet vivent dans ses propres fichiers : une mise à jour de `@bnc/ui` ne les touche pas. Les changements sont listés dans le CHANGELOG ; une version majeure vient avec un guide de migration.
+Le package ne contient que du code d'exécution. La configuration, les resources, les traductions et les pages du projet vivent dans ses propres fichiers : une mise à jour de `@bncui/ui` ne les touche pas. Les changements sont listés dans le CHANGELOG ; une version majeure vient avec un guide de migration.

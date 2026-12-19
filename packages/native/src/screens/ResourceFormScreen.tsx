@@ -6,7 +6,7 @@ import {
   useOptionalResourceRegistry,
   useResourceForm,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';

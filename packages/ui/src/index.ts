@@ -1,7 +1,7 @@
-// @bnc/ui : rendu web (Ant Design) de bnc-ui.
-// Tout le cœur partagé avec le mobile (resources, données, auth, permissions, i18n) vient de @bnc/core
-// et reste importable depuis '@bnc/ui', comme avant.
-export * from '@bnc/core';
+// @bncui/ui : rendu web (Ant Design) de bnc-ui.
+// Tout le cœur partagé avec le mobile (resources, données, auth, permissions, i18n) vient de @bncui/core
+// et reste importable depuis '@bncui/ui', comme avant.
+export * from '@bncui/core';
 
 // Application web
 export { BncApp, type BncAppProps } from './app/BncApp';
