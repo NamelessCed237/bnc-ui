@@ -1,4 +1,4 @@
-import { useAuth, useOptionalBncConfig, useT } from '@bnc/core';
+import { useAuth, useOptionalBncConfig, useT } from '@bncui/core';
 import { Redirect, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';

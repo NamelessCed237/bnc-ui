@@ -2,17 +2,17 @@
 
 Kit pour écrire une fois ses resources (champs, relations, droits, traductions) et en tirer un dashboard web (Ant Design 6) et une app mobile iOS et Android (Expo, React Native Paper).
 
-| Package                                    | Rôle                                                                               |
-| ------------------------------------------ | ---------------------------------------------------------------------------------- |
-| [`@bnc/core`](packages/core/README.md)     | sans affichage : resources, données, auth, permissions, i18n, validation           |
-| [`@bnc/ui`](packages/ui/README.md)         | web : layout, tableaux, formulaires, pages CRUD (Ant Design) ; réexporte le core   |
-| [`@bnc/native`](packages/native/README.md) | mobile : tiroir, écrans CRUD (Expo Router, React Native Paper) ; réexporte le core |
-| [`@bnc/cli`](packages/cli/README.md)       | `bnc init` pour créer un projet, `bnc make:resource` pour une resource             |
+| Package                                      | Rôle                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`@bncui/core`](packages/core/README.md)     | sans affichage : resources, données, auth, permissions, i18n, validation           |
+| [`@bncui/ui`](packages/ui/README.md)         | web : layout, tableaux, formulaires, pages CRUD (Ant Design) ; réexporte le core   |
+| [`@bncui/native`](packages/native/README.md) | mobile : tiroir, écrans CRUD (Expo Router, React Native Paper) ; réexporte le core |
+| [`@bncui/cli`](packages/cli/README.md)       | `bnc init` pour créer un projet, `bnc make:resource` pour une resource             |
 
 ## Démarrer un dashboard
 
 ```bash
-npx @bnc/cli init mon-dashboard
+npx @bncui/cli init mon-dashboard
 cd mon-dashboard
 npm run dev
 ```
@@ -26,7 +26,7 @@ npx bnc make:resource products name:text:required price:money 'status:select=dra
 ## Web et mobile
 
 ```bash
-npx @bnc/cli init mon-app --mobile
+npx @bncui/cli init mon-app --mobile
 cd mon-app
 npm run dev      # dashboard web
 npm run mobile   # app Expo : Expo Go sur le téléphone, émulateur, ou « w » pour le navigateur
@@ -40,10 +40,10 @@ Mesuré sur un projet `npm create vite` vierge : `init`, installation et build e
 
 | Dossier           | Rôle                                                       |
 | ----------------- | ---------------------------------------------------------- |
-| `packages/core`   | le package `@bnc/core`                                     |
-| `packages/ui`     | le package `@bnc/ui`                                       |
-| `packages/native` | le package `@bnc/native`                                   |
-| `packages/cli`    | le package `@bnc/cli`                                      |
+| `packages/core`   | le package `@bncui/core`                                   |
+| `packages/ui`     | le package `@bncui/ui`                                     |
+| `packages/native` | le package `@bncui/native`                                 |
+| `packages/cli`    | le package `@bncui/cli`                                    |
 | `apps/shared`     | resources, langues, auth et données de la démo             |
 | `apps/playground` | app Vite qui consomme le package comme un vrai projet hôte |
 | `apps/mobile`     | app Expo qui lit les mêmes resources que le playground     |
@@ -53,7 +53,7 @@ Mesuré sur un projet `npm create vite` vierge : `init`, installation et build e
 
 ```bash
 pnpm install
-pnpm --filter @bnc/ui build   # une première fois
+pnpm --filter @bncui/ui build   # une première fois
 pnpm dev                       # package en watch + playground sur http://localhost:5173
 ```
 
@@ -74,13 +74,13 @@ pnpm e2e     # tests Playwright du playground
 
 ## Publier
 
-Les versions sont gérées par [Changesets](https://github.com/changesets/changesets). `@bnc/core`, `@bnc/ui`, `@bnc/native` et `@bnc/cli` sortent toujours ensemble, à la même version.
+Les versions sont gérées par [Changesets](https://github.com/changesets/changesets). `@bncui/core`, `@bncui/ui`, `@bncui/native` et `@bncui/cli` sortent toujours ensemble, à la même version.
 
 1. Dans chaque PR qui change un package : `pnpm changeset`, choisir patch, minor ou major et décrire le changement.
 2. Sur `main`, le workflow `release.yml` ouvre une PR « Version Packages » qui monte les versions et met à jour les CHANGELOG.
 3. Fusionner cette PR publie les quatre packages sur npm.
 
-Le workflow a besoin d'un secret `NPM_TOKEN` (jeton npm « Automation » avec droit de publication sur le scope `@bnc`) dans les réglages du dépôt GitHub. Pour publier à la main : `pnpm release`.
+Le workflow a besoin d'un secret `NPM_TOKEN` (jeton npm « Granular Access Token » avec droit d'écriture sur l'organisation `bncui`) dans les réglages du dépôt GitHub. Pour publier à la main : `pnpm release`.
 
 ## Licence
 

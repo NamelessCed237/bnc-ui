@@ -1,4 +1,4 @@
-import { useLocale, useT } from '@bnc/core';
+import { useLocale, useT } from '@bncui/core';
 import { ScrollView, StyleSheet } from 'react-native';
 import { Card, HelperText, RadioButton, SegmentedButtons, useTheme } from 'react-native-paper';
 import { needsRestartForDirection } from '../i18n';

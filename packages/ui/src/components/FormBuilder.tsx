@@ -16,7 +16,7 @@ import {
   useT,
   useFieldAccess,
   useVisibleFields,
-} from '@bnc/core';
+} from '@bncui/core';
 import { FieldInput } from '../fields/FieldInput';
 
 export interface FormBuilderProps {

@@ -32,12 +32,12 @@ const MODES = ['page', 'modal', 'drawer'];
 
 /**
  * Projet web et mobile (`bnc init --mobile`) : ses resources sont lues par les deux, elles
- * importent @bnc/core et leurs icônes sont des noms.
+ * importent @bncui/core et leurs icônes sont des noms.
  */
 export function isSharedProject(changes: Changes): boolean {
   if (!changes.exists('package.json')) return false;
   const pkg = JSON.parse(changes.read('package.json')) as PackageJson;
-  return Boolean(pkg.dependencies?.['@bnc/native'] ?? pkg.devDependencies?.['@bnc/native']);
+  return Boolean(pkg.dependencies?.['@bncui/native'] ?? pkg.devDependencies?.['@bncui/native']);
 }
 
 const resourceExists = (changes: Changes, name: string) =>

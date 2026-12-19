@@ -1,5 +1,5 @@
 import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
-import { PageHeader, useLocale, useT, useThemeMode } from '@bnc/ui';
+import { PageHeader, useLocale, useT, useThemeMode } from '@bncui/ui';
 import {
   Alert,
   App,

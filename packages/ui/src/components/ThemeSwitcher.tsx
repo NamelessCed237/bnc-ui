@@ -1,7 +1,7 @@
 import { DesktopOutlined, MoonOutlined, SunOutlined } from '@ant-design/icons';
 import { Segmented, Tooltip } from 'antd';
 import type { ReactNode } from 'react';
-import { useT } from '@bnc/core';
+import { useT } from '@bncui/core';
 import type { ThemeMode } from '../theme/script';
 import { useThemeMode } from '../theme/ThemeProvider';
 

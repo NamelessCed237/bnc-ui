@@ -8,7 +8,7 @@ import {
   ResourceTable,
   useT,
   type Id,
-} from '@bnc/ui';
+} from '@bncui/ui';
 import { Card, Col, Flex, Row, Typography } from 'antd';
 import { useState } from 'react';
 

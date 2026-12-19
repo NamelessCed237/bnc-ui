@@ -1,4 +1,4 @@
-import { defineMessages } from '@bnc/core';
+import { defineMessages } from '@bncui/core';
 
 // Langue ajoutée par le projet hôte, sans modifier le package.
 export default defineMessages({

@@ -65,8 +65,8 @@ describe('init', () => {
 
     const pkg = JSON.parse(read(root, 'package.json'));
     expect(pkg.name).toBe('mon-crm');
-    expect(pkg.dependencies['@bnc/ui']).toMatch(/^\^\d/);
-    expect(pkg.devDependencies['@bnc/cli']).toMatch(/^\^\d/);
+    expect(pkg.dependencies['@bncui/ui']).toMatch(/^\^\d/);
+    expect(pkg.devDependencies['@bncui/cli']).toMatch(/^\^\d/);
     expect(read(root, 'vite.config.ts')).toContain('bnc({ theme })');
     expect(read(root, 'src/bnc.config.tsx')).toContain("app: { name: 'Mon crm' }");
     expect(read(root, 'src/main.tsx')).toContain('<BncApp config={config} />');
@@ -109,7 +109,7 @@ describe('init', () => {
     expect(pkg.dependencies.react).toBe('^19.0.0'); // version du projet gardée
     expect(pkg.dependencies.antd).toBeDefined();
     const vite = read(root, 'vite.config.ts');
-    expect(vite).toContain("import { bnc } from '@bnc/ui/vite';");
+    expect(vite).toContain("import { bnc } from '@bncui/ui/vite';");
     expect(vite).toContain('plugins: [bnc({ theme }), react()]');
     expect(read(root, 'src/main.tsx')).toContain('BncApp');
     expect(read(root, 'index.html')).toBe('<html>modèle</html>');
@@ -148,8 +148,8 @@ describe('init --mobile', () => {
     expect(pkg.main).toBe('expo-router/entry');
     expect(pkg.scripts.mobile).toBe('expo start');
     expect(pkg.scripts.dev).toBe('vite');
-    expect(pkg.dependencies['@bnc/native']).toBe(pkg.dependencies['@bnc/ui']);
-    expect(pkg.dependencies['@bnc/core']).toBe(pkg.dependencies['@bnc/ui']);
+    expect(pkg.dependencies['@bncui/native']).toBe(pkg.dependencies['@bncui/ui']);
+    expect(pkg.dependencies['@bncui/core']).toBe(pkg.dependencies['@bncui/ui']);
     expect(pkg.dependencies.react).toBe('19.3.0');
     expect(pkg.dependencies.expo).toBeDefined();
     // Configuration commune, puis une par plateforme.
@@ -163,11 +163,11 @@ describe('init --mobile', () => {
     expect(read(root, '.gitignore')).toContain('.expo/');
     // Les resources ne dépendent ni d'Ant Design ni de React Native.
     const contacts = read(root, 'src/resources/contacts.ts');
-    expect(contacts).toContain("import { defineResource } from '@bnc/core';");
+    expect(contacts).toContain("import { defineResource } from '@bncui/core';");
     expect(contacts).toContain("icon: 'account-group',");
     expect(contacts).not.toContain('@ant-design');
-    expect(read(root, 'src/resources/index.ts')).toContain("from '@bnc/core'");
-    expect(read(root, 'src/locales/fr.ts')).toContain("from '@bnc/core'");
+    expect(read(root, 'src/resources/index.ts')).toContain("from '@bncui/core'");
+    expect(read(root, 'src/locales/fr.ts')).toContain("from '@bncui/core'");
     expect(warnings).toEqual([]);
   });
 
@@ -195,7 +195,7 @@ describe('init --mobile', () => {
       logger: logger().log,
     });
     const file = read(root, 'src/resources/products.ts');
-    expect(file).toContain("import { defineResource } from '@bnc/core';");
+    expect(file).toContain("import { defineResource } from '@bncui/core';");
     expect(file).toContain("icon: 'shopping',");
     expect(existsSync(join(root, 'src/resources/products.tsx'))).toBe(false);
     expect(() =>

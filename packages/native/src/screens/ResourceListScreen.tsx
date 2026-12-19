@@ -8,7 +8,7 @@ import {
   useResourceLabel,
   useResourceList,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';

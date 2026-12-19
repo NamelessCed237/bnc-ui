@@ -1,7 +1,7 @@
-# @bnc/core
+# @bncui/core
 
 Le cœur de bnc-ui, sans affichage : il ne contient ni balise HTML, ni CSS, ni composant React Native.
-Il est utilisé par [`@bnc/ui`](../ui/README.md) (web, Ant Design) et [`@bnc/native`](../native/README.md)
+Il est utilisé par [`@bncui/ui`](../ui/README.md) (web, Ant Design) et [`@bncui/native`](../native/README.md)
 (mobile, React Native Paper), qui le réexportent tous les deux.
 
 On l'importe directement dans les fichiers lus par le web **et** le mobile : resources, traductions,
@@ -9,7 +9,7 @@ configuration commune.
 
 ```ts
 // src/resources/products.ts
-import { defineResource } from '@bnc/core';
+import { defineResource } from '@bncui/core';
 
 export const products = defineResource<Product>({
   name: 'products',
@@ -24,7 +24,7 @@ export const products = defineResource<Product>({
 
 ```ts
 // src/shared.ts
-import { defineCoreConfig } from '@bnc/core';
+import { defineCoreConfig } from '@bncui/core';
 import { products } from './resources/products';
 
 export const sharedConfig = defineCoreConfig({
@@ -34,15 +34,15 @@ export const sharedConfig = defineCoreConfig({
 });
 ```
 
-Le web passe `{ ...sharedConfig, theme, router, dataProvider }` à `defineConfig` de `@bnc/ui`, le mobile
-`{ ...sharedConfig, storage, theme, dataProvider }` à `defineNativeConfig` de `@bnc/native`.
+Le web passe `{ ...sharedConfig, theme, router, dataProvider }` à `defineConfig` de `@bncui/ui`, le mobile
+`{ ...sharedConfig, storage, theme, dataProvider }` à `defineNativeConfig` de `@bncui/native`.
 `bnc init --mobile` ([CLI](../cli/README.md)) crée ces fichiers.
 
 ## Contenu
 
 - resources : `defineResource`, types de champs, relations, actions, règles d'accès par rôle ;
 - données : `DataProvider`, `useList`, `useOne`, `useCreate`… (TanStack Query) ; providers REST,
-  mémoire et Refine (`@bnc/core/providers/rest`, `/memory`, `/refine`) ;
+  mémoire et Refine (`@bncui/core/providers/rest`, `/memory`, `/refine`) ;
 - authentification et permissions : `AuthProvider`, `useAuth`, `useCan`, visibilité des champs ;
 - i18n (i18next) : messages fr et en, formats de nombres, montants et dates ;
 - validation : `validateField`, règles des champs et Standard Schema ;

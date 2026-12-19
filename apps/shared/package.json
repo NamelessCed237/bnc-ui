@@ -11,7 +11,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@bnc/core": "workspace:*"
+    "@bncui/core": "workspace:*"
   },
   "devDependencies": {
     "@tanstack/react-query": "^5.108.7",

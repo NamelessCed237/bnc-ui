@@ -1,4 +1,4 @@
-import { type AnyResource, type RecordAction, useRecordActions, useT } from '@bnc/core';
+import { type AnyResource, type RecordAction, useRecordActions, useT } from '@bncui/core';
 import { useRouter } from 'expo-router';
 import { useFeedback } from '../feedback';
 import { nativePath } from '../paths';

@@ -1,4 +1,4 @@
-import { BncConfigProvider, BncCoreProviders, I18nProvider } from '@bnc/core';
+import { BncConfigProvider, BncCoreProviders, I18nProvider } from '@bncui/core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Portal } from 'react-native-paper';
 import type { BncNativeConfig } from './config';

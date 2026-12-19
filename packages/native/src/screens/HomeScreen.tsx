@@ -1,4 +1,4 @@
-import { useAuth, useResourceMenu, useT } from '@bnc/core';
+import { useAuth, useResourceMenu, useT } from '@bncui/core';
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Card, List, Text, useTheme } from 'react-native-paper';

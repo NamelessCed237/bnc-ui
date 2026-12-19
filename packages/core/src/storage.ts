@@ -1,7 +1,7 @@
 /**
  * Stockage clé-valeur synchrone : langue choisie, thème, données du provider mémoire.
  * Web : localStorage (défaut). Mobile : un cache en mémoire chargé depuis AsyncStorage au démarrage
- * (fourni par @bnc/native).
+ * (fourni par @bncui/native).
  */
 export interface KeyValueStorage {
   getItem: (key: string) => string | null;

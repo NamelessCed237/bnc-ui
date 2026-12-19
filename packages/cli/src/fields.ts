@@ -1,4 +1,4 @@
-/** Types de champs acceptés par `defineResource` (voir @bnc/ui). */
+/** Types de champs acceptés par `defineResource` (voir @bncui/ui). */
 export const FIELD_TYPES = [
   'text',
   'textarea',

@@ -1,7 +1,7 @@
 import { Button, ConfigProvider, DatePicker, Flex, Input, InputNumber, Select } from 'antd';
 import type { FilterDropdownProps } from 'antd/es/table/interface';
 import dayjs from 'dayjs';
-import { type AnyField, type FilterKind, useFieldOptions, useFieldText, useT } from '@bnc/core';
+import { type AnyField, type FilterKind, useFieldOptions, useFieldText, useT } from '@bncui/core';
 import { RelationSelect, type RelationTarget } from '../../fields/relations';
 
 function Footer({ onReset, onApply }: { onReset: () => void; onApply: () => void }) {

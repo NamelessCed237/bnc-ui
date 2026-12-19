@@ -10,7 +10,7 @@ export interface ResourceTemplateOptions {
    * ou composant @ant-design/icons (ex. ShoppingOutlined), web seulement.
    */
   icon: string;
-  /** Resource commune au web et au mobile : importe @bnc/core au lieu de @bnc/ui. */
+  /** Resource commune au web et au mobile : importe @bncui/core au lieu de @bncui/ui. */
   shared?: boolean;
 }
 
@@ -85,7 +85,7 @@ export function resourceFile({
 
   const lines = [
     ...(antd ? [`import { ${icon} } from '@ant-design/icons';`] : []),
-    `import { defineResource } from '${shared ? '@bnc/core' : '@bnc/ui'}';`,
+    `import { defineResource } from '${shared ? '@bncui/core' : '@bncui/ui'}';`,
     '',
     `export interface ${type} {`,
     '  id: number;',

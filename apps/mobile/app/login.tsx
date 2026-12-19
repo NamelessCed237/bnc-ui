@@ -1,4 +1,4 @@
-import { LoginScreen, useT } from '@bnc/native';
+import { LoginScreen, useT } from '@bncui/native';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from 'demo-shared';
 import { StyleSheet, View } from 'react-native';
 import { Card, Text } from 'react-native-paper';

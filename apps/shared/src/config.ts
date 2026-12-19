@@ -1,7 +1,7 @@
 // Types des locales dayjs, visibles aussi des apps qui importent ce fichier (web, mobile).
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./dayjs-locales.d.ts" />
-import { defineCoreConfig } from '@bnc/core';
+import { defineCoreConfig } from '@bncui/core';
 import en from './locales/en';
 import fr from './locales/fr';
 import { categories, invoices, orders, products, users } from './resources';

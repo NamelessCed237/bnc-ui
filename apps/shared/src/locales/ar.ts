@@ -1,4 +1,4 @@
-import { defineMessages } from '@bnc/core';
+import { defineMessages } from '@bncui/core';
 
 // Langue RTL de démonstration, volontairement partielle : les clés absentes retombent sur l'anglais.
 export default defineMessages({

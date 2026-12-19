@@ -10,7 +10,7 @@ import {
   useMany,
   useRelationTarget,
   useT,
-} from '@bnc/core';
+} from '@bncui/core';
 import type { ReactNode } from 'react';
 import { Image, Linking, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Chip, Icon, Text, useTheme } from 'react-native-paper';

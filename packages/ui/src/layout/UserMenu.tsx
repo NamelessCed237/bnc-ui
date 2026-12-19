@@ -1,7 +1,7 @@
 import { LogoutOutlined, SettingOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Button, Dropdown, Grid, Space, Typography, type MenuProps } from 'antd';
 import { useBncConfig } from '../app/BncProvider';
-import { useAuth, useRouterAdapter, useT } from '@bnc/core';
+import { useAuth, useRouterAdapter, useT } from '@bncui/core';
 
 function initials(name: string): string {
   return name

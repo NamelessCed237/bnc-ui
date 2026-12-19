@@ -54,7 +54,7 @@ import {
   UploadOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import type { ResourceIcon } from '@bnc/core';
+import type { ResourceIcon } from '@bncui/core';
 import { isValidElement, useCallback, type ComponentType, type ReactNode } from 'react';
 import { useOptionalBncConfig } from './app/BncProvider';
 

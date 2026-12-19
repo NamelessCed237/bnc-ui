@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { PageHeader } from '../components/PageHeader';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
-import { useT } from '@bnc/core';
+import { useT } from '@bncui/core';
 
 function SettingRow({
   title,

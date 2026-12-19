@@ -1,4 +1,9 @@
-import { defaultStorage, type AuthProvider, type Identity, type KeyValueStorage } from '@bnc/core';
+import {
+  defaultStorage,
+  type AuthProvider,
+  type Identity,
+  type KeyValueStorage,
+} from '@bncui/core';
 
 // Faux backend d'authentification de la démo : comptes de démo, session dans le stockage de l'appareil
 // (localStorage sur le web, AsyncStorage sur mobile).

@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { KeyValueStorage } from '@bnc/core';
+import type { KeyValueStorage } from '@bncui/core';
 
 /** Stockage synchrone pour le core, chargé depuis AsyncStorage au démarrage. */
 export interface NativeStorage extends KeyValueStorage {

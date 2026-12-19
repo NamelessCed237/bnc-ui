@@ -1,8 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { type AnyField, type FilterValues } from '@bnc/core';
-import { memoryDataProvider } from '@bnc/core/providers/memory';
+import { type AnyField, type FilterValues } from '@bncui/core';
+import { memoryDataProvider } from '@bncui/core/providers/memory';
 import { renderWithBnc } from '../test-utils/render';
 import { DataTable } from './DataTable/DataTable';
 import { ResourceFilters } from './DataTable/ResourceFilters';

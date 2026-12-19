@@ -1,5 +1,5 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { readStorage, writeStorage, type KeyValueStorage } from '@bnc/core';
+import { readStorage, writeStorage, type KeyValueStorage } from '@bncui/core';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { PaperProvider, type MD3Theme } from 'react-native-paper';

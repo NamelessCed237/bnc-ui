@@ -15,7 +15,7 @@ import {
   useResourceLabel,
   useT,
   useVisibleFields,
-} from '@bnc/core';
+} from '@bncui/core';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Button, Card, Divider, List, Text, useTheme } from 'react-native-paper';

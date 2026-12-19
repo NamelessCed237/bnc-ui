@@ -1,4 +1,4 @@
-import type { Id } from '@bnc/core';
+import type { Id } from '@bncui/core';
 
 /**
  * Routes mobiles d'une resource, par son nom (fichiers `app/(app)/[resource]/…`) :

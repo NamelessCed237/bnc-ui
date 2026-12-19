@@ -1,2 +1,2 @@
 // Liste de n'importe quelle resource : /products, /orders…
-export { ResourceListScreen as default } from '@bnc/native';
+export { ResourceListScreen as default } from '@bncui/native';

@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { useBncConfig } from '../app/BncProvider';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
-import { useAuth, useRouterAdapter, useT } from '@bnc/core';
+import { useAuth, useRouterAdapter, useT } from '@bncui/core';
 
 export interface LoginFormValues {
   email: string;

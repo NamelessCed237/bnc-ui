@@ -10,7 +10,7 @@ import {
   cleanFilterValues,
   filterKind,
   useVisibleFields,
-} from '@bnc/core';
+} from '@bncui/core';
 import { resolveRelationTarget } from '../../fields/relations';
 import { FilterControl } from './filters';
 

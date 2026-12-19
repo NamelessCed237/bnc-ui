@@ -45,7 +45,7 @@ export interface LocaleDefinition {
   label: string;
   /** Traductions. */
   messages?: MaybeLoader<PartialMessages>;
-  /** Web (@bnc/ui) : locale Ant Design, ex. `() => import('antd/locale/es_ES')`. Ignorée sur mobile. */
+  /** Web (@bncui/ui) : locale Ant Design, ex. `() => import('antd/locale/es_ES')`. Ignorée sur mobile. */
   antd?: MaybeLoader<unknown>;
   /** Locale dayjs, ex. `() => import('dayjs/locale/es')`. Le chargement l'enregistre dans dayjs. */
   dayjs?: () => Promise<unknown>;

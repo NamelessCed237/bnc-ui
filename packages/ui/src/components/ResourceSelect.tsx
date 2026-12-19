@@ -1,4 +1,4 @@
-import { useOptionalResourceRegistry } from '@bnc/core';
+import { useOptionalResourceRegistry } from '@bncui/core';
 import { RelationSelect, type RelationSelectProps } from '../fields/relations';
 
 export interface ResourceSelectProps extends Omit<RelationSelectProps, 'target'> {

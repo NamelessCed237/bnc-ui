@@ -42,7 +42,7 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@bnc/native':
+      '@bncui/native':
         specifier: workspace:*
         version: link:../../packages/native
       '@expo/metro-runtime':
@@ -139,7 +139,7 @@ importers:
       '@ant-design/icons':
         specifier: ^6.3.4
         version: 6.3.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@bnc/ui':
+      '@bncui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -194,7 +194,7 @@ importers:
 
   apps/shared:
     dependencies:
-      '@bnc/core':
+      '@bncui/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
@@ -276,7 +276,7 @@ importers:
 
   packages/native:
     dependencies:
-      '@bnc/core':
+      '@bncui/core':
         specifier: workspace:^
         version: link:../core
     devDependencies:
@@ -331,7 +331,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@bnc/core':
+      '@bncui/core':
         specifier: workspace:^
         version: link:../core
     devDependencies:
@@ -7623,9 +7623,7 @@ snapshots:
       metro-config: 0.88.2
     transitivePeerDependencies:
       - '@babel/core'
-      - bufferutil
       - supports-color
-      - utf-8-validate
 
   '@react-native/normalize-colors@0.74.89': {}
 

@@ -8,7 +8,7 @@ import {
   useFormatters,
   useList,
   useT,
-} from '@bnc/ui';
+} from '@bncui/ui';
 import { Col, Row } from 'antd';
 import type { Order, Product } from 'demo-shared';
 

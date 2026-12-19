@@ -1,8 +1,8 @@
-// @bnc/native : rendu mobile (React Native, Expo Router, React Native Paper) de bnc-ui.
+// @bncui/native : rendu mobile (React Native, Expo Router, React Native Paper) de bnc-ui.
 // Tout le cœur partagé avec le web (resources, données, auth, permissions, i18n) vient de
-// @bnc/core et reste importable depuis '@bnc/native'.
-// Le layout à tiroir est importé à part : '@bnc/native/drawer'.
-export * from '@bnc/core';
+// @bncui/core et reste importable depuis '@bncui/native'.
+// Le layout à tiroir est importé à part : '@bncui/native/drawer'.
+export * from '@bncui/core';
 
 export { BncNativeApp, type BncNativeAppProps } from './BncNativeApp';
 export { defineNativeConfig, type BncNativeConfig } from './config';
