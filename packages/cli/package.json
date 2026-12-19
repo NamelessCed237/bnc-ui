@@ -1,6 +1,6 @@
 {
   "name": "@bncui/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CLI de bnc-ui : crée un projet web, ou web et mobile (init), et génère des resources (make:resource).",
   "license": "MIT",
   "keywords": [
