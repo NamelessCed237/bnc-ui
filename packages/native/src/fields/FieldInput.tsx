@@ -1,24 +1,17 @@
 import {
   type AnyField,
   type CrudFilter,
-  type Id,
   normalizeOptions,
-  recordLabel,
-  type RelationTarget,
-  useFieldAccess,
   useFieldOptions,
   useFieldText,
-  useList,
-  useMany,
   useRelationTarget,
   useT,
 } from '@bncui/core';
-import { useDeferredValue, useState } from 'react';
+import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { Chip, HelperText, IconButton, Switch, Text, TextInput } from 'react-native-paper';
 import { OptionPicker } from './OptionPicker';
-
-type Row = Record<string, unknown>;
+import { RelationPicker } from './RelationPicker';
 
 export interface FieldInputProps {
   resource: string;
@@ -254,63 +247,17 @@ function SelectInput({
 function RelationInput(props: FieldInputProps) {
   const target = useRelationTarget(props.resource, props.config);
   if (!target) return <TextField {...props} />;
-  return <RelationPicker {...props} target={target} />;
-}
-
-/** Choix d'enregistrements liés, avec recherche côté serveur. */
-function RelationPicker({
-  target,
-  config,
-  label,
-  value,
-  onChange,
-  disabled,
-  error,
-  help,
-}: FieldInputProps & { target: RelationTarget }) {
-  const access = useFieldAccess();
-  const [query, setQuery] = useState('');
-  const search = useDeferredValue(query);
-  const fields = (target.resource?.fields ?? {}) as Record<string, AnyField>;
-  const searchFields = Object.entries(fields)
-    .filter(([, field]) => field.searchable && access.canView(field))
-    .map(([key]) => key);
-  const filters = (config.inputProps?.filters as CrudFilter[] | undefined) ?? [];
-  const list = useList<Row>({
-    resource: target.name,
-    pagination: { current: 1, pageSize: 25 },
-    filters,
-    search: search || undefined,
-    meta: searchFields.length ? { searchFields } : undefined,
-  });
-  const ids = (
-    Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]
-  ) as Id[];
-  const chosen = useMany<Row>({ resource: target.name, ids, enabled: ids.length > 0 });
-  const labelOf = (record: Row) => recordLabel(target.resource, record, target.labelField);
-  const options = (list.data?.data ?? []).map((record) => ({
-    value: record[target.idField] as string | number,
-    label: labelOf(record),
-  }));
-  const display = ids
-    .map((id) => {
-      const record = chosen.data?.find((item) => String(item[target.idField]) === String(id));
-      return record ? labelOf(record) : `#${String(id)}`;
-    })
-    .join(', ');
   return (
-    <OptionPicker
-      label={label}
-      options={options}
-      value={value}
-      onChange={onChange}
-      multiple={!!config.multiple}
-      disabled={disabled}
-      error={error}
-      help={help}
-      loading={list.isLoading}
-      onSearch={setQuery}
-      display={display}
+    <RelationPicker
+      target={target}
+      label={props.label}
+      value={props.value}
+      onChange={props.onChange}
+      multiple={!!props.config.multiple}
+      disabled={props.disabled}
+      error={props.error}
+      help={props.help}
+      filters={props.config.inputProps?.filters as CrudFilter[] | undefined}
     />
   );
 }

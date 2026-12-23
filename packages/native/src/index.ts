@@ -20,8 +20,17 @@ export { createNativeStorage, nativeStorage, type NativeStorage } from './storag
 export { buildPaperTheme, type NativeThemeOptions, type ThemeMode } from './theme';
 export { NativeThemeProvider, useThemeMode } from './ThemeProvider';
 
+// Balises pour les écrans écrits à la main : mêmes noms et props principales que dans @bncui/ui
+export { ResourceDetails, type ResourceDetailsProps } from './components/ResourceDetails';
+export { ResourceForm, type ResourceFormProps } from './components/ResourceForm';
+export { ResourceSelect, type ResourceSelectProps } from './components/ResourceSelect';
+export { ResourceStat, type ResourceStatProps } from './components/ResourceStat';
+export { ResourceTable, type ResourceTableProps } from './components/ResourceTable';
+export { ResourceValue, type ResourceValueProps } from './components/ResourceValue';
+export { StatCard, type StatCardProps } from './components/StatCard';
+
 // Écrans
-export { HomeScreen } from './screens/HomeScreen';
+export { HomeScreen, type HomeScreenProps } from './screens/HomeScreen';
 export { LoginScreen, type LoginScreenProps } from './screens/LoginScreen';
 export { ResourceListScreen, type ResourceListScreenProps } from './screens/ResourceListScreen';
 export { ResourceShowScreen, type ResourceShowScreenProps } from './screens/ResourceShowScreen';

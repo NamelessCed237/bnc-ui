@@ -58,7 +58,7 @@ Les 5 points qui dépendent aujourd'hui du web deviennent des adaptateurs :
   - liste : cartes, recherche, filtres déduits des types dans une feuille du bas, tri, chargement au défilement, tirer pour actualiser ;
   - formulaire : un composant de saisie par type de champ (texte, nombre, montant, select, booléen, date, relation, tags), étapes, champs conditionnels, erreurs serveur ;
   - fiche détail, relations, actions par ligne et groupées, confirmation, permissions.
-- Composants pour les écrans écrits à la main : `ResourceList`, `ResourceForm`, `ResourceSelect`, `ResourceDetails`, `ResourceStat`.
+- Composants pour les écrans écrits à la main : `ResourceTable`, `ResourceForm`, `ResourceSelect`, `ResourceDetails`, `ResourceStat`, `ResourceValue`, `StatCard`.
 - Pas dans la première version mobile : export CSV/XLSX, envoi d'images (prévu avec expo-image-picker), graphiques.
 
 ## Ce que le projet écrit
@@ -88,7 +88,7 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
 - **Versions** : Expo fixe ses versions de React et React Native. Le web et le mobile du monorepo devront utiliser la même version de React.
 - **pnpm et Metro** : le bundler d'Expo gère pnpm, mais peut demander un réglage (`node-linker=hoisted` pour l'app mobile).
 - **Vérification** : je ne peux pas lancer de simulateur iOS sous Windows. Je vérifierai le mobile avec Expo en mode web dans le navigateur, avec des tests (`@testing-library/react-native`) et, si un émulateur Android est installé, sur celui-ci. Le test sur un vrai téléphone (Expo Go) restera à faire de votre côté.
-- **Tests** : les tests du mobile tourneront avec Jest (`jest-expo`), car Vitest gère mal React Native.
+- **Tests** : les composants mobiles sont testés avec Vitest, rendus par `react-native-web` dans jsdom. Leur affichage sur iOS et Android n'est pas couvert.
 
 ## Avancement
 
@@ -105,3 +105,7 @@ Le web ajoute seulement sa configuration d'affichage (`bnc.config.tsx` avec `rea
   branchés sur `src/shared.ts` ; `make:resource` y écrit des resources communes (`@bncui/core`,
   icône par nom). Les 4 packages sortent ensemble (Changesets). Vérifié sur un projet vierge
   installé depuis les paquets locaux : build web, typecheck des deux apps, CRUD mobile sur Expo web.
+- **Balises mobiles** (fait) : prévues au départ mais absentes de M3 et M4, elles sont maintenant
+  exportées par `@bncui/native` avec les noms du web, et les écrans générés les réutilisent.
+  Tests de composants ajoutés, démo dans `apps/mobile` (« Composants resource »), vérifiée sur
+  Expo web. Reste à faire : un essai sur un vrai téléphone Android et iOS.

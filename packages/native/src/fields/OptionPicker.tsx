@@ -33,6 +33,8 @@ export interface OptionPickerProps {
   onSearch?: (text: string) => void;
   /** Libellé affiché pour la valeur choisie, si elle n'est pas dans `options` (relation). */
   display?: string;
+  /** Bouton pour vider le choix. Défaut : true. */
+  allowClear?: boolean;
 }
 
 /** Choix dans une liste (une ou plusieurs valeurs), ouvert dans une boîte de dialogue. */
@@ -48,6 +50,7 @@ export function OptionPicker({
   loading,
   onSearch,
   display,
+  allowClear = true,
 }: OptionPickerProps) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -155,7 +158,7 @@ export function OptionPicker({
             )}
           </Dialog.ScrollArea>
           <Dialog.Actions>
-            {selected.length ? (
+            {allowClear && selected.length ? (
               <Button
                 onPress={() => {
                   onChange(multiple ? [] : undefined);
