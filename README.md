@@ -80,7 +80,7 @@ Les versions sont gérées par [Changesets](https://github.com/changesets/change
 2. Sur `main`, le workflow `release.yml` ouvre une PR « Version Packages » qui monte les versions et met à jour les CHANGELOG.
 3. Fusionner cette PR publie les quatre packages sur npm.
 
-Le workflow a besoin d'un secret `NPM_TOKEN` (jeton npm « Granular Access Token » avec droit d'écriture sur l'organisation `bncui`) dans les réglages du dépôt GitHub. Pour publier à la main : `pnpm release`.
+Le workflow publie sans jeton npm, par le Trusted Publishing : sur npmjs.com, chaque package (Settings → Trusted Publisher) déclare le dépôt `NamelessCed237/bnc-ui` et le fichier `release.yml`, avec « Allow npm publish » coché. Un nouveau package doit être publié une première fois à la main (`pnpm release`), puis recevoir ce réglage.
 
 ## Licence
 
