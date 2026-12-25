@@ -30,7 +30,27 @@ export interface PagesOptions {
   forbidden?: ComponentType;
 }
 
+/** Entrée libre de la sidebar (aide, bouton Créer…). */
+export interface SiderEntry {
+  label: I18nText;
+  icon?: ResourceIcon;
+  /** Page à ouvrir, ou `onClick`. */
+  path?: string;
+  onClick?: () => void;
+}
+
 export interface LayoutOptions {
+  /**
+   * `classic` : sidebar et header collés aux bords. `floating` : sidebar arrondie détachée du
+   * fond, date du jour dans le header, paramètres en bas de la sidebar. Défaut : `classic`.
+   */
+  variant?: 'classic' | 'floating';
+  /** Bouton en haut de la sidebar, ex. « Créer ». */
+  siderAction?: SiderEntry;
+  /** Entrées en bas de la sidebar, ex. « Aide ». */
+  siderFooter?: SiderEntry[];
+  /** Compteurs du menu, par chemin : `{ '/tasks': 22 }`. */
+  menuBadges?: Record<string, ReactNode>;
   /** Largeur de la sidebar dépliée, en px. Défaut : 232. */
   siderWidth?: number;
   /** Éléments ajoutés dans le header, avant les sélecteurs de thème et de langue. */

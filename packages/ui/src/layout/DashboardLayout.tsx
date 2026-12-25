@@ -1,4 +1,10 @@
-import { MenuFoldOutlined, MenuOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
+import {
+  CalendarOutlined,
+  MenuFoldOutlined,
+  MenuOutlined,
+  MenuUnfoldOutlined,
+  SettingOutlined,
+} from '@ant-design/icons';
 import {
   Breadcrumb,
   Button,
@@ -11,17 +17,22 @@ import {
   theme,
   type MenuProps,
 } from 'antd';
+import dayjs from 'dayjs';
 import { useState, type ReactNode } from 'react';
 import { useBncConfig } from '../app/BncProvider';
+import type { LayoutOptions, SiderEntry } from '../app/config';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
-import { useLocale, useRouterAdapter, useT } from '@bncui/core';
+import { BncIcon } from '../icons';
+import { useLocale, useResolveText, useRouterAdapter, useT } from '@bncui/core';
 import { useBreadcrumbs } from './PageMeta';
 import { findOpenKey, findSelectedKey, useMenuItems } from './useMenuItems';
 import { UserMenu } from './UserMenu';
 
 const COLLAPSED_KEY = 'bnc-sider-collapsed';
 const HEADER_HEIGHT = 64;
+/** Marge autour de la sidebar et du contenu en variante flottante. */
+const FLOATING_GAP = 12;
 
 function readCollapsed(): boolean {
   try {
@@ -73,11 +84,13 @@ function withoutGroupTitles(items: Items): Items {
 function SideMenu({
   onNavigate,
   collapsed = false,
+  badges,
 }: {
   onNavigate?: () => void;
   collapsed?: boolean;
+  badges?: LayoutOptions['menuBadges'];
 }) {
-  const { items, entries } = useMenuItems();
+  const { items, entries } = useMenuItems(badges);
   const router = useRouterAdapter();
   const { pathname } = router.useLocation();
   const navigate = router.useNavigate();
@@ -126,6 +139,112 @@ function SideMenu({
   );
 }
 
+function SiderButton({
+  entry,
+  collapsed,
+  onNavigate,
+  type,
+}: {
+  entry: SiderEntry;
+  collapsed: boolean;
+  onNavigate?: () => void;
+  type: 'default' | 'text';
+}) {
+  const resolve = useResolveText();
+  const navigate = useRouterAdapter().useNavigate();
+  const label = resolve(entry.label);
+  return (
+    <Button
+      block
+      type={type}
+      size="large"
+      icon={entry.icon ? <BncIcon icon={entry.icon} /> : undefined}
+      aria-label={collapsed ? label : undefined}
+      title={collapsed ? label : undefined}
+      onClick={() => {
+        if (entry.path) navigate(entry.path);
+        entry.onClick?.();
+        onNavigate?.();
+      }}
+      style={{ justifyContent: collapsed ? 'center' : 'flex-start', fontSize: 14 }}
+    >
+      {collapsed && entry.icon ? null : label}
+    </Button>
+  );
+}
+
+/** Contenu de la sidebar : marque, action, menu, puis entrées du bas. */
+function SiderContent({
+  options,
+  collapsed = false,
+  onNavigate,
+}: {
+  options: LayoutOptions;
+  collapsed?: boolean;
+  onNavigate?: () => void;
+}) {
+  const { pages } = useBncConfig();
+  const { token } = theme.useToken();
+  const footer: SiderEntry[] = [
+    ...(options.siderFooter ?? []),
+    ...(options.variant === 'floating' && pages?.settings !== false
+      ? [{ label: 'layout.settings', icon: <SettingOutlined />, path: '/settings' }]
+      : []),
+  ];
+  return (
+    <Flex vertical style={{ minHeight: '100%' }}>
+      <Brand collapsed={collapsed} />
+      {options.siderAction && (
+        <div style={{ padding: '0 12px 12px' }}>
+          <SiderButton
+            type="default"
+            entry={options.siderAction}
+            collapsed={collapsed}
+            onNavigate={onNavigate}
+          />
+        </div>
+      )}
+      <div style={{ flex: 1 }}>
+        <SideMenu collapsed={collapsed} onNavigate={onNavigate} badges={options.menuBadges} />
+      </div>
+      {footer.length > 0 && (
+        <div
+          style={{
+            margin: '12px 12px 0',
+            paddingBlock: 12,
+            borderTop: `1px solid ${token.colorBorderSecondary}`,
+          }}
+        >
+          {footer.map((entry, index) => (
+            <SiderButton
+              key={index}
+              type="text"
+              entry={entry}
+              collapsed={collapsed}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+      )}
+    </Flex>
+  );
+}
+
+function Today() {
+  const { locale } = useLocale();
+  const today = new Date();
+  return (
+    <Flex align="center" gap={8}>
+      <CalendarOutlined />
+      <time dateTime={dayjs(today).format('YYYY-MM-DD')}>
+        {new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(
+          today,
+        )}
+      </time>
+    </Flex>
+  );
+}
+
 function AppBreadcrumb() {
   const crumbs = useBreadcrumbs();
   const { Link } = useRouterAdapter();
@@ -145,9 +264,18 @@ function AppBreadcrumb() {
   );
 }
 
-/** Layout du dashboard : sidebar repliable (drawer sur mobile), header et breadcrumb. */
-export function DashboardLayout({ children }: { children: ReactNode }) {
-  const { layout } = useBncConfig();
+export interface DashboardLayoutProps extends LayoutOptions {
+  children: ReactNode;
+}
+
+/**
+ * Layout du dashboard : sidebar repliable (drawer sur mobile), header et breadcrumb.
+ * Les props remplacent `config.layout`, pour une page qui a son propre habillage.
+ */
+export function DashboardLayout({ children, ...props }: DashboardLayoutProps) {
+  const config = useBncConfig();
+  const layout: LayoutOptions = { ...config.layout, ...props };
+  const floating = layout.variant === 'floating';
   const { token } = theme.useToken();
   const { direction } = useLocale();
   const t = useT();
@@ -155,7 +283,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const isDesktop = screens.lg !== false;
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const siderWidth = layout?.siderWidth ?? 232;
+  const siderWidth = layout.siderWidth ?? 232;
 
   const toggleCollapsed = () => {
     setCollapsed((value) => {
@@ -184,11 +312,19 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
             top: 0,
             height: '100vh',
             overflow: 'auto',
-            borderInlineEnd: `1px solid ${token.colorBorderSecondary}`,
+            ...(floating
+              ? {
+                  top: FLOATING_GAP,
+                  height: `calc(100vh - ${FLOATING_GAP * 2}px)`,
+                  margin: FLOATING_GAP,
+                  marginInlineEnd: 0,
+                  borderRadius: token.borderRadiusLG * 1.5,
+                  border: `1px solid ${token.colorBorderSecondary}`,
+                }
+              : { borderInlineEnd: `1px solid ${token.colorBorderSecondary}` }),
           }}
         >
-          <Brand collapsed={collapsed} />
-          <SideMenu collapsed={collapsed} />
+          <SiderContent options={layout} collapsed={collapsed} />
         </Layout.Sider>
       )}
       {!isDesktop && (
@@ -200,8 +336,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           closable={false}
           styles={{ body: { padding: 0 } }}
         >
-          <Brand collapsed={false} />
-          <SideMenu onNavigate={() => setDrawerOpen(false)} />
+          <SiderContent options={layout} onNavigate={() => setDrawerOpen(false)} />
         </Drawer>
       )}
 
@@ -216,8 +351,8 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
             alignItems: 'center',
             gap: 12,
             paddingInline: isDesktop ? 16 : 8,
-            background: token.colorBgContainer,
-            borderBottom: `1px solid ${token.colorBorderSecondary}`,
+            background: floating ? token.colorBgLayout : token.colorBgContainer,
+            borderBottom: floating ? undefined : `1px solid ${token.colorBorderSecondary}`,
           }}
         >
           {isDesktop ? (
@@ -235,15 +370,19 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               onClick={() => setDrawerOpen(true)}
             />
           )}
-          <div style={{ flex: 1, minWidth: 0 }}>{isDesktop && <AppBreadcrumb />}</div>
-          {layout?.headerExtra}
+          <div style={{ flex: 1, minWidth: 0 }}>
+            {isDesktop && (floating ? <Today /> : <AppBreadcrumb />)}
+          </div>
+          {layout.headerExtra}
           <ThemeSwitcher size={isDesktop ? 'middle' : 'small'} />
           {screens.sm !== false && <LanguageSwitcher />}
           <UserMenu />
         </Layout.Header>
 
-        <Layout.Content style={{ padding: isDesktop ? 24 : 16 }}>
-          {!isDesktop && (
+        <Layout.Content
+          style={{ padding: floating ? FLOATING_GAP : isDesktop ? 24 : 16, minWidth: 0 }}
+        >
+          {!isDesktop && !floating && (
             <div style={{ marginBottom: 12 }}>
               <AppBreadcrumb />
             </div>

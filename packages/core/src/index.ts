@@ -15,6 +15,11 @@ export * from './payments/types';
 export * from './payments/providers';
 export * from './payments/usePayment';
 
+// Tâches : tableau par colonnes, liste, calendrier
+export * from './tasks/types';
+export * from './tasks/board';
+export * from './tasks/useResourceTasks';
+
 // Resources
 export * from './resources/types';
 export * from './resources/defineResource';

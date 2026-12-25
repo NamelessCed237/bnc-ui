@@ -52,7 +52,11 @@ export function memoryDataProvider(
   const idField = options.idField ?? 'id';
   const storage = options.storage ?? defaultStorage();
   const clone = (value: Record<string, object[]>) => deepClone(value) as Record<string, Row[]>;
-  let db: Record<string, Row[]> = readPersisted(storage, options.persistKey) ?? clone(seed);
+  // Une resource ajoutée au projet après la première visite reçoit ses données de départ.
+  let db: Record<string, Row[]> = {
+    ...clone(seed),
+    ...readPersisted(storage, options.persistKey),
+  };
 
   const wait = () =>
     options.delay

@@ -72,6 +72,12 @@ export default defineMessages({
     dev: 'Développement',
   },
   app: {
+    tasks: {
+      title: 'Mes tâches',
+      create: 'Créer',
+      help: 'Aide',
+      columns: { todo: 'À faire', doing: 'En cours', review: 'En revue', done: 'Terminé' },
+    },
     login: { demoAccounts: 'Comptes de démo', password: 'Mot de passe :' },
     reports: {
       title: 'Rapports',
