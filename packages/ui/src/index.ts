@@ -16,13 +16,14 @@ export {
   type BncConfig,
   type CustomRoute,
   type LayoutOptions,
+  type SiderEntry,
   type PagesOptions,
 } from './app/config';
 export { webI18nPlatform } from './i18n/web';
 export { BncIcon, type BncIconProps } from './icons';
 
 // Layout et pages
-export { DashboardLayout } from './layout/DashboardLayout';
+export { DashboardLayout, type DashboardLayoutProps } from './layout/DashboardLayout';
 export { PageMeta, useBreadcrumbs, type Crumb } from './layout/PageMeta';
 export { UserMenu } from './layout/UserMenu';
 export { ForbiddenPage, NotFoundPage } from './pages/ErrorPages';
@@ -60,6 +61,13 @@ export { FullPageSpin } from './components/FullPageSpin';
 export { LanguageSwitcher, type LanguageSwitcherProps } from './components/LanguageSwitcher';
 export { PageHeader, type PageHeaderProps } from './components/PageHeader';
 export { PaymentButton, type PaymentButtonProps } from './components/PaymentButton';
+export { TaskBoard, type TaskBoardProps, type TaskView } from './components/TaskBoard/TaskBoard';
+export {
+  ResourceTaskBoard,
+  type ResourceTaskBoardProps,
+} from './components/TaskBoard/ResourceTaskBoard';
+export { TaskCard, type TaskCardProps } from './components/TaskBoard/TaskCard';
+export { TaskDetails, type TaskDetailsProps } from './components/TaskBoard/TaskDetails';
 export { ThemeCustomizer } from './components/ThemeCustomizer';
 export { ThemeSwitcher, type ThemeSwitcherProps } from './components/ThemeSwitcher';
 

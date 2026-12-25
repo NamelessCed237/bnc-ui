@@ -26,6 +26,8 @@ export interface MenuEntry {
   parent?: string;
   /** Nom de la resource, pour l'imbrication via menu.parent. */
   resourceName?: string;
+  /** Compteur affiché en bout de ligne. */
+  badge?: ReactNode;
 }
 
 /** Trie par `order`, puis par ordre de déclaration. */
@@ -53,7 +55,14 @@ export function buildMenuItems(
 
   const toItem = (entry: MenuEntry): MenuItem => {
     const children = entry.resourceName ? childrenOf.get(entry.resourceName) : undefined;
-    if (!children?.length) return { key: entry.key, icon: entry.icon, label: entry.label };
+    if (!children?.length) {
+      return {
+        key: entry.key,
+        icon: entry.icon,
+        label: entry.label,
+        ...(entry.badge !== undefined ? { extra: entry.badge } : {}),
+      };
+    }
     return {
       key: `${entry.key}#group`,
       icon: entry.icon,
@@ -144,15 +153,24 @@ export function useMenuEntries(): MenuEntry[] {
   }, [config, registry, can, roles, t, resolve, resourceLabel, iconOf]);
 }
 
-export function useMenuItems(): { items: MenuItem[]; entries: MenuEntry[] } {
+export function useMenuItems(badges?: Record<string, ReactNode>): {
+  items: MenuItem[];
+  entries: MenuEntry[];
+} {
   const entries = useMenuEntries();
   const t = useT();
   const items = useMemo(
     () =>
-      buildMenuItems(entries, (group) =>
-        t(`menuGroups.${group}`, { defaultValue: group.charAt(0).toUpperCase() + group.slice(1) }),
+      buildMenuItems(
+        badges
+          ? entries.map((entry) => ({ ...entry, badge: badges[entry.path] ?? entry.badge }))
+          : entries,
+        (group) =>
+          t(`menuGroups.${group}`, {
+            defaultValue: group.charAt(0).toUpperCase() + group.slice(1),
+          }),
       ),
-    [entries, t],
+    [entries, badges, t],
   );
   return { items, entries };
 }

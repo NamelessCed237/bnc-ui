@@ -2,12 +2,13 @@ import type { CrudFilter, FilterOperator, GetListParams, HttpError } from '@bncu
 import { memoryDataProvider } from '@bncui/ui/providers/memory';
 import { delay, http, HttpResponse } from 'msw';
 import { seed } from 'demo-shared';
+import { taskSeed } from '../tasks';
 
 // Faux backend REST du playground (conventions json-server / Refine simple-rest).
 // Les données vivent dans le navigateur (localStorage) : les modifications survivent au rechargement.
 
 export const API_URL = '/api';
-export const db = memoryDataProvider(seed, { persistKey: 'playground-db' });
+export const db = memoryDataProvider({ ...seed, tasks: taskSeed }, { persistKey: 'playground-db' });
 
 const SUFFIXES: Array<[string, FilterOperator]> = [
   ['_ne', 'ne'],

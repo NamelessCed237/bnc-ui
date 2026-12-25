@@ -59,19 +59,20 @@ export default defineConfig({
 });
 ```
 
-| Clé                | Rôle                                                                          |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `app`              | nom et logo                                                                   |
-| `theme`            | couleur, rayon, police, mode par défaut, tokens antd                          |
-| `router`           | `reactRouter()` (options `mode: 'browser' \| 'hash' \| 'memory'`, `basename`) |
-| `dataProvider`     | accès aux données ; `dataProviders` pour en ajouter d'autres, par nom         |
-| `authProvider`     | connexion, identité, rôles ; sans lui, l'app est ouverte                      |
-| `resources`        | les resources (`defineResource`)                                              |
-| `routes`           | pages écrites à la main, ajoutées au menu si elles ont un `label`             |
-| `home`             | page d'accueil : `true`, un composant, ou `false`                             |
-| `pages`            | remplace login, profil, paramètres, 404 ou 403                                |
-| `i18n`             | langues, traductions du projet, surcharges                                    |
-| `formats.currency` | devise des champs `money` (défaut : EUR)                                      |
+| Clé                | Rôle                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `app`              | nom et logo                                                                           |
+| `theme`            | couleur, rayon, police, mode par défaut, tokens antd                                  |
+| `router`           | `reactRouter()` (options `mode: 'browser' \| 'hash' \| 'memory'`, `basename`)         |
+| `dataProvider`     | accès aux données ; `dataProviders` pour en ajouter d'autres, par nom                 |
+| `authProvider`     | connexion, identité, rôles ; sans lui, l'app est ouverte                              |
+| `resources`        | les resources (`defineResource`)                                                      |
+| `routes`           | pages écrites à la main, ajoutées au menu si elles ont un `label`                     |
+| `home`             | page d'accueil : `true`, un composant, ou `false`                                     |
+| `pages`            | remplace login, profil, paramètres, 404 ou 403                                        |
+| `i18n`             | langues, traductions du projet, surcharges                                            |
+| `formats.currency` | devise des champs `money` (défaut : EUR)                                              |
+| `layout`           | `variant: 'floating'` (sidebar flottante), `siderAction`, `siderFooter`, `menuBadges` |
 
 ## Resources
 
@@ -131,8 +132,32 @@ Pour une page écrite à la main, les mêmes briques, pilotées par une resource
 | `ResourceStat`          | nombre d'enregistrements, avec filtres                                      |
 | `FormBuilder`           | formulaire à partir de définitions de champs                                |
 | `StatCard`, `ChartCard` | cartes de dashboard (`ChartCard` suit le thème de `@ant-design/charts`)     |
+| `ResourceTaskBoard`     | dashboard de tâches branché sur une resource                                |
+| `TaskBoard`             | le même, avec vos propres données                                           |
 
 Les hooks `useList`, `useOne`, `useMany`, `useCreate`, `useUpdate`, `useDelete`… (TanStack Query) donnent accès aux données.
+
+### Dashboard de tâches
+
+Colonnes avec glisser-déposer, liste, calendrier, fichiers, et fiche détaillée (sous-tâches, commentaires, pièces jointes).
+
+```tsx
+<DashboardLayout variant="floating">
+  <ResourceTaskBoard
+    resource="tasks"
+    columns={[
+      { key: 'todo', title: 'À faire', icon: '✏️' },
+      { key: 'done', title: 'Terminé', icon: '✅', done: true },
+    ]}
+    people={[{ id: 1, name: 'Nina Martin' }]}
+  />
+</DashboardLayout>
+```
+
+- `status` d'une tâche correspond à `key` d'une colonne ; `order` garde sa position. Si votre API a d'autres noms de champs, passez `toTask` et `toRecord`.
+- Ajouter, modifier et supprimer suivent les droits `create`, `edit` et `delete` de la resource. L'ajout de pièces jointes demande un data provider avec `upload`.
+- Une page qui contient elle-même `DashboardLayout` se déclare avec `layout: false` dans `routes`. Pour toute l'application, utilisez plutôt `layout: { variant: 'floating' }` dans la configuration.
+- Au clavier et sur écran tactile, une tâche change de colonne avec le champ Statut de sa fiche.
 
 ## Paiements (CoinnectivePay)
 
