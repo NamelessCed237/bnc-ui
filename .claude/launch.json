@@ -15,6 +15,21 @@
       "env": {
         "CI": "1"
       }
+    },
+    {
+      "name": "payment-server",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "payment-server", "start"],
+      "port": 4010
+    },
+    {
+      "name": "playground-payments",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "playground", "dev", "--port", "5173", "--strictPort"],
+      "port": 5173,
+      "env": {
+        "VITE_PAYMENTS_URL": "/payments-api"
+      }
     }
   ]
 }
