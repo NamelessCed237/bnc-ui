@@ -2,8 +2,10 @@ import { Card, Flex, Typography } from 'antd';
 import type { ReactNode } from 'react';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { PageHeader } from '../components/PageHeader';
+import { ThemeCustomizer } from '../components/ThemeCustomizer';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { useT } from '@bncui/core';
+import { useThemeMode } from '../theme/ThemeProvider';
 
 function SettingRow({
   title,
@@ -28,6 +30,7 @@ function SettingRow({
 
 export function SettingsPage() {
   const t = useT();
+  const { userColors } = useThemeMode();
   return (
     <>
       <PageHeader title={t('settings.title')} />
@@ -39,6 +42,15 @@ export function SettingsPage() {
             control={<ThemeSwitcher variant="labels" />}
           />
         </Card>
+        {userColors ? (
+          <Card>
+            <Typography.Text strong>{t('theme.colors')}</Typography.Text>
+            <Typography.Paragraph type="secondary">
+              {t('theme.colorsDescription')}
+            </Typography.Paragraph>
+            <ThemeCustomizer />
+          </Card>
+        ) : null}
         <Card>
           <SettingRow
             title={t('settings.language')}

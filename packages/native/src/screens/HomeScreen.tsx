@@ -1,11 +1,17 @@
 import { useAuth, useResourceMenu, useT } from '@bncui/core';
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Card, List, Text, useTheme } from 'react-native-paper';
 import { iconName } from '../icons';
 
+export interface HomeScreenProps {
+  /** Contenu ajouté sous les resources (indicateurs, liens vers d'autres écrans). */
+  children?: ReactNode;
+}
+
 /** Accueil : salutation et accès aux resources permises, groupées comme dans le menu. */
-export function HomeScreen() {
+export function HomeScreen({ children }: HomeScreenProps) {
   const t = useT();
   const theme = useTheme();
   const router = useRouter();
@@ -40,6 +46,7 @@ export function HomeScreen() {
           ))}
         </Card>
       ))}
+      {children}
     </ScrollView>
   );
 }

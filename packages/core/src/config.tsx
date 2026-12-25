@@ -3,6 +3,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import type { AuthProvider } from './auth/types';
 import type { DataProvider } from './data/types';
 import type { I18nOptions } from './i18n/types';
+import type { PaymentProvider } from './payments/types';
 import type { AnyResource } from './resources/registry';
 import type { KeyValueStorage } from './storage';
 
@@ -31,6 +32,8 @@ export interface BncCoreConfig {
   dataProvider?: DataProvider;
   /** Providers supplémentaires, choisis par `resource.dataProvider`. */
   dataProviders?: Record<string, DataProvider>;
+  /** Paiements, pour <PaymentButton>. */
+  paymentProvider?: PaymentProvider;
   /** Client TanStack Query, si le projet en a déjà un. */
   queryClient?: QueryClient;
   resources?: AnyResource[];

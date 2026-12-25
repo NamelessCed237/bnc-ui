@@ -76,10 +76,71 @@ sur mesure sur mobile, déclarez `native: { render, input }` dans le champ.
 Limites actuelles : les dates se saisissent au clavier (`AAAA-MM-JJ`, `AAAA-MM-JJ HH:mm`),
 les images et fichiers par leur adresse (pas encore de sélecteur de fichiers).
 
+## Balises pour vos propres écrans
+
+Les balises du web existent aussi sur mobile, avec les mêmes noms et les mêmes props principales :
+seul l'import change (`@bncui/native` au lieu de `@bncui/ui`).
+
+```tsx
+// app/(app)/stock.tsx
+import { ResourceSelect, ResourceStat, ResourceTable, type Id } from '@bncui/native';
+import { useState } from 'react';
+import { ScrollView } from 'react-native';
+
+export default function StockScreen() {
+  const [category, setCategory] = useState<Id>();
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+      <ResourceStat resource="products" icon="shopping" />
+      <ResourceSelect
+        resource="categories"
+        value={category}
+        onChange={(value) => setCategory(value as Id | undefined)}
+      />
+      <ResourceTable
+        resource="products"
+        columns={['price', 'stock']}
+        permanentFilters={
+          category === undefined ? [] : [{ field: 'categoryId', operator: 'eq', value: category }]
+        }
+      />
+    </ScrollView>
+  );
+}
+```
+
+| Balise            | Rôle                                                                    | Différences avec le web                                                                                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ResourceTable`   | lignes avec recherche, filtres, tri, actions (appui long) et pagination | `columns` choisit les 4 détails sous le titre ; `scrollable` pour une liste plein écran. Absents : `filterBar`, `layout`, `size`, `exportFormats`, `bulkActions`, `toolbarActions`, `syncWithUrl`, `columnSettings`, `definitions` |
+| `ResourceForm`    | création ou édition, avec validation et étapes                          | `initialValues` en plus                                                                                                                                                                                                            |
+| `ResourceSelect`  | choix d'enregistrements dans une boîte de dialogue, recherche serveur   | `label`, `error` et `help` en plus ; les props d'Ant Design n'existent pas                                                                                                                                                         |
+| `ResourceDetails` | valeurs d'un enregistrement (`id` ou `record`)                          | `columns` s'applique à partir de 768 px de large                                                                                                                                                                                   |
+| `ResourceValue`   | une valeur, selon le type du champ                                      |                                                                                                                                                                                                                                    |
+| `ResourceStat`    | nombre d'enregistrements, avec `filters`                                | `icon` : nom d'icône                                                                                                                                                                                                               |
+| `StatCard`        | indicateur : titre, valeur, évolution                                   | `icon` : nom d'icône                                                                                                                                                                                                               |
+
+`PaymentButton` encaisse avec CoinnectivePay, comme sur le web. Sur mobile, donnez une URL complète :
+`paymentProvider: restPaymentProvider({ url: 'https://exemple.com/api/payments', headers })`.
+
+Comme sur le web, `ResourceForm` garde les valeurs saisies après une création : changez sa `key`
+dans `onSaved` pour repartir d'un formulaire vide.
+
+Le tiroir ne liste que les resources. Pour ouvrir vos écrans, ajoutez un lien dans l'accueil
+(`<HomeScreen>…</HomeScreen>`) et leur titre dans le layout :
+
+```tsx
+<BncDrawerLayout>
+  <Drawer.Screen name="stock" options={{ title: 'Stock' }} />
+</BncDrawerLayout>
+```
+
 ## Plateformes
 
 - **Stockage** : `nativeStorage()` charge AsyncStorage au démarrage et répond ensuite de façon
   synchrone (langue, thème, colonnes, session). `<BncNativeApp>` attend ce chargement.
+- **Couleurs** : l'écran Paramètres permet à l'utilisateur de choisir un thème ou ses propres
+  couleurs principale et secondaire. Mêmes options que sur le web (`theme.userColors: false` pour
+  retirer la section, `theme.colorThemes` pour vos thèmes) et même balise `<ThemeCustomizer />`.
 - **Langue** : celle de l'appareil (`expo-localization`) au premier lancement.
 - **Arabe et autres langues RTL** : sur iOS et Android, le sens de lecture change au prochain
   lancement (limite de React Native) ; l'écran Paramètres le signale.

@@ -1,4 +1,4 @@
-import { defineNativeConfig, nativeStorage } from '@bncui/native';
+import { defineNativeConfig, demoPaymentProvider, nativeStorage } from '@bncui/native';
 import { memoryDataProvider } from '@bncui/native/providers/memory';
 import { createDemoAuthProvider, seed, sharedConfig } from 'demo-shared';
 
@@ -14,4 +14,6 @@ export const config = defineNativeConfig({
   // Démo hors ligne : données en mémoire, remises à zéro au lancement.
   // Une vraie app passe ici restDataProvider({ apiUrl }) comme le web.
   dataProvider: memoryDataProvider(seed),
+  // Paiements simulés. Une vraie app : restPaymentProvider({ url: 'https://…/api/payments' }).
+  paymentProvider: demoPaymentProvider(),
 });

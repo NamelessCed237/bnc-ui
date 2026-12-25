@@ -1,26 +1,22 @@
 import {
-  type AnyField,
   type AnyResource,
   type Id,
   type RelationConfig,
-  pickFields,
   recordLabel,
   showConfigOf,
   useCan,
-  useFieldText,
   useList,
   useOne,
   useOptionalResourceRegistry,
   useResolveText,
   useResourceLabel,
   useT,
-  useVisibleFields,
 } from '@bncui/core';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { ActivityIndicator, Button, Card, Divider, List, Text, useTheme } from 'react-native-paper';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Button, Card, List, Text, useTheme } from 'react-native-paper';
+import { ResourceDetails } from '../components/ResourceDetails';
 import { useNativeActions } from '../crud/useNativeActions';
-import { FieldValue, openLink } from '../fields/FieldValue';
 import { iconName } from '../icons';
 import { nativePath, useScreenHeader, withQuery } from '../paths';
 import { Message } from './Message';
@@ -50,15 +46,9 @@ function ShowContent({ resource, id }: { resource: AnyResource; id: Id }) {
   const t = useT();
   const theme = useTheme();
   const router = useRouter();
-  const text = useFieldText(resource.name);
   const config = showConfigOf(resource);
   const listPath = nativePath(resource.name, 'list');
   const record = useOne<Row>({ resource: resource.name, id });
-  const definitions = useVisibleFields(
-    (resource.fields ?? {}) as Record<string, AnyField>,
-    record.data,
-  );
-  const entries = pickFields(definitions, config.fields as string[] | undefined);
   const actions = useNativeActions(resource, {
     exclude: ['show'],
     onDeleted: () => router.replace(listPath as never),
@@ -91,33 +81,7 @@ function ShowContent({ resource, id }: { resource: AnyResource; id: Id }) {
     >
       <Card mode="contained">
         <Card.Content style={styles.fields}>
-          {entries.map((entry, index) => {
-            const value = data[entry.key];
-            const linkable =
-              (entry.config.type === 'email' || entry.config.type === 'url') &&
-              typeof value === 'string';
-            return (
-              <View key={entry.key}>
-                {index ? <Divider style={styles.divider} /> : null}
-                <Pressable
-                  disabled={!linkable}
-                  onPress={() => openLink(entry.config.type, value)}
-                  style={styles.field}
-                >
-                  <Text variant="labelMedium" style={{ color: theme.colors.onSurfaceVariant }}>
-                    {text.label(entry.key, entry.config)}
-                  </Text>
-                  <FieldValue
-                    resource={resource.name}
-                    field={entry.key}
-                    config={entry.config}
-                    value={value}
-                    record={data}
-                  />
-                </Pressable>
-              </View>
-            );
-          })}
+          <ResourceDetails resource={resource.name} record={data} columns={1} />
         </Card.Content>
       </Card>
 
@@ -226,8 +190,6 @@ const styles = StyleSheet.create({
   loading: { marginTop: 48 },
   content: { padding: 12, gap: 12, paddingBottom: 32 },
   fields: { paddingVertical: 4 },
-  field: { paddingVertical: 10, gap: 4 },
-  divider: { opacity: 0.6 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   related: { overflow: 'hidden' },
   relatedLoading: { margin: 16 },
