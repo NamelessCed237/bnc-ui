@@ -1,6 +1,6 @@
 {
   "name": "@bncui/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Cœur de bnc-ui, sans affichage : resources, données, authentification, permissions et i18n, pour le web (@bncui/ui) comme pour le mobile (@bncui/native).",
   "license": "MIT",
   "keywords": [

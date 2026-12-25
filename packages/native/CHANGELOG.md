@@ -1,5 +1,20 @@
 # @bncui/native
 
+## 0.3.0
+
+### Minor Changes
+
+- 7de49fe: Paiements avec CoinnectivePay : balise `PaymentButton` sur le web et le mobile (USDT TRC20 et Bitcoin Lightning), option `paymentProvider`, hook `usePayment`, et module serveur `@bncui/core/server/coinnective` (création, suivi, webhook signé).
+- d94036e: Balises pour les écrans écrits à la main, avec les noms et les props principales du web : `ResourceTable`, `ResourceForm`, `ResourceSelect`, `ResourceDetails`, `ResourceStat`, `ResourceValue` et `StatCard`. `HomeScreen` accepte des `children`.
+- 7de49fe: L'utilisateur choisit les couleurs de l'interface dans les paramètres : thèmes prêts à l'emploi, palette, couleur libre pour la principale et la secondaire, génération au hasard. Nouvelles options de thème `secondaryColor`, `userColors` (`false` pour retirer la section) et `colorThemes`, et balise `ThemeCustomizer` sur le web et le mobile.
+
+### Patch Changes
+
+- Updated dependencies [7de49fe]
+- Updated dependencies [cdbf39e]
+- Updated dependencies [7de49fe]
+  - @bncui/core@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

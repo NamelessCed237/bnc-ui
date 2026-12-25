@@ -1,6 +1,6 @@
 {
   "name": "@bncui/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kit UI réutilisable basé sur Ant Design : dashboard, thème, i18n et resources pilotées par configuration.",
   "license": "MIT",
   "keywords": [
