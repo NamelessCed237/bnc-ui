@@ -1,5 +1,5 @@
 import { AppstoreOutlined, BlockOutlined, BarChartOutlined } from '@ant-design/icons';
-import { defineConfig, defineResource } from '@bncui/ui';
+import { defineConfig, defineResource, demoPaymentProvider } from '@bncui/ui';
 import { restDataProvider } from '@bncui/ui/providers/rest';
 import { reactRouter } from '@bncui/ui/router/react-router';
 import { categories, createDemoAuthProvider, sharedConfig } from 'demo-shared';
@@ -21,6 +21,8 @@ export default defineConfig({
   router: reactRouter(),
   authProvider: createDemoAuthProvider(),
   dataProvider: restDataProvider({ apiUrl: import.meta.env.VITE_API_URL ?? '/api' }),
+  // Paiements simulés. Une vraie app : restPaymentProvider({ url: '/api/payments' }).
+  paymentProvider: demoPaymentProvider(),
   // La liste des catégories est une page web écrite à la main.
   resources: sharedConfig.resources.map((resource) =>
     resource === categories ? defineResource({ ...categories, list: CategoryList }) : resource,

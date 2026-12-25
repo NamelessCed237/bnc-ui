@@ -1,6 +1,7 @@
 import { InboxOutlined, ShoppingOutlined, TagsOutlined } from '@ant-design/icons';
 import {
   PageHeader,
+  PaymentButton,
   ResourceDetails,
   ResourceForm,
   ResourceSelect,
@@ -86,6 +87,10 @@ export function ResourceDemo() {
             </Card>
           </Col>
         </Row>
+
+        <Card title="PaymentButton">
+          <PaymentButton orderId="CMD-0001" />
+        </Card>
 
         <Card title="ResourceTable">
           <ResourceTable

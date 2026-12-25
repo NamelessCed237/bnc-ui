@@ -8,6 +8,7 @@ export default defineConfig({
     'providers-rest': 'src/providers/rest.ts',
     'providers-memory': 'src/providers/memory.ts',
     'providers-refine': 'src/providers/refine.ts',
+    'server-coinnective': 'src/server/coinnective.ts',
   },
   format: ['esm'],
   target: 'es2022',

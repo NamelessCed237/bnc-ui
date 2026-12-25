@@ -119,6 +119,9 @@ export default function StockScreen() {
 | `ResourceStat`    | nombre d'enregistrements, avec `filters`                                | `icon` : nom d'icône                                                                                                                                                                                                               |
 | `StatCard`        | indicateur : titre, valeur, évolution                                   | `icon` : nom d'icône                                                                                                                                                                                                               |
 
+`PaymentButton` encaisse avec CoinnectivePay, comme sur le web. Sur mobile, donnez une URL complète :
+`paymentProvider: restPaymentProvider({ url: 'https://exemple.com/api/payments', headers })`.
+
 Comme sur le web, `ResourceForm` garde les valeurs saisies après une création : changez sa `key`
 dans `onSaved` pour repartir d'un formulaire vide.
 
@@ -135,6 +138,9 @@ Le tiroir ne liste que les resources. Pour ouvrir vos écrans, ajoutez un lien d
 
 - **Stockage** : `nativeStorage()` charge AsyncStorage au démarrage et répond ensuite de façon
   synchrone (langue, thème, colonnes, session). `<BncNativeApp>` attend ce chargement.
+- **Couleurs** : l'écran Paramètres permet à l'utilisateur de choisir un thème ou ses propres
+  couleurs principale et secondaire. Mêmes options que sur le web (`theme.userColors: false` pour
+  retirer la section, `theme.colorThemes` pour vos thèmes) et même balise `<ThemeCustomizer />`.
 - **Langue** : celle de l'appareil (`expo-localization`) au premier lancement.
 - **Arabe et autres langues RTL** : sur iOS et Android, le sens de lecture change au prochain
   lancement (limite de React Native) ; l'écran Paramètres le signale.

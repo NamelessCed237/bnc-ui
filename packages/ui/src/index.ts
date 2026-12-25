@@ -59,6 +59,8 @@ export { StatCard, type StatCardProps } from './components/StatCard';
 export { FullPageSpin } from './components/FullPageSpin';
 export { LanguageSwitcher, type LanguageSwitcherProps } from './components/LanguageSwitcher';
 export { PageHeader, type PageHeaderProps } from './components/PageHeader';
+export { PaymentButton, type PaymentButtonProps } from './components/PaymentButton';
+export { ThemeCustomizer } from './components/ThemeCustomizer';
 export { ThemeSwitcher, type ThemeSwitcherProps } from './components/ThemeSwitcher';
 
 // Thème

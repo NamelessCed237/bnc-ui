@@ -7,6 +7,14 @@ export * from './config';
 export * from './storage';
 export { BncCoreProviders } from './BncCoreProviders';
 
+// Couleurs du thème choisies par l'utilisateur
+export * from './theme/colors';
+
+// Paiements (le module serveur est importé à part : '@bncui/core/server/coinnective')
+export * from './payments/types';
+export * from './payments/providers';
+export * from './payments/usePayment';
+
 // Resources
 export * from './resources/types';
 export * from './resources/defineResource';

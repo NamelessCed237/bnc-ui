@@ -1,4 +1,5 @@
 import {
+  PaymentButton,
   ResourceDetails,
   ResourceForm,
   ResourceSelect,
@@ -73,6 +74,13 @@ export default function ComponentsScreen() {
         <Card.Title title="ResourceForm" />
         <Card.Content>
           <ResourceForm resource="categories" action="create" />
+        </Card.Content>
+      </Card>
+
+      <Card mode="outlined">
+        <Card.Title title="PaymentButton" />
+        <Card.Content>
+          <PaymentButton orderId="CMD-0001" />
         </Card.Content>
       </Card>
 

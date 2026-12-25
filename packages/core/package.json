@@ -45,6 +45,10 @@
       "types": "./dist/providers/refine.d.ts",
       "import": "./dist/providers-refine.js"
     },
+    "./server/coinnective": {
+      "types": "./dist/server/coinnective.d.ts",
+      "import": "./dist/server-coinnective.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

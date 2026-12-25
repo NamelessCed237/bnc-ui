@@ -134,6 +134,23 @@ Pour une page écrite à la main, les mêmes briques, pilotées par une resource
 
 Les hooks `useList`, `useOne`, `useMany`, `useCreate`, `useUpdate`, `useDelete`… (TanStack Query) donnent accès aux données.
 
+## Paiements (CoinnectivePay)
+
+`<PaymentButton orderId={order.id} />` propose USDT (TRC20) ou Bitcoin (Lightning), ouvre la page de paiement et suit l'état jusqu'à la confirmation. Le même bouton existe dans `@bncui/native`.
+
+```tsx
+import { defineConfig, restPaymentProvider } from '@bncui/ui';
+
+export default defineConfig({
+  // …
+  paymentProvider: restPaymentProvider({ url: '/api/payments' }),
+});
+```
+
+La clé API et le montant restent sur votre serveur : voir [la partie serveur](https://github.com/NamelessCed237/bnc-ui/blob/main/packages/core/README.md#paiements-avec-coinnectivepay). Pour essayer sans serveur ni argent : `demoPaymentProvider()`.
+
+`onPaid` sert à l'affichage. Ne livrez jamais depuis le navigateur ou le téléphone, seulement depuis le `onPaid` du serveur.
+
 ## Données
 
 - `restDataProvider({ apiUrl, headers })` : conventions json-server (`_start`, `_end`, `_sort`, `_order`, `q`, total dans `X-Total-Count`).
@@ -200,6 +217,7 @@ Une clé absente retombe sur la langue de secours (`fallbackLocale`). `dir: 'rtl
 ```ts
 export const theme = {
   primaryColor: '#4f46e5',
+  secondaryColor: '#0d9488', // liens et éléments mis en avant
   borderRadius: 8,
   defaultMode: 'system', // 'light' | 'dark' | 'system'
   tokens: { colorSuccess: '#16a34a' },
@@ -208,6 +226,19 @@ export const theme = {
 ```
 
 Le même objet va dans `bnc.config.tsx` et dans le plugin Vite `bnc({ theme })`, qui pose le mode avant le premier rendu.
+
+### Couleurs choisies par l'utilisateur
+
+La page Paramètres contient une section « Couleurs » : thèmes prêts à l'emploi, palette de 18 teintes et leurs nuances, sélecteur libre pour la couleur principale et la secondaire, et génération d'un thème au hasard. Le choix s'applique tout de suite, est mémorisé dans le navigateur et passe avant les couleurs du projet. Une couleur trop claire ou trop foncée est ajustée pour que le texte reste lisible.
+
+```ts
+export const theme = {
+  userColors: false, // retire la section : tout le monde garde les couleurs du projet
+  colorThemes: [{ label: 'Ma marque', primary: '#0f766e', secondary: '#be185d' }], // remplace les thèmes proposés
+} satisfies ThemeOptions;
+```
+
+`<ThemeCustomizer />` place cette section ailleurs ; `useThemeMode()` donne `colors` et `setColors` (`setColors({})` revient aux couleurs du projet).
 
 ## Mises à jour
 

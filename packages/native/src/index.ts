@@ -27,6 +27,8 @@ export { ResourceSelect, type ResourceSelectProps } from './components/ResourceS
 export { ResourceStat, type ResourceStatProps } from './components/ResourceStat';
 export { ResourceTable, type ResourceTableProps } from './components/ResourceTable';
 export { ResourceValue, type ResourceValueProps } from './components/ResourceValue';
+export { PaymentButton, type PaymentButtonProps } from './components/PaymentButton';
+export { ThemeCustomizer } from './components/ThemeCustomizer';
 export { StatCard, type StatCardProps } from './components/StatCard';
 
 // Écrans
